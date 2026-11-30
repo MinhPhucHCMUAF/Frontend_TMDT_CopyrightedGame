@@ -2,8 +2,8 @@ import { useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import "./gameStyles.css";
-import { useProductData } from "../../hooks/useProductData";
-import { GameListcard } from "../home/GameListcard";
+import { useProductData } from "../../../hooks/useProductData";
+import { GameListcard } from "../../GameListcard";
 import { faBookmark } from "@fortawesome/free-solid-svg-icons";
 function GameDetailed() {
   const { id } = useParams();

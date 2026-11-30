@@ -1,17 +1,17 @@
 import { createBrowserRouter } from "react-router-dom";
 import { Layout } from "./Layout.tsx";
-import Home from "../components/home/Home.tsx";
-import News from "../components/news/News.tsx";
-import NewsDetail from "../components/news/NewsDetail.tsx";
-import GameProducts from "../components/products/Games.tsx";
-import Contact from "../components/contact/Contact.tsx";
-import Guide from "../components/info/Guide.tsx";
-import Faq from "../components/info/Faq.tsx";
-import PolicyPage from "../components/info/PolicyPage.tsx";
+import Home from "../components/pages/home/Home.tsx";
+import News from "../components/pages/news/News.tsx";
+import NewsDetail from "../components/pages/news/NewsDetail.tsx";
+import GameProducts from "../components/pages/games/Games.tsx";
+import Contact from "../components/pages/contact/Contact.tsx";
+import Guide from "../components/pages/info/Guide.tsx";
+import Faq from "../components/pages/info/Faq.tsx";
+import PolicyPage from "../components/pages/info/PolicyPage.tsx";
 import ErrorPage from "./Error.tsx";
-import Promotion from "../components/promotion/Promotion.tsx";
-import SupportRequest from "../components/support/SupportRequest.tsx";
-import GameDetailed from "../components/products/GamesDetailed.tsx";
+import Promotion from "../components/pages/promotion/Promotion.tsx";
+import SupportRequest from "../components/pages/support/SupportRequest.tsx";
+import GameDetailed from "../components/pages/games/GamesDetailed.tsx";
 
 export const router = createBrowserRouter([
   {

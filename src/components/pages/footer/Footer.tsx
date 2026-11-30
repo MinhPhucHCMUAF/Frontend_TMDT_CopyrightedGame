@@ -53,20 +53,13 @@ export function Footer() {
             <div className="col-6 col-lg">
               <h6 className="fw-bold fs-5">Chính sách</h6>
               <p>
-                {" "}
                 <Link to={"/"}>Điều khoản sử dụng</Link>
               </p>
               <p>
-                {" "}
                 <Link to={"/chinh-sach-bao-mat"}>Chính sách bảo mật</Link>
               </p>
               <p>
-                {" "}
                 <Link to={"/chinh-sach-doi-tra"}>Đổi trả và hoàn tiền</Link>
-              </p>
-              <p>
-                {" "}
-                <Link to={"/chinh-sach-doi-tra"}>Bảo hành key</Link>
               </p>
             </div>
             <div className="col-12 col-lg text-nowrap">
