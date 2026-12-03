@@ -10,7 +10,6 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import "./homestyle.css";
 import { GameListcard } from "../../GameListcard";
-import { CategoryCardHome } from "../../CategoryCardHome";
 import { PromotionCard } from "../../PromotionBannerCard";
 import { NewsCard } from "../../NewsCard";
 import "../news/newsstyle.css";
@@ -19,14 +18,8 @@ import { useNewsData } from "../../../hooks/useNewsData";
 import { PublisherCard } from "../../PublisherCard";
 import { useVoucher } from "../../../hooks/useVoucher";
 function Home() {
-  const {
-    games,
-    categoryGames,
-    gamesFilter,
-    setGamesFilter,
-    filter,
-    publisher,
-  } = useHomeData();
+  const { games, categoryGames, setGamesFilter, filter, publisher } =
+    useHomeData();
   const voucher = useVoucher();
   const { news } = useNewsData();
 
@@ -38,7 +31,7 @@ function Home() {
             id="demo"
             className="carousel slide hero  "
             data-bs-ride="carousel"
-            data-bs-interval="1000"
+            data-bs-interval="3000"
             data-bs-wrap="true"
           >
             <div className="carousel-indicators">
@@ -171,11 +164,23 @@ function Home() {
       <div className="row g-3 mb-3 mt-3 panel-games ">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 text-white">
           <h4>Tất cả các game</h4>
-          <CategoryCardHome
-            categoryGames={categoryGames}
-            gamesFilter={gamesFilter}
-            setGamesFilter={setGamesFilter}
-          />
+          <div className="d-flex flex-wrap gap-3 ">
+            <button
+              className="btn btn-primary"
+              onClick={() => setGamesFilter(null)}
+            >
+              Tất cả
+            </button>
+            {categoryGames.map((c: any) => (
+              <button
+                key={c.id}
+                className="btn btn-primary"
+                onClick={() => setGamesFilter(c.id ?? null)}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
           <Link to={"/game"}>
             Xem tất cả <FontAwesomeIcon icon={faArrowRight} />
           </Link>

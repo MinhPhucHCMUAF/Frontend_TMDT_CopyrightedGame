@@ -27,10 +27,11 @@ export function useHomeData() {
     };
     loadGame();
   }, []);
-  const filter =
-    gamesFilter === null
-      ? games
-      : games.filter((f: any) => Number(f.categoryID) === Number(gamesFilter));
+  const filter = games.filter(
+    (items) =>
+      gamesFilter === null || Number(items.categoryID) === Number(gamesFilter),
+  );
+
   return {
     games,
     publisher,

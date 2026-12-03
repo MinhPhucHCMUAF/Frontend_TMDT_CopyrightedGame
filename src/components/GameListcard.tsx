@@ -1,16 +1,12 @@
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faBookmark,
-  faCartShopping,
-  faStar,
-} from "@fortawesome/free-solid-svg-icons";
+import { faBookmark, faCartShopping } from "@fortawesome/free-solid-svg-icons";
 export function GameListcard({ game }: { game: any }) {
-  const averageRating =
-    game.rating.length > 0
-      ? game.rating.reduce((total: number, star: number) => total + star, 0) /
-        game.rating.length
-      : 0;
+  const avgRating =
+    game.rating.length === 0
+      ? 0
+      : game.rating.reduce((sum: number, num: number) => sum + num, 0) /
+        game.rating.length;
   return (
     <div className="card lst-games d-flex flex-column bg-dark text-white h-100">
       <Link
@@ -29,20 +25,7 @@ export function GameListcard({ game }: { game: any }) {
         </div>
       </Link>
       <div className="d-flex justify-content-between align-items-center mt-auto px-3 pb-3">
-        <span>
-          {Array.from({ length: 5 }, (_, index) => (
-            <FontAwesomeIcon
-              key={index}
-              icon={faStar}
-              style={{
-                color:
-                  index < Math.round(averageRating)
-                    ? "rgb(255, 212, 59)"
-                    : "gray",
-              }}
-            />
-          ))}
-        </span>
+        <strong>{avgRating} điểm</strong>
         <small>
           <FontAwesomeIcon
             icon={faBookmark}
