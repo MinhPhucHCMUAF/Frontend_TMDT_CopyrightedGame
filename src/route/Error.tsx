@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHouse, faNewspaper } from "@fortawesome/free-solid-svg-icons";
-import "../components/info/infostyle.css";
+import "../components/pages/info/infostyle.css";
 
 function ErrorPage() {
   return (

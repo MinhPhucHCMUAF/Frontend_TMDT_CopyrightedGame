@@ -9,24 +9,18 @@ import {
   faTicket,
 } from "@fortawesome/free-solid-svg-icons";
 import "./homestyle.css";
-import { GameListcard } from "./GameListcard";
-import { CategoryCardHome } from "./CategoryCardHome";
-import { PromotionCard } from "./PromotionBannerCard";
-import { NewsCard } from "../news/NewsCard";
+import { GameListcard } from "../../GameListcard";
+import { PromotionCard } from "../../PromotionBannerCard";
+import { NewsCard } from "../../NewsCard";
 import "../news/newsstyle.css";
-import { useHomeData } from "../../hooks/useHomeData";
-import { useNewsData } from "../../hooks/useNewsData";
-import { PublisherCard } from "./PublisherCard";
+import { useHomeData } from "../../../hooks/useHomeData";
+import { useNewsData } from "../../../hooks/useNewsData";
+import { PublisherCard } from "../../PublisherCard";
+import { useVoucher } from "../../../hooks/useVoucher";
 function Home() {
-  const {
-    games,
-    categoryGames,
-    gamesFilter,
-    voucher,
-    setGamesFilter,
-    filter,
-    publisher,
-  } = useHomeData();
+  const { games, categoryGames, setGamesFilter, filter, publisher } =
+    useHomeData();
+  const voucher = useVoucher();
   const { news } = useNewsData();
 
   return (
@@ -37,6 +31,8 @@ function Home() {
             id="demo"
             className="carousel slide hero  "
             data-bs-ride="carousel"
+            data-bs-interval="3000"
+            data-bs-wrap="true"
           >
             <div className="carousel-indicators">
               {games.slice(0, 3).map((_, index) => (
@@ -45,7 +41,7 @@ function Home() {
                   type="button"
                   data-bs-target="#demo"
                   data-bs-slide-to={index}
-                  className={index === 0 ? "active" : ""}
+                  className={index === 0 ? "active" : undefined}
                   aria-current={index === 0 ? "true" : undefined}
                   aria-label={`Slide ${index + 1}`}
                 />
@@ -55,7 +51,7 @@ function Home() {
               {games.slice(0, 3).map((game, index) => (
                 <div
                   key={game.id}
-                  className={`carousel-item ${index === 0 ? "active" : ""}`}
+                  className={`carousel-item ${index === 0 ? "active" : undefined}`}
                 >
                   <img
                     src={game.image}
@@ -168,11 +164,23 @@ function Home() {
       <div className="row g-3 mb-3 mt-3 panel-games ">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 text-white">
           <h4>Tất cả các game</h4>
-          <CategoryCardHome
-            categoryGames={categoryGames}
-            gamesFilter={gamesFilter}
-            setGamesFilter={setGamesFilter}
-          />
+          <div className="d-flex flex-wrap gap-3 ">
+            <button
+              className="btn btn-primary"
+              onClick={() => setGamesFilter(null)}
+            >
+              Tất cả
+            </button>
+            {categoryGames.map((c: any) => (
+              <button
+                key={c.id}
+                className="btn btn-primary"
+                onClick={() => setGamesFilter(c.id ?? null)}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
           <Link to={"/game"}>
             Xem tất cả <FontAwesomeIcon icon={faArrowRight} />
           </Link>

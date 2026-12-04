@@ -1,5 +1,5 @@
-import { useProductData } from "../../hooks/useProductData";
-import { GameListcard } from "../home/GameListcard";
+import { useProductData } from "../../../hooks/useProductData";
+import { GameListcard } from "../../GameListcard";
 import "./gameStyles.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFilter, faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";

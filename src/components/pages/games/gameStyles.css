@@ -58,3 +58,13 @@
   align-items: center;
   gap: 12px;
 }
+.comment-rating {
+  background-color: #0f2653;
+  border: 2px solid whitesmoke;
+}
+.avatar-comment {
+  width: 80px;
+  height: 80px;
+  border-radius: 100%;
+  object-fit: cover;
+}
