@@ -12,6 +12,8 @@ import ErrorPage from "./Error.tsx";
 import Promotion from "../components/pages/promotion/Promotion.tsx";
 import SupportRequest from "../components/pages/support/SupportRequest.tsx";
 import GameDetailed from "../components/pages/games/GamesDetailed.tsx";
+import { AdminLayout } from "./AdminLayout.tsx";
+import { Dashboard } from "../components/pages/admin/Dashboard.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -65,6 +67,20 @@ export const router = createBrowserRouter([
       {
         path: "yeu-cau-ho-tro",
         element: <SupportRequest />,
+      },
+      {
+        path: "*",
+        element: <ErrorPage />,
+      },
+    ],
+  },
+  {
+    path: "/admin",
+    element: <AdminLayout />,
+    children: [
+      {
+        index: true,
+        element: <Dashboard />,
       },
       {
         path: "*",
