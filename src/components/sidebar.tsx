@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { useNavigate } from "react-router-dom";
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -30,7 +31,6 @@ function RailTooltip({
     null,
   );
   const dark = theme === "dark";
-
   const show = () => {
     timer.current = setTimeout(() => {
       const r = wrapRef.current?.getBoundingClientRect();
@@ -100,6 +100,7 @@ export type SidebarSize = "sm" | "md" | "lg";
 export interface SidebarItem {
   id: string;
   label: string;
+  url: string;
   icon?: React.ReactNode;
   badge?: string | number;
   disabled?: boolean;
@@ -225,6 +226,7 @@ export function Sidebar({
   theme = "dark",
   className,
 }: SidebarProps) {
+  const navigate = useNavigate();
   const p = PALETTES[theme];
   const s = SIZES[size];
   const uid = React.useId();
@@ -260,6 +262,7 @@ export function Sidebar({
     if (!isActiveControlled) setInternalActive(item.id);
     setFocusedId(item.id);
     onActiveChange?.(item.id);
+    navigate(item.url);
     item.onClick?.();
   };
 

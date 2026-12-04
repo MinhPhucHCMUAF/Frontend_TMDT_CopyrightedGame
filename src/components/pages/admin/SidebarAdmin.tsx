@@ -18,6 +18,7 @@ export function SidebarAdmin() {
         {
           id: "home",
           label: "Thống kê",
+          url: "/admin",
           icon: (
             <FontAwesomeIcon
               icon={faHouse}
@@ -28,6 +29,7 @@ export function SidebarAdmin() {
         {
           id: "games",
           label: "Quản lý sản phẩm game",
+          url: "/admin/games",
           icon: (
             <FontAwesomeIcon
               icon={faGamepad}
@@ -38,6 +40,7 @@ export function SidebarAdmin() {
         {
           id: "categories",
           label: "Thể loại game",
+          url: "/admin/categories",
           icon: (
             <FontAwesomeIcon
               icon={faTableCellsLarge}
@@ -48,6 +51,7 @@ export function SidebarAdmin() {
         {
           id: "publishers",
           label: "Nhà phát hành game",
+          url: "/admin/publishers",
           icon: (
             <FontAwesomeIcon
               icon={faBuilding}
@@ -58,6 +62,7 @@ export function SidebarAdmin() {
         {
           id: "vouchers",
           label: "Voucher",
+          url: "/admin/vouchers",
           icon: (
             <FontAwesomeIcon
               icon={faTicket}
@@ -68,6 +73,7 @@ export function SidebarAdmin() {
         {
           id: "news",
           label: "Tin tức",
+          url: "/admin/news",
           icon: (
             <FontAwesomeIcon
               icon={faNewspaper}
@@ -78,6 +84,7 @@ export function SidebarAdmin() {
         {
           id: "comments",
           label: "Bình luận",
+          url: "/admin/comments",
           icon: (
             <FontAwesomeIcon
               icon={faComment}
@@ -88,6 +95,7 @@ export function SidebarAdmin() {
         {
           id: "settings",
           label: "Cài đặt",
+          url: "/admin/settings",
           icon: (
             <FontAwesomeIcon
               icon={faCog}
