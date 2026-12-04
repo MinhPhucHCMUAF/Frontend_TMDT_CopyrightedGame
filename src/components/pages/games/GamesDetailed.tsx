@@ -4,18 +4,32 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "./gameStyles.css";
 import { useProductData } from "../../../hooks/useProductData";
 import { GameListcard } from "../../GameListcard";
-import { faBookmark } from "@fortawesome/free-solid-svg-icons";
+import { faBookmark, faStar } from "@fortawesome/free-solid-svg-icons";
+import { CommentCard } from "../../CommentCard";
+import { useRating } from "../../../hooks/useRating";
+import { useState } from "react";
 function GameDetailed() {
   const { id } = useParams();
   const { getGamebyID, getPublisherName, getCategoryGames, games } =
     useProductData();
+  const { rating, ratingOptions } = useRating();
+  const [selectedRating, setSelectedRating] =
+    useState<string>("Chưa chọn đánh giá");
   const game = getGamebyID(Number(id));
 
-  return !game ? (
-    <div className="container text-white py-5">
-      <h3>Không tìm thấy game!</h3>
-    </div>
-  ) : (
+  if (!game) {
+    return (
+      <div className="container text-white py-5">
+        <h3>Không tìm thấy game!</h3>
+      </div>
+    );
+  }
+  const avgRating =
+    game.rating.length <= 0
+      ? 0
+      : game.rating.reduce((sum: number, num: number) => sum + num, 0) /
+        game.rating.length;
+  return (
     <div className="container py-2">
       <div className="row g-4 align-items-center mb-4 mt-3 text-white">
         <div className="col-12 col-lg-7">
@@ -28,7 +42,18 @@ function GameDetailed() {
             <h1 className="game-title mb-3">{game.title}</h1>
             <div className="d-flex align-items-center gap-2 mb-3">
               <span className="game-rating fs-5">Đánh giá: </span>
-              <span className="text-secondary">(4.0)</span>
+              <div className="text-secondary">
+                <span className="ms-2">
+                  {Array.from({ length: Math.floor(avgRating) }, (_, index) => (
+                    <FontAwesomeIcon
+                      key={index}
+                      icon={faStar}
+                      style={{ color: "rgb(255, 212, 59)" }}
+                    />
+                  ))}
+                </span>
+                <strong> ({avgRating.toFixed(1)})</strong>
+              </div>
             </div>
             <div className="mb-4">
               <span className="text-secondary small">Giá bán:</span>
@@ -103,7 +128,7 @@ function GameDetailed() {
               type="button"
               role="tab"
             >
-              Đánh giá
+              Đánh giá từ khách hàng ({rating.length})
             </button>
           </li>
         </ul>
@@ -136,12 +161,73 @@ function GameDetailed() {
           </div>
           <div className="tab-pane fade" id="reviews" role="tabpanel">
             <div className="mb-2 mt-2 m-3">
-              <h5>Đánh giá sản phẩm</h5>
-              <div className="game-rating fs-4 mb-2">
-                ★★★★★
-                <span className="text-white fs-6">(4.0/5)</span>
+              <h5>Bình luận người dùng:</h5>
+              <div className="d-flex flex-column">
+                <div className="post-comment mb-3 p-3">
+                  <div className="row g-3 align-items-center">
+                    <div className="col-auto">
+                      <img
+                        src="https://i.pravatar.cc/400?img=4"
+                        alt="Avatar"
+                        className="avatar-comment"
+                      />
+                    </div>
+                    <div className="col">
+                      <div className="d-flex align-items-center mb-2">
+                        <div>
+                          <p className="fw-bold fst-italic text-warning">
+                            Đánh giá chất lượng game:
+                          </p>
+                        </div>
+                        <div className="dropdown mb-3 ms-3">
+                          <button
+                            className="btn btn-secondary dropdown-toggle"
+                            type="button"
+                            id="dropdownMenuButton2"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                          >
+                            {selectedRating}
+                          </button>
+                          <ul
+                            className="dropdown-menu dropdown-menu-dark"
+                            aria-labelledby="dropdownMenuButton2"
+                          >
+                            {ratingOptions.map((opt: any) => (
+                              <li key={opt.value}>
+                                <button
+                                  className="dropdown-item"
+                                  onClick={() =>
+                                    setSelectedRating(
+                                      `${opt.value} - ${opt.label}`,
+                                    )
+                                  }
+                                >
+                                  {opt.value} - {opt.label}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                      <textarea
+                        className="form-control"
+                        placeholder="Viết đánh giá của bạn tại đây..."
+                        rows={3}
+                      />
+                    </div>
+                    <div className="d-flex gap-3 justify-content-end">
+                      <button className="btn btn-primary fw-bold">
+                        Đăng bài
+                      </button>
+                      <button className="btn btn-danger fw-bold">Huỷ</button>
+                    </div>
+                  </div>
+                </div>
+                {rating.map((rating: any) => (
+                  <CommentCard key={rating.id} comment={rating} />
+                ))}
               </div>
-              <p>Chưa có đánh giá chi tiết từ khách hàng.</p>
             </div>
           </div>
         </div>

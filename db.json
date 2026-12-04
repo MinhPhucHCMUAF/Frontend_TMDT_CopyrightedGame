@@ -286,7 +286,7 @@
       "image": "https://images.gog-statics.com/1b6963d25e96ca334bd3a2f85cb2899c252403b63d84e65835427d4df4ddb86a_ggvgl_2x.jpg",
       "date": "2026-11-06",
       "price": 1290000,
-      "rating": [4, 2, 3, 3, 5],
+      "rating": [5, 4, 5, 4, 5],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i7-6700 / AMD Ryzen 5 1600",
@@ -304,7 +304,7 @@
       "image": "https://images.gog-statics.com/b6f1a88d2ea8cb900d67390c96023afb6bb8e96d6383dd39c405e6918cd83d9b_ggvgl_2x.jpg",
       "date": "2026-11-04",
       "price": 1500000,
-      "rating": [4, 2, 3, 3, 5],
+      "rating": [4, 5, 4, 3, 5],
       "download": 0,
       "os": "Windows 10/11 64-bit",
       "cpu": "Intel Core i5-10400 / AMD Ryzen 5 3600X",
@@ -322,7 +322,7 @@
       "image": "https://images.gog-statics.com/18c6036abe2e41d0e5042ad3959213ec412d3423b52dc22b21e16aca04394024_ggvgl_2x.jpg",
       "date": "2026-11-02",
       "price": 800000,
-      "rating": [4, 2, 3, 3, 5],
+      "rating": [3, 3, 2, 1, 4],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i5-8400 / AMD Ryzen 5 1600",
@@ -340,7 +340,7 @@
       "image": "https://images.gog-statics.com/48327bab9f9d3b910cb476a59f9123fdb523fafe408cf3f72059073bf3360619_ggvgl_2x.jpg",
       "date": "2026-10-30",
       "price": 900000,
-      "rating": [4, 2, 3, 3, 5],
+      "rating": [5, 5, 5, 4, 5],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel i5-4690 / AMD FX 4350",
@@ -358,7 +358,7 @@
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1155266,
-      "rating": [4, 2, 3, 3, 5],
+      "rating": [5, 2, 1, 1, 1],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i5-8400 / AMD Ryzen 5 2600",
@@ -376,7 +376,7 @@
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1290000,
-      "rating": [4, 2, 3, 3, 5],
+      "rating": [3, 3, 3, 3, 4],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i7-6700K / AMD Ryzen 5 2600X",
@@ -394,7 +394,7 @@
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1290000,
-      "rating": [4, 2, 3, 3, 5],
+      "rating": [3, 4, 3, 4, 5],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i5-8600K / AMD Ryzen 5 2600",
@@ -412,7 +412,7 @@
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1290000,
-      "rating": [4, 2, 3, 3, 5],
+      "rating": [5, 1, 2, 3, 3],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i5-7500 / AMD Ryzen 3 1200",
@@ -779,5 +779,38 @@
       ]
     }
   ],
-  "tickets": []
+  "tickets": [],
+  "comments": [
+    {
+      "id": 1,
+      "userName": "DanTDM",
+      "userAvatar": "https://i.pravatar.cc/150?img=12",
+      "rating": 5,
+      "date": "2026-11-20",
+      "content": "Game cực kỳ hấp dẫn, đồ họa đẹp, cốt truyện lôi cuốn. Rất đáng để trải nghiệm!"
+    },
+    {
+      "id": 2,
+      "userName": "Jaki Natsumi",
+      "userAvatar": "https://i.pravatar.cc/150?img=11",
+      "rating": 3,
+      "date": "2026-11-22",
+      "content": "Gameplay tốt, thế giới mở rộng lớn. Tuy nhiên đôi lúc vẫn có một số lỗi nhỏ."
+    },
+    {
+      "id": 3,
+      "userName": "Cris Devil Gamer",
+      "userAvatar": "https://i.pravatar.cc/150?img=13",
+      "rating": 2,
+      "date": "2026-11-25",
+      "content": "Âm thanh và hình ảnh rất tuyệt vời. Đây là một trong những game mình yêu thích nhất."
+    }
+  ],
+  "ratingOptions": [
+    { "value": 1, "label": "Rất tệ" },
+    { "value": 2, "label": "Tệ" },
+    { "value": 3, "label": "Trung bình" },
+    { "value": 4, "label": "Tốt" },
+    { "value": 5, "label": "Rất tốt" }
+  ]
 }
