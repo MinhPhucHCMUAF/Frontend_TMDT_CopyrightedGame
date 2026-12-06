@@ -6,3 +6,7 @@
   border-right: 5px solid yellow;
   box-shadow: 5px 2px 25px rgb(63, 62, 62);
 }
+.dashboard-category {
+  background-color: #f1f3f8;
+  border-radius: 30px;
+}
