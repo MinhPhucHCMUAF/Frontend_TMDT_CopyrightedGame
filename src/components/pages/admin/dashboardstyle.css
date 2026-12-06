@@ -1,0 +1,8 @@
+.dashboard-items {
+  background-color: rgba(15, 23, 42, 1);
+  padding: 25px 0;
+  max-height: 150px;
+  min-width: 160px;
+  border-right: 5px solid yellow;
+  box-shadow: 5px 2px 25px rgb(63, 62, 62);
+}
