@@ -2,7 +2,6 @@ import { Sidebar, type SidebarSection } from "../../sidebar";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBuilding,
-  faCog,
   faComment,
   faGamepad,
   faHouse,
@@ -61,7 +60,7 @@ export function SidebarAdmin() {
         },
         {
           id: "vouchers",
-          label: "Voucher",
+          label: "Quản lý Voucher",
           url: "/admin/vouchers",
           icon: (
             <FontAwesomeIcon
@@ -72,8 +71,8 @@ export function SidebarAdmin() {
         },
         {
           id: "news",
-          label: "Tin tức",
-          url: "/admin/news",
+          label: "Quản lý tin tức",
+          url: "/admin/qltintuc",
           icon: (
             <FontAwesomeIcon
               icon={faNewspaper}
@@ -88,17 +87,6 @@ export function SidebarAdmin() {
           icon: (
             <FontAwesomeIcon
               icon={faComment}
-              style={{ color: "rgb(130, 132, 140)" }}
-            />
-          ),
-        },
-        {
-          id: "settings",
-          label: "Cài đặt",
-          url: "/admin/settings",
-          icon: (
-            <FontAwesomeIcon
-              icon={faCog}
               style={{ color: "rgb(130, 132, 140)" }}
             />
           ),

@@ -4,38 +4,15 @@ import { useNewsData } from "../../../hooks/useNewsData";
 import { useVoucher } from "../../../hooks/useVoucher";
 import { GameChart } from "../../GameChart";
 import { RatingChart } from "../../RatingChart";
-import DataTable, { Column } from "datatables.net-react";
-import DtCore from "datatables.net-dt";
-import "datatables.net-dt/css";
-DataTable.use(DtCore);
+import { PageHeading } from "./Header";
 
 export function Dashboard() {
   const { games, categoryGames } = useHomeData();
   const { news } = useNewsData();
   const v = useVoucher();
-  const ddmmyyyy = new Date().toLocaleDateString("vi-VN");
   return (
     <div className="d-flex flex-column text-white">
-      <div className="container ">
-        <div className="row align-items-center">
-          <div className="col-12 col-md-6 ">
-            <div className="d-flex flex-column">
-              <h2 className="mb-0 text-danger fw-bold">KHO GAME ADMIN</h2>
-              <span className="text-secondary">
-                <span>&#47;</span> Thống kê
-              </span>
-            </div>
-          </div>
-          <div className="col-12 col-md-6 d-flex justify-content-md-end">
-            <div className="d-flex align-items-center">
-              <small className="mb-0 text-success fw-bold">
-                Ngày hôm nay: {ddmmyyyy}
-              </small>
-            </div>
-          </div>
-        </div>
-      </div>
-      <hr style={{ border: "none", height: "3px", backgroundColor: "white" }} />
+      <PageHeading page="Thống kê" />
       <div className="container p-2 text-white">
         <div className="text-info">
           <h5>THỐNG KÊ TỔNG QUAN HỆ THỐNG</h5>
