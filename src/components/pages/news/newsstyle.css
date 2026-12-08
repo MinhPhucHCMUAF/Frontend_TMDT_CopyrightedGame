@@ -116,6 +116,7 @@
     left: 10px;
     background-color: var(--news-yellow);
     color: #161a22;
+    text-decoration: none;
 }
 .news-card-body {
     display: flex;
@@ -150,6 +151,31 @@
     color: var(--news-muted);
     border: 1px dashed var(--news-border);
     border-radius: 10px;
+}
+
+.news-pagination {
+    margin-top: 32px;
+    gap: 6px;
+}
+.news-pagination .page-link {
+    border: 1px solid var(--news-border);
+    border-radius: 8px;
+    background-color: var(--news-surface);
+    color: var(--news-text);
+}
+.news-pagination .page-link:hover {
+    border-color: var(--news-red);
+    color: var(--news-text);
+}
+.news-pagination .page-item.active .page-link {
+    background-color: var(--news-red);
+    border-color: var(--news-red);
+    color: #fff;
+}
+.news-pagination .page-item.disabled .page-link {
+    background-color: var(--news-surface);
+    color: var(--news-muted);
+    opacity: 0.5;
 }
 
 .news-breadcrumb {

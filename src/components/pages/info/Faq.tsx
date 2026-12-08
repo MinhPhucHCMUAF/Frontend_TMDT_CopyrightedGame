@@ -66,7 +66,7 @@ function Faq() {
         {loading && <div className="info-empty">Đang tải câu hỏi...</div>}
         {!loading && faqs.length === 0 && (
           <div className="info-empty">
-            Không tải được câu hỏi. Hãy kiểm tra json-server đã chạy chưa.
+            Không tải được câu hỏi, vui lòng thử lại sau.
           </div>
         )}
         {!loading && faqs.length > 0 && result.length === 0 && (

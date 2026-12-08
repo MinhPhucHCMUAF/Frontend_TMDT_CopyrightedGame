@@ -107,9 +107,7 @@ function SupportRequest() {
       }
     } catch (err) {
       console.log(err);
-      setServerError(
-        "Gửi không thành công. Hãy kiểm tra json-server đã chạy chưa rồi thử lại.",
-      );
+      setServerError("Không kết nối được máy chủ, vui lòng thử lại sau.");
     }
     setSending(false);
   };
@@ -132,9 +130,7 @@ function SupportRequest() {
       }
     } catch (err) {
       console.log(err);
-      setSearchMessage(
-        "Không tra cứu được. Hãy kiểm tra json-server đã chạy chưa.",
-      );
+      setSearchMessage("Không tra cứu được, vui lòng thử lại sau.");
     }
   };
 

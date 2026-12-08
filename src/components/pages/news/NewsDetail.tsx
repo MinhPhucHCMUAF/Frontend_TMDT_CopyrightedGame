@@ -47,9 +47,12 @@ function NewsDetail() {
 
         <div className="row g-4">
           <article className="col-lg-8">
-            <span className="badge news-card-category position-static">
+            <Link
+              to={"/tin-tuc?loai=" + news.category}
+              className="badge news-card-category position-static"
+            >
               {news.category}
-            </span>
+            </Link>
             <h1 className="news-detail-title">{news.title}</h1>
             <div className="news-detail-meta">
               <span>
