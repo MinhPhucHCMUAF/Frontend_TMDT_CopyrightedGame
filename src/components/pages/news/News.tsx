@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { useNewsData } from "../../../hooks/useNewsData";
@@ -8,8 +9,11 @@ import "./newsstyle.css";
 function News() {
   const { news } = useNewsData();
   const [keyword, setKeyword] = useState("");
-  const [category, setCategory] = useState("Tất cả");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const category = searchParams.get("loai") || "Tất cả";
   const [sort, setSort] = useState("newest");
+  const [page, setPage] = useState(1);
+  const pageSize = 6;
 
   const categories = ["Tất cả"];
   news.forEach((n: any) => {
@@ -27,6 +31,27 @@ function News() {
       }
       return b.views - a.views;
     });
+
+  const totalPages = Math.ceil(result.length / pageSize);
+  const pageNews = result.slice((page - 1) * pageSize, page * pageSize);
+  const pages = [];
+  for (let i = 1; i <= totalPages; i++) {
+    pages.push(i);
+  }
+
+  const changeCategory = (item: string) => {
+    if (item === "Tất cả") {
+      setSearchParams({});
+    } else {
+      setSearchParams({ loai: item });
+    }
+    setPage(1);
+  };
+
+  const changePage = (number: number) => {
+    setPage(number);
+    window.scrollTo(0, 0);
+  };
 
   return (
     <div className="news-page py-4">
@@ -47,13 +72,19 @@ function News() {
               className="form-control"
               placeholder="Tìm bài viết theo tiêu đề..."
               value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
+              onChange={(e) => {
+                setKeyword(e.target.value);
+                setPage(1);
+              }}
             />
           </div>
           <select
             className="form-select news-sort"
             value={sort}
-            onChange={(e) => setSort(e.target.value)}
+            onChange={(e) => {
+              setSort(e.target.value);
+              setPage(1);
+            }}
           >
             <option value="newest">Mới nhất</option>
             <option value="popular">Nổi bật</option>
@@ -66,7 +97,7 @@ function News() {
               key={item}
               type="button"
               className={"news-category" + (item === category ? " active" : "")}
-              onClick={() => setCategory(item)}
+              onClick={() => changeCategory(item)}
             >
               {item}
             </button>
@@ -76,7 +107,7 @@ function News() {
         <p className="news-count">Tìm thấy {result.length} bài viết</p>
         {result.length > 0 ? (
           <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-            {result.map((n: any) => (
+            {pageNews.map((n: any) => (
               <div className="col" key={n.id}>
                 <NewsCard news={n} />
               </div>
@@ -86,6 +117,45 @@ function News() {
           <div className="news-empty">
             Không có bài viết nào phù hợp. Hãy thử từ khóa hoặc danh mục khác.
           </div>
+        )}
+
+        {totalPages > 1 && (
+          <ul className="pagination justify-content-center news-pagination">
+            <li className={"page-item" + (page === 1 ? " disabled" : "")}>
+              <button
+                type="button"
+                className="page-link"
+                onClick={() => changePage(page - 1)}
+              >
+                Trước
+              </button>
+            </li>
+            {pages.map((number) => (
+              <li
+                key={number}
+                className={"page-item" + (number === page ? " active" : "")}
+              >
+                <button
+                  type="button"
+                  className="page-link"
+                  onClick={() => changePage(number)}
+                >
+                  {number}
+                </button>
+              </li>
+            ))}
+            <li
+              className={"page-item" + (page === totalPages ? " disabled" : "")}
+            >
+              <button
+                type="button"
+                className="page-link"
+                onClick={() => changePage(page + 1)}
+              >
+                Sau
+              </button>
+            </li>
+          </ul>
         )}
       </div>
     </div>
