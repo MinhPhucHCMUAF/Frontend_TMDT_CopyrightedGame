@@ -1,104 +1,77 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { vouchers } from "../../data/vouchers.ts";
+import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../store/hooks.ts";
-import { applyVoucher } from "../../store/cartSlice.ts";
-import { useUsedVoucherCodes } from "../../hooks/usePricing.ts";
-import { useNow } from "../../hooks/useNow.ts";
-import { formatDateTime, formatVND } from "../../utils/format.ts";
-import { voucherStatus } from "../../utils/voucher.ts";
+import { applyVoucher, removeVoucher } from "../../store/cartSlice.ts";
+import { usePricing, useUsedVoucherCodes } from "../../hooks/usePricing.ts";
+import { findVoucher } from "../../data/vouchers.ts";
+import { checkVoucher } from "../../utils/voucher.ts";
+import { formatVND } from "../../utils/format.ts";
 
-const statusLabel = {
-  available: { text: "Có thể dùng", badge: "text-bg-success" },
-  used: { text: "Đã sử dụng", badge: "text-bg-secondary" },
-  expired: { text: "Hết hạn", badge: "text-bg-danger" },
-};
-
-export default function MyVouchers() {
+// Ô nhập mã giảm giá, dùng ở giỏ hàng và trang thanh toán
+export function VoucherBox() {
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
-  const cartCount = useAppSelector((s) => s.cart.items.length);
+  const user = useAppSelector((s) => s.auth.user);
   const used = useUsedVoucherCodes();
-  const now = useNow(false);
-  const [tab, setTab] = useState<"available" | "inactive">("available");
-  const [copied, setCopied] = useState<string | null>(null);
+  const { subtotal, code, voucher, discount, error } = usePricing();
+  const [input, setInput] = useState("");
+  const [message, setMessage] = useState("");
 
-  const rows = vouchers.map((v) => ({ v, status: voucherStatus(v, used, now) }));
-  const list = rows.filter((r) => (tab === "available" ? r.status === "available" : r.status !== "available"));
-
-  const copy = async (code: string) => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(code);
-      setTimeout(() => setCopied((cur) => (cur === code ? null : cur)), 1200);
-    } catch {
-      // clipboard bị chặn: bỏ qua
-    }
-  };
-
-  const handleUse = (code: string) => {
-    dispatch(applyVoucher(code));
-    navigate(cartCount > 0 ? "/cart" : "/products");
+  const handleApply = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const text = input.trim();
+    if (!text) return setMessage("Vui lòng nhập mã giảm giá.");
+    const found = findVoucher(text);
+    const check = checkVoucher(text, subtotal, used);
+    if (!found || check.error) return setMessage(check.error ?? "Mã giảm giá không tồn tại.");
+    dispatch(applyVoucher(found.code));
+    setInput("");
+    setMessage("");
   };
 
   return (
     <div>
-      <h1 className="h4 fw-bold mb-3">Mã giảm giá của tôi</h1>
+      <label className="form-label fw-semibold mb-1">Mã giảm giá</label>
 
-      <ul className="nav nav-pills mb-3 gap-1">
-        {(
-          [
-            ["available", `Có thể dùng (${rows.filter((r) => r.status === "available").length})`],
-            ["inactive", `Đã dùng / Hết hạn (${rows.filter((r) => r.status !== "available").length})`],
-          ] as const
-        ).map(([id, label]) => (
-          <li className="nav-item" key={id}>
-            <button
-              className={`nav-link py-1 ${tab === id ? "active bg-dark" : "text-dark bg-white"}`}
-              onClick={() => setTab(id)}
-            >
-              {label}
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      {list.length === 0 && (
-        <div className="card border-0 shadow-sm">
-          <div className="card-body text-center text-muted py-5">Không có mã giảm giá nào.</div>
+      {code && (
+        <div
+          className={`alert ${error ? "alert-danger" : "alert-success"} py-2 d-flex justify-content-between align-items-center gap-2 mb-2`}
+        >
+          <div className="small">
+            <strong>{code}</strong>
+            {voucher && <> - giảm {formatVND(discount)}</>}
+            {error && <div>{error}</div>}
+          </div>
+          <button
+            type="button"
+            className="btn btn-sm btn-outline-dark"
+            onClick={() => dispatch(removeVoucher())}
+          >
+            Gỡ
+          </button>
         </div>
       )}
 
-      {list.map(({ v, status }) => {
-        const meta = statusLabel[status];
-        return (
-          <div key={v.code} className={`card voucher-card mb-3 ${status !== "available" ? "disabled" : ""}`}>
-            <div className="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
-              <div>
-                <div className="mb-1">
-                  <span className="voucher-code me-2">{v.code}</span>
-                  <span className={`badge ${meta.badge}`}>{meta.text}</span>
-                </div>
-                <div className="fw-bold">{v.title}</div>
-                <div className="small">{v.description}</div>
-                <div className="small text-muted">
-                  Đơn tối thiểu {formatVND(v.minOrder)} · HSD: {formatDateTime(v.expiresAt)}
-                </div>
-              </div>
-              <div className="d-flex gap-2">
-                <button className="btn btn-sm btn-outline-secondary" onClick={() => copy(v.code)}>
-                  {copied === v.code ? "Đã chép" : "Sao chép"}
-                </button>
-                {status === "available" && (
-                  <button className="btn btn-sm btn-warning fw-semibold" onClick={() => handleUse(v.code)}>
-                    Dùng ngay
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        );
-      })}
+      {!code && (
+        <form className="d-flex gap-2" onSubmit={handleApply} noValidate>
+          <input
+            className={`form-control ${message ? "is-invalid" : ""}`}
+            placeholder="Nhập mã (VD: WELCOME10)"
+            value={input}
+            onChange={(e) => {
+              setInput(e.target.value);
+              setMessage("");
+            }}
+          />
+          <button className="btn btn-outline-dark text-nowrap">Áp dụng</button>
+        </form>
+      )}
+      {message && <div className="text-danger small mt-1">{message}</div>}
+
+      <div className="small mt-1">
+        <Link to={user ? "/account/vouchers" : "/login"} state={user ? undefined : { from: "/cart" }}>
+          {user ? "Xem mã giảm giá của tôi" : "Đăng nhập để xem mã giảm giá của bạn"}
+        </Link>
+      </div>
     </div>
   );
 }
