@@ -14,7 +14,9 @@ export function useNewsDetailData(id: any) {
         const resNews = await fetch(`${API_URL}/news/${id}`);
         if (resNews.ok) {
           const dataNews = await resNews.json();
-          const resRelated = await fetch(`${API_URL}/news?category=${dataNews.category}`);
+          const resRelated = await fetch(
+            `${API_URL}/news?category=${dataNews.category}`,
+          );
           const dataRelated = await resRelated.json();
           if (ignore) {
             return;
@@ -26,7 +28,11 @@ export function useNewsDetailData(id: any) {
             body: JSON.stringify({ views: dataNews.views }),
           });
           setNews(dataNews);
-          setRelated(dataRelated.filter((n: any) => n.id != id).slice(0, 3));
+          setRelated(
+            dataRelated
+              .filter((n: any) => Number(n.id) !== Number(id))
+              .slice(0, 3),
+          );
           window.scrollTo(0, 0);
         } else {
           setNews(null);
