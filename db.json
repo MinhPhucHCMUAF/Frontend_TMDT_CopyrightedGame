@@ -237,42 +237,42 @@
     {
       "id": 1,
       "name": "CD PROJEKT RED",
-      "gameCount": 14
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CD_Projekt_RED_logo.png"
     },
     {
       "id": 2,
       "name": "Larian Studios",
-      "gameCount": 6
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/LarianStudiosLogo.png"
     },
     {
       "id": 3,
       "name": "Capcom",
-      "gameCount": 120
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Capcom_logo.svg"
     },
     {
       "id": 4,
       "name": "Ubisoft",
-      "gameCount": 210
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Ubisoft_logo.svg/500px-Ubisoft_logo.svg.png"
     },
     {
       "id": 5,
       "name": "Bandai Namco",
-      "gameCount": 160
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandai_Namco_Holdings_logo_%282022%2C_with_tagline%29.svg"
     },
     {
       "id": 6,
       "name": "Electronic Arts",
-      "gameCount": 180
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Electronic_Arts_Logo_2020.png"
     },
     {
       "id": 7,
       "name": "Game Science",
-      "gameCount": 8
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Game_Science_text_logo.png"
     },
     {
       "id": 8,
       "name": "Paradox Interactive",
-      "gameCount": 90
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Stellaris_logo.svg"
     }
   ],
   "product-game": [
@@ -280,155 +280,145 @@
       "id": 1,
       "title": "Cyberpunk 2077",
       "summary": "Game nhập vai hành động thế giới mở trong tương lai, nơi người chơi khám phá Night City.",
+      "detail": "Cyberpunk 2077 đưa người chơi đến Night City, một thành phố tương lai rộng lớn nơi công nghệ phát triển vượt bậc nhưng xã hội bị chi phối bởi các tập đoàn quyền lực. Người chơi vào vai V, một lính đánh thuê đang tìm cách sinh tồn và trở nên nổi tiếng trong thế giới ngầm. Trong quá trình khám phá, người chơi sẽ thực hiện các nhiệm vụ, chiến đấu với kẻ thù, nâng cấp cơ thể bằng công nghệ cyberware và đưa ra những lựa chọn ảnh hưởng trực tiếp đến diễn biến câu chuyện. Game kết hợp giữa hành động góc nhìn thứ nhất, nhập vai, khám phá thế giới mở và hệ thống phát triển nhân vật đa dạng.",
       "categoryID": 2,
       "publisherID": 1,
       "image": "https://images.gog-statics.com/1b6963d25e96ca334bd3a2f85cb2899c252403b63d84e65835427d4df4ddb86a_ggvgl_2x.jpg",
       "date": "2026-11-06",
       "price": 1290000,
-      "rating": [4, 2, 3, 3.5, 5],
-      "views": 0
+      "rating": [5, 4, 5, 4, 5],
+      "download": 0,
+      "os": "Windows 10 64-bit",
+      "cpu": "Intel Core i7-6700 / AMD Ryzen 5 1600",
+      "ram": "12 GB",
+      "gpu": "GeForce GTX 1060 6GB / Radeon RX 580 8GB",
+      "storage": "70 GB SSD"
     },
     {
       "id": 2,
       "title": "Monster Hunter Wilds",
       "summary": "Game hành động nhập vai săn quái vật với hệ thống chiến đấu đa dạng và thế giới sinh thái sống động.",
+      "detail": "Monster Hunter Wilds đưa người chơi đến Forbidden Lands, một vùng đất hoang dã với hệ sinh thái phong phú và những loài quái vật khổng lồ. Người chơi vào vai một thợ săn thuộc đội nghiên cứu, thực hiện nhiệm vụ khám phá các khu vực chưa được biết đến và tìm hiểu những bí ẩn của vùng đất này. Gameplay tập trung vào việc săn quái vật, thu thập nguyên liệu và chế tạo trang bị. Mỗi loại vũ khí có phong cách chiến đấu riêng, đòi hỏi người chơi phải nghiên cứu điểm yếu và hành vi của từng quái vật. Môi trường thay đổi theo thời tiết và thời gian, tạo nên những thử thách khác nhau trong mỗi chuyến đi săn.",
       "categoryID": 1,
       "publisherID": 3,
       "image": "https://images.gog-statics.com/b6f1a88d2ea8cb900d67390c96023afb6bb8e96d6383dd39c405e6918cd83d9b_ggvgl_2x.jpg",
       "date": "2026-11-04",
-      "price": 1290000,
-      "rating": [4, 2, 3, 3.5, 5],
-      "views": 0
+      "price": 1500000,
+      "rating": [4, 5, 4, 3, 5],
+      "download": 0,
+      "os": "Windows 10/11 64-bit",
+      "cpu": "Intel Core i5-10400 / AMD Ryzen 5 3600X",
+      "ram": "16 GB",
+      "gpu": "GeForce GTX 1660 Super / Radeon RX 5500 XT",
+      "storage": "75 GB SSD"
     },
     {
       "id": 3,
       "title": "Black Myth: Wukong",
       "summary": "Game hành động nhập vai lấy cảm hứng từ Tây Du Ký, nổi bật với những trận chiến boss đầy thử thách.",
+      "detail": "Black Myth: Wukong là game hành động nhập vai lấy cảm hứng từ tác phẩm Tây Du Ký nổi tiếng của Trung Quốc. Người chơi hóa thân thành Thiên Mệnh Nhân, bước vào hành trình khám phá những vùng đất huyền bí và đối đầu với các thế lực thần thoại. Game nổi bật với hệ thống chiến đấu sử dụng gậy Như Ý, khả năng biến hình, phép thuật và nhiều kỹ năng đặc biệt. Người chơi sẽ phải đối mặt với những con boss có sức mạnh và phong cách chiến đấu khác nhau, đòi hỏi khả năng né tránh, phản công và sử dụng kỹ năng hợp lý. Đồ họa Unreal Engine 5 tái hiện thế giới thần thoại với môi trường chi tiết, hiệu ứng chiến đấu đẹp mắt và những khung cảnh đậm chất phương Đông.",
       "categoryID": 1,
       "publisherID": 7,
       "image": "https://images.gog-statics.com/18c6036abe2e41d0e5042ad3959213ec412d3423b52dc22b21e16aca04394024_ggvgl_2x.jpg",
       "date": "2026-11-02",
-      "price": 1290000,
-      "rating": [4, 2, 3, 3.5, 5],
-      "views": 0
+      "price": 800000,
+      "rating": [3, 3, 2, 1, 4],
+      "download": 0,
+      "os": "Windows 10 64-bit",
+      "cpu": "Intel Core i5-8400 / AMD Ryzen 5 1600",
+      "ram": "16 GB",
+      "gpu": "GeForce GTX 1060 6GB / Radeon RX 580 8GB",
+      "storage": "130 GB SSD"
     },
     {
       "id": 4,
       "title": "Baldur's Gate 3",
       "summary": "Game nhập vai theo lượt với cốt truyện phân nhánh, hệ thống chiến đấu chiến thuật và thế giới giả tưởng rộng lớn.",
+      "detail": "Baldur's Gate 3 là game nhập vai chiến thuật lấy bối cảnh thế giới giả tưởng Forgotten Realms trong vũ trụ Dungeons & Dragons. Người chơi tạo nhân vật của riêng mình hoặc lựa chọn các nhân vật có sẵn để bắt đầu hành trình chống lại mối đe dọa từ những sinh vật ký sinh bí ẩn. Game sở hữu hệ thống cốt truyện phân nhánh, trong đó các quyết định và cách tương tác của người chơi có thể thay đổi đáng kể diễn biến câu chuyện. Hệ thống chiến đấu theo lượt yêu cầu người chơi tận dụng địa hình, kỹ năng, phép thuật và khả năng phối hợp giữa các thành viên trong nhóm. Ngoài chiến đấu, người chơi còn có thể khám phá thế giới, giải câu đố, đối thoại và xây dựng mối quan hệ với các nhân vật đồng hành.",
       "categoryID": 4,
       "publisherID": 2,
       "image": "https://images.gog-statics.com/48327bab9f9d3b910cb476a59f9123fdb523fafe408cf3f72059073bf3360619_ggvgl_2x.jpg",
       "date": "2026-10-30",
-      "price": 1290000,
-      "rating": [4, 2, 3, 3.5, 5],
-      "views": 0
+      "price": 900000,
+      "rating": [5, 5, 5, 4, 5],
+      "download": 0,
+      "os": "Windows 10 64-bit",
+      "cpu": "Intel i5-4690 / AMD FX 4350",
+      "ram": "8 GB",
+      "gpu": "GeForce GTX 970 / Radeon RX 480 (4GB+ VRAM)",
+      "storage": "150 GB SSD"
     },
     {
       "id": 5,
       "title": "Kingdom Come: Deliverance II",
       "summary": "Game nhập vai thế giới mở lấy bối cảnh Bohemia thế kỷ 15 với lối chơi chân thực.",
+      "detail": "Kingdom Come: Deliverance II đưa người chơi trở lại vùng đất Bohemia vào thế kỷ 15, trong thời kỳ đầy biến động của lịch sử châu Âu. Người chơi tiếp tục theo chân Henry, một chàng trai bình thường bị cuốn vào những cuộc xung đột chính trị và chiến tranh giữa các thế lực. Game xây dựng thế giới mở mang phong cách trung cổ chân thực với các thành phố, làng mạc, lâu đài và vùng nông thôn rộng lớn. Người chơi có thể tham gia chiến đấu bằng kiếm, cung tên, thương và nhiều loại vũ khí khác. Bên cạnh chiến đấu, game còn có các hoạt động như giao tiếp, chế tạo, rèn vũ khí, cưỡi ngựa và hoàn thành nhiệm vụ theo nhiều cách khác nhau. Hệ thống lựa chọn và hành động của người chơi ảnh hưởng đến cách các nhân vật trong thế giới phản ứng.",
       "categoryID": 2,
       "publisherID": 8,
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
-      "price": 1290000,
-      "rating": [4, 2, 3, 3.5, 5],
-      "views": 0
+      "price": 1155266,
+      "rating": [5, 2, 1, 1, 1],
+      "download": 0,
+      "os": "Windows 10 64-bit",
+      "cpu": "Intel Core i5-8400 / AMD Ryzen 5 2600",
+      "ram": "12 GB",
+      "gpu": "GeForce GTX 1070 / Radeon RX 5600 XT",
+      "storage": "100 GB SSD"
     },
     {
       "id": 6,
       "title": "Cities: Skylines II",
       "summary": "Game mô phỏng xây dựng và quản lý thành phố với hệ thống giao thông, kinh tế và quy hoạch chi tiết.",
+      "detail": "Cities: Skylines II là game mô phỏng xây dựng và quản lý thành phố, cho phép người chơi tạo nên một đô thị từ những khu dân cư nhỏ đến một thành phố hiện đại quy mô lớn. Người chơi chịu trách nhiệm quy hoạch đường sá, phân chia khu vực dân cư, thương mại và công nghiệp, đồng thời quản lý ngân sách, thuế, điện, nước và các dịch vụ công cộng. Hệ thống giao thông được mô phỏng chi tiết với nhiều phương tiện và tình huống lưu thông khác nhau. Mỗi quyết định quy hoạch đều có thể ảnh hưởng đến sự phát triển kinh tế, môi trường và chất lượng cuộc sống của cư dân. Game mang đến trải nghiệm xây dựng thành phố tự do, đòi hỏi khả năng tư duy chiến lược và quản lý tài nguyên lâu dài.",
       "categoryID": 3,
       "publisherID": 8,
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1290000,
-      "rating": [4, 2, 3, 3.5, 5],
-      "views": 0
+      "rating": [3, 3, 3, 3, 4],
+      "download": 0,
+      "os": "Windows 10 64-bit",
+      "cpu": "Intel Core i7-6700K / AMD Ryzen 5 2600X",
+      "ram": "8 GB",
+      "gpu": "GeForce GTX 970 4GB / Radeon RX 480 4GB",
+      "storage": "60 GB"
     },
     {
       "id": 7,
       "title": "Dead Space",
       "summary": "Game kinh dị sinh tồn trong không gian, nơi người chơi phải đối mặt với những sinh vật ngoài hành tinh đáng sợ.",
       "categoryID": 5,
+      "detail": "Dead Space là game kinh dị sinh tồn lấy bối cảnh trên con tàu khai thác không gian USG Ishimura. Người chơi vào vai Isaac Clarke, một kỹ sư được cử đến sửa chữa con tàu nhưng nhanh chóng phát hiện nơi đây đã trở thành địa ngục với sự xuất hiện của những sinh vật ngoài hành tinh đáng sợ mang tên Necromorph. Người chơi phải khám phá các khu vực tối tăm, tìm kiếm tài nguyên, giải quyết những vấn đề kỹ thuật và chiến đấu để sinh tồn. Điểm đặc trưng của game là cơ chế chiến đấu tập trung vào việc phá hủy từng bộ phận cơ thể của kẻ địch thay vì chỉ gây sát thương thông thường. Âm thanh, ánh sáng và môi trường được thiết kế nhằm tạo cảm giác căng thẳng, cô lập và hồi hộp trong suốt hành trình.",
       "publisherID": 6,
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1290000,
-      "rating": [4, 2, 3, 3.5, 5],
-      "views": 0
+      "rating": [3, 4, 3, 4, 5],
+      "download": 0,
+      "os": "Windows 10 64-bit",
+      "cpu": "Intel Core i5-8600K / AMD Ryzen 5 2600",
+      "ram": "16 GB",
+      "gpu": "GeForce GTX 1060 / Radeon RX 5700",
+      "storage": "50 GB SSD"
     },
     {
       "id": 8,
       "title": "Resident Evil 4",
       "summary": "Game hành động kinh dị sinh tồn với nhiệm vụ giải cứu con gái tổng thống và đối đầu với những sinh vật nguy hiểm.",
+      "detail": "Resident Evil 4 đưa người chơi vào vai Leon S. Kennedy, một đặc vụ được giao nhiệm vụ giải cứu con gái của Tổng thống Mỹ tại một ngôi làng hẻo lánh ở châu Âu. Tại đây, Leon phải đối mặt với một giáo phái bí ẩn cùng những sinh vật bị kiểm soát bởi ký sinh trùng Las Plagas. Game kết hợp giữa hành động góc nhìn thứ ba và yếu tố kinh dị sinh tồn, yêu cầu người chơi quản lý đạn dược, vật phẩm hồi phục và tài nguyên một cách hợp lý. Người chơi có thể sử dụng nhiều loại vũ khí, nâng cấp trang bị, giải câu đố và chiến đấu với những kẻ thù có khả năng biến đổi đáng sợ. Hành trình giải cứu còn đưa người chơi qua nhiều môi trường khác nhau như ngôi làng, lâu đài và khu nghiên cứu bí mật.",
       "categoryID": 5,
       "publisherID": 3,
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1290000,
-      "rating": [4, 2, 3, 3.5, 5],
-      "views": 0
-    }
-  ],
-  "gameCards": [
-    {
-      "id": 1,
-      "name": "Steam Wallet",
-      "denomination": "50.000đ",
-      "price": 50000,
-      "description": "Nạp tiền vào ví Steam"
-    },
-    {
-      "id": 2,
-      "name": "PlayStation",
-      "denomination": "100.000đ",
-      "price": 100000,
-      "description": "Thẻ nạp PlayStation Store"
-    },
-    {
-      "id": 3,
-      "name": "Xbox",
-      "denomination": "100.000đ",
-      "price": 100000,
-      "description": "Thẻ nạp Xbox Gift Card"
-    },
-    {
-      "id": 4,
-      "name": "Nintendo eShop",
-      "denomination": "150.000đ",
-      "price": 150000,
-      "description": "Thẻ nạp Nintendo eShop"
-    },
-    {
-      "id": 5,
-      "name": "Battle.net",
-      "denomination": "100.000đ",
-      "price": 100000,
-      "description": "Nạp tiền vào tài khoản Battle.net"
-    },
-    {
-      "id": 6,
-      "name": "Garena",
-      "denomination": "20.000đ",
-      "price": 20000,
-      "description": "Thẻ nạp Garena"
-    },
-    {
-      "id": 7,
-      "name": "Riot Games",
-      "denomination": "200.000đ",
-      "price": 200000,
-      "description": "Thẻ nạp Riot Points (RP)"
-    },
-    {
-      "id": 8,
-      "name": "VTC",
-      "denomination": "100.000đ",
-      "price": 100000,
-      "description": "Thẻ nạp VTC Game"
+      "rating": [5, 1, 2, 3, 3],
+      "download": 0,
+      "os": "Windows 10 64-bit",
+      "cpu": "Intel Core i5-7500 / AMD Ryzen 3 1200",
+      "ram": "8 GB",
+      "gpu": "GeForce GTX 1050 Ti / Radeon RX 560 with 4GB VRAM",
+      "storage": "60 GB SSD"
     }
   ],
   "vouchers": [
@@ -437,7 +427,6 @@
       "voucherName": "Giảm giá mùa hè",
       "voucherCode": "SUMMER50",
       "discountAmount": 50000,
-      "description": "Giảm cho đơn hàng bất kỳ",
       "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1794406274/voucher1.png",
       "createdAt": "2026-10-01",
       "expiredAt": "2026-12-31"
@@ -447,7 +436,6 @@
       "voucherName": "Ưu đãi khách hàng mới",
       "voucherCode": "WELCOME100",
       "discountAmount": 100000,
-      "description": "Giảm cho khách hàng mới",
       "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1794405673/voucher2.png",
       "createdAt": "2026-10-15",
       "expiredAt": "2026-11-30"
@@ -457,7 +445,6 @@
       "voucherName": "Tri ân thành viên Gold",
       "voucherCode": "GOLDVIP",
       "discountAmount": 150000,
-      "description": "Giảm 150.000đ dành riêng cho thành viên hạng Gold",
       "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1794405815/voucher3.png",
       "createdAt": "2026-11-01",
       "expiredAt": "2026-12-15"
@@ -467,7 +454,6 @@
       "voucherName": "Giảm giá giữa tháng",
       "voucherCode": "MIDMONTH",
       "discountAmount": 30000,
-      "description": "Giảm 30.000đ cho đơn hàng từ 200.000đ",
       "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1794406110/voucher4.png",
       "createdAt": "2026-11-10",
       "expiredAt": "2026-11-20"
@@ -477,7 +463,6 @@
       "voucherName": "Miễn phí vận chuyển",
       "voucherCode": "FREESHIP20",
       "discountAmount": 20000,
-      "description": "Hỗ trợ 20.000đ phí vận chuyển cho đơn từ 150.000đ",
       "voucherImage": "/img/voucher5.png",
       "createdAt": "2026-11-01",
       "expiredAt": "2026-11-30"
@@ -487,7 +472,6 @@
       "voucherName": "Săn sale Black Friday",
       "voucherCode": "BLACKFRIDAY",
       "discountAmount": 200000,
-      "description": "Giảm cực sốc 200.000đ cho đơn hàng từ 1.000.000đ",
       "voucherImage": "/img/voucher6.png",
       "createdAt": "2026-11-20",
       "expiredAt": "2026-11-28"
@@ -497,7 +481,6 @@
       "voucherName": "Món quà sinh nhật",
       "voucherCode": "HAPPYBDAY",
       "discountAmount": 80000,
-      "description": "Ưu đãi mừng sinh nhật khách hàng trong tháng",
       "voucherImage": "/img/voucher7.png",
       "createdAt": "2026-10-01",
       "expiredAt": "2026-12-31"
@@ -507,11 +490,327 @@
       "voucherName": "Chào tháng 12",
       "voucherCode": "DECEMBER30",
       "discountAmount": 30000,
-      "description": "Giảm ngay 30.000đ mừng tháng cuối năm",
       "voucherImage": "/img/voucher8.png",
       "createdAt": "2026-12-01",
       "expiredAt": "2026-12-31"
     }
   ],
-  "contacts": []
+  "contacts": [],
+  "guides": [
+    {
+      "id": "mua-hang",
+      "platform": "Mua hàng",
+      "title": "Các bước mua game trên KHO GAME",
+      "steps": [
+        {
+          "title": "Chọn game",
+          "text": "Tìm game bằng ô tìm kiếm hoặc danh mục. Kiểm tra nền tảng kích hoạt (Steam, GOG, Epic...) và cấu hình yêu cầu trước khi mua."
+        },
+        {
+          "title": "Thêm vào giỏ hàng",
+          "text": "Bấm Mua ngay hoặc Thêm vào giỏ. Nếu có mã giảm giá, bạn nhập ở bước thanh toán."
+        },
+        {
+          "title": "Thanh toán",
+          "text": "Chọn MoMo, ZaloPay, VNPay, thẻ Visa/Mastercard hoặc chuyển khoản. Đơn hàng được xác nhận ngay khi thanh toán thành công."
+        },
+        {
+          "title": "Nhận key",
+          "text": "Key được gửi qua email và hiển thị trong mục Đơn hàng của tôi trong vòng 1–5 phút."
+        }
+      ]
+    },
+    {
+      "id": "steam",
+      "platform": "Steam",
+      "title": "Kích hoạt key trên Steam",
+      "steps": [
+        {
+          "title": "Mở Steam",
+          "text": "Cài đặt và đăng nhập ứng dụng Steam trên máy tính."
+        },
+        {
+          "title": "Chọn kích hoạt sản phẩm",
+          "text": "Vào menu Trò chơi (Games) và chọn Kích hoạt sản phẩm trên Steam."
+        },
+        {
+          "title": "Nhập key",
+          "text": "Dán mã key nhận được qua email, đồng ý điều khoản và bấm Tiếp tục."
+        },
+        {
+          "title": "Tải game",
+          "text": "Game xuất hiện trong Thư viện. Bấm Cài đặt để tải về và bắt đầu chơi."
+        }
+      ]
+    },
+    {
+      "id": "gog",
+      "platform": "GOG",
+      "title": "Kích hoạt key trên GOG",
+      "steps": [
+        {
+          "title": "Đăng nhập GOG",
+          "text": "Đăng nhập tài khoản tại gog.com hoặc ứng dụng GOG Galaxy."
+        },
+        {
+          "title": "Mở trang đổi mã",
+          "text": "Truy cập gog.com/redeem hoặc chọn Thêm game, Đổi mã sản phẩm trong GOG Galaxy."
+        },
+        {
+          "title": "Nhập key",
+          "text": "Dán mã key và bấm Tiếp tục để xác nhận."
+        },
+        {
+          "title": "Cài đặt",
+          "text": "Game được thêm vào thư viện GOG, bấm Cài đặt để tải về."
+        }
+      ]
+    },
+    {
+      "id": "epic",
+      "platform": "Epic Games",
+      "title": "Kích hoạt key trên Epic Games",
+      "steps": [
+        {
+          "title": "Mở Epic Games Launcher",
+          "text": "Đăng nhập tài khoản Epic Games trên ứng dụng hoặc trang store.epicgames.com."
+        },
+        {
+          "title": "Chọn đổi mã",
+          "text": "Bấm vào ảnh đại diện ở góc phải và chọn Đổi mã (Redeem Code)."
+        },
+        {
+          "title": "Nhập key",
+          "text": "Dán mã key, bấm Đổi mã và xác nhận lần nữa."
+        },
+        {
+          "title": "Tải game",
+          "text": "Game xuất hiện trong Thư viện của Epic Games Launcher."
+        }
+      ]
+    },
+    {
+      "id": "xbox",
+      "platform": "Xbox",
+      "title": "Kích hoạt key trên Xbox",
+      "steps": [
+        {
+          "title": "Mở trang đổi mã",
+          "text": "Truy cập microsoft.com/redeem hoặc vào Microsoft Store trên máy Xbox."
+        },
+        {
+          "title": "Đăng nhập",
+          "text": "Đăng nhập tài khoản Microsoft dùng trên máy Xbox hoặc PC."
+        },
+        {
+          "title": "Nhập key",
+          "text": "Nhập mã gồm 25 ký tự và bấm Tiếp theo để xác nhận."
+        },
+        {
+          "title": "Tải game",
+          "text": "Game được thêm vào mục Game và ứng dụng của tôi để tải về."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "id": 1,
+      "category": "Mua hàng",
+      "question": "Mua game trên KHO GAME có phải game bản quyền không?",
+      "answer": "Tất cả key bán trên KHO GAME đều là key bản quyền lấy từ nhà phát hành hoặc đại lý chính thức, kích hoạt trên Steam, GOG, Epic Games, Xbox..."
+    },
+    {
+      "id": 2,
+      "category": "Mua hàng",
+      "question": "Bao lâu thì tôi nhận được key sau khi mua?",
+      "answer": "Key được gửi tự động qua email và hiển thị trong mục Đơn hàng của tôi trong vòng 1–5 phút sau khi thanh toán thành công."
+    },
+    {
+      "id": 3,
+      "category": "Mua hàng",
+      "question": "Tôi có cần tạo tài khoản để mua game không?",
+      "answer": "Bạn nên tạo tài khoản để lưu lịch sử đơn hàng, tích điểm và xem lại key đã mua bất cứ lúc nào."
+    },
+    {
+      "id": 4,
+      "category": "Thanh toán",
+      "question": "KHO GAME hỗ trợ những hình thức thanh toán nào?",
+      "answer": "Bạn có thể thanh toán bằng MoMo, ZaloPay, VNPay, thẻ Visa/Mastercard hoặc chuyển khoản ngân hàng."
+    },
+    {
+      "id": 5,
+      "category": "Thanh toán",
+      "question": "Tôi đã thanh toán nhưng đơn hàng chưa được xác nhận?",
+      "answer": "Với chuyển khoản ngân hàng, hệ thống cần 5–15 phút để đối soát. Nếu quá 30 phút, hãy gửi Yêu cầu hỗ trợ kèm ảnh chụp giao dịch."
+    },
+    {
+      "id": 6,
+      "category": "Thanh toán",
+      "question": "Có xuất hóa đơn VAT không?",
+      "answer": "Có. Bạn ghi thông tin công ty khi thanh toán hoặc liên hệ hỗ trợ trong vòng 7 ngày kể từ ngày mua."
+    },
+    {
+      "id": 7,
+      "category": "Kích hoạt key",
+      "question": "Kích hoạt key ở đâu?",
+      "answer": "Mỗi game ghi rõ nền tảng kích hoạt trên trang sản phẩm. Xem trang Hướng dẫn để biết các bước kích hoạt trên Steam, GOG, Epic Games và Xbox."
+    },
+    {
+      "id": 8,
+      "category": "Kích hoạt key",
+      "question": "Key báo lỗi đã được sử dụng thì làm sao?",
+      "answer": "Hãy chụp màn hình thông báo lỗi và gửi Yêu cầu hỗ trợ trong vòng 7 ngày. Chúng tôi sẽ kiểm tra và đổi key mới hoặc hoàn tiền."
+    },
+    {
+      "id": 9,
+      "category": "Kích hoạt key",
+      "question": "Key có bị giới hạn khu vực không?",
+      "answer": "Một số game chỉ kích hoạt được tại khu vực nhất định. Thông tin khu vực được ghi trên trang sản phẩm, hãy kiểm tra trước khi mua."
+    },
+    {
+      "id": 10,
+      "category": "Đổi trả",
+      "question": "Tôi có được hoàn tiền nếu mua nhầm game không?",
+      "answer": "Key chưa được xem và chưa kích hoạt có thể hoàn tiền trong vòng 24 giờ. Key đã hiển thị hoặc đã kích hoạt sẽ không được hoàn."
+    },
+    {
+      "id": 11,
+      "category": "Đổi trả",
+      "question": "Tiền hoàn về đâu và mất bao lâu?",
+      "answer": "Tiền được hoàn về ví KHO GAME ngay lập tức, hoặc về tài khoản ngân hàng trong 3–7 ngày làm việc."
+    },
+    {
+      "id": 12,
+      "category": "Đổi trả",
+      "question": "Bảo hành key kéo dài bao lâu?",
+      "answer": "Mỗi key được bảo hành 7 ngày kể từ ngày mua đối với lỗi không kích hoạt được do nhà cung cấp."
+    }
+  ],
+  "policies": [
+    {
+      "id": "doi-tra",
+      "title": "Chính sách đổi trả và hoàn tiền",
+      "updatedAt": "2026-11-01",
+      "summary": "Quy định về việc đổi key lỗi, hoàn tiền và các trường hợp không áp dụng đổi trả khi mua game bản quyền tại KHO GAME.",
+      "sections": [
+        {
+          "heading": "Phạm vi áp dụng",
+          "paragraphs": [
+            "Chính sách áp dụng cho tất cả key game, thẻ nạp và gói combo mua trực tiếp trên website KHO GAME.",
+            "Do sản phẩm là mã kích hoạt kỹ thuật số, việc đổi trả chỉ áp dụng trong các trường hợp được nêu dưới đây."
+          ]
+        },
+        {
+          "heading": "Trường hợp được đổi key hoặc hoàn tiền",
+          "paragraphs": [
+            "Key báo lỗi đã được sử dụng, không hợp lệ hoặc sai khu vực so với mô tả trên trang sản phẩm.",
+            "Giao sai sản phẩm so với đơn hàng đã đặt.",
+            "Đơn hàng đã thanh toán nhưng không nhận được key sau 24 giờ."
+          ]
+        },
+        {
+          "heading": "Trường hợp không áp dụng",
+          "paragraphs": [
+            "Key đã được kích hoạt thành công trên tài khoản của khách hàng.",
+            "Khách hàng mua nhầm game hoặc đổi ý sau khi đã xem key.",
+            "Máy tính không đáp ứng cấu hình tối thiểu đã ghi trên trang sản phẩm."
+          ]
+        },
+        {
+          "heading": "Thời hạn và cách gửi yêu cầu",
+          "paragraphs": [
+            "Gửi Yêu cầu hỗ trợ trong vòng 7 ngày kể từ ngày mua, kèm mã đơn hàng, mã key và ảnh chụp màn hình thông báo lỗi.",
+            "Bộ phận hỗ trợ phản hồi trong 24 giờ làm việc."
+          ]
+        },
+        {
+          "heading": "Hình thức hoàn tiền",
+          "paragraphs": [
+            "Hoàn vào ví KHO GAME: nhận ngay sau khi yêu cầu được duyệt.",
+            "Hoàn về tài khoản ngân hàng hoặc ví điện tử: từ 3 đến 7 ngày làm việc."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bao-mat",
+      "title": "Chính sách bảo mật thông tin",
+      "updatedAt": "2026-11-01",
+      "summary": "KHO GAME cam kết bảo vệ thông tin cá nhân của khách hàng. Chính sách này giải thích chúng tôi thu thập, sử dụng và bảo vệ dữ liệu như thế nào.",
+      "sections": [
+        {
+          "heading": "Thông tin chúng tôi thu thập",
+          "paragraphs": [
+            "Họ tên, email, số điện thoại khi bạn đăng ký tài khoản hoặc gửi liên hệ.",
+            "Lịch sử đơn hàng, phương thức thanh toán đã chọn và các yêu cầu hỗ trợ.",
+            "Chúng tôi không lưu số thẻ ngân hàng. Việc thanh toán được xử lý bởi các cổng thanh toán đối tác."
+          ]
+        },
+        {
+          "heading": "Mục đích sử dụng",
+          "paragraphs": [
+            "Xử lý đơn hàng, gửi key và hóa đơn qua email.",
+            "Hỗ trợ khách hàng khi có sự cố về đơn hàng hoặc key.",
+            "Gửi thông tin khuyến mãi nếu bạn đồng ý nhận email ưu đãi."
+          ]
+        },
+        {
+          "heading": "Chia sẻ thông tin",
+          "paragraphs": [
+            "KHO GAME không bán hoặc cho thuê thông tin cá nhân của khách hàng.",
+            "Thông tin chỉ được chia sẻ với đối tác thanh toán và vận hành khi cần thiết để hoàn tất đơn hàng, hoặc khi cơ quan nhà nước có yêu cầu theo quy định pháp luật."
+          ]
+        },
+        {
+          "heading": "Bảo vệ dữ liệu",
+          "paragraphs": [
+            "Dữ liệu được truyền qua kết nối mã hóa HTTPS và lưu trữ trên máy chủ có kiểm soát truy cập.",
+            "Bạn nên đặt mật khẩu mạnh và không chia sẻ tài khoản cho người khác."
+          ]
+        },
+        {
+          "heading": "Quyền của khách hàng",
+          "paragraphs": [
+            "Bạn có quyền xem, chỉnh sửa hoặc yêu cầu xóa thông tin cá nhân bằng cách liên hệ bộ phận hỗ trợ.",
+            "Bạn có thể hủy nhận email khuyến mãi bất cứ lúc nào qua liên kết ở cuối mỗi email."
+          ]
+        }
+      ]
+    }
+  ],
+  "tickets": [],
+  "comments": [
+    {
+      "id": 1,
+      "userName": "DanTDM",
+      "userAvatar": "https://i.pravatar.cc/150?img=12",
+      "rating": 5,
+      "date": "2026-11-20",
+      "content": "Game cực kỳ hấp dẫn, đồ họa đẹp, cốt truyện lôi cuốn. Rất đáng để trải nghiệm!"
+    },
+    {
+      "id": 2,
+      "userName": "Jaki Natsumi",
+      "userAvatar": "https://i.pravatar.cc/150?img=11",
+      "rating": 3,
+      "date": "2026-11-22",
+      "content": "Gameplay tốt, thế giới mở rộng lớn. Tuy nhiên đôi lúc vẫn có một số lỗi nhỏ."
+    },
+    {
+      "id": 3,
+      "userName": "Cris Devil Gamer",
+      "userAvatar": "https://i.pravatar.cc/150?img=13",
+      "rating": 2,
+      "date": "2026-11-25",
+      "content": "Âm thanh và hình ảnh rất tuyệt vời. Đây là một trong những game mình yêu thích nhất."
+    }
+  ],
+  "ratingOptions": [
+    { "value": 1, "label": "Rất tệ" },
+    { "value": 2, "label": "Tệ" },
+    { "value": 3, "label": "Trung bình" },
+    { "value": 4, "label": "Tốt" },
+    { "value": 5, "label": "Rất tốt" }
+  ]
 }

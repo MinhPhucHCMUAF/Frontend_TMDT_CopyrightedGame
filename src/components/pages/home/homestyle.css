@@ -1,0 +1,190 @@
+body {
+  background-color: #13213f;
+}
+.hero {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  border-radius: 16px;
+}
+.hero .carousel-item {
+  position: relative;
+}
+.carousel-publisher {
+  width: 90%;
+  height: 400px;
+  margin: 10px auto;
+  overflow: hidden;
+  position: relative;
+}
+.track {
+  gap: 1em;
+}
+.group {
+  gap: 1em;
+  animation: spin 10s linear infinite;
+}
+.carousel-inner,
+.carousel-item {
+  width: 100%;
+  height: 100%;
+}
+.hero .carousel-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hero .carousel-caption {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 100%;
+  padding: 40px;
+  text-align: left;
+  pointer-events: none;
+  background: rgba(39, 37, 37, 0.5);
+  backdrop-filter: none;
+}
+
+.btn-buy {
+  padding: 13px 25px;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+.btn-buy:hover {
+  background: #c82333;
+  transform: translateY(-3px);
+}
+.hero .carousel-caption .btn-buy {
+  pointer-events: auto;
+  position: relative;
+  z-index: 3;
+}
+.promotion-banner {
+  background: linear-gradient(to right, rgb(135, 21, 21), rgb(193, 33, 33));
+  padding: 15px;
+}
+.features-banner {
+  background: #101e33;
+  border: 1px solid #1c2e49;
+  border-radius: 10px;
+  padding: 20px;
+}
+.feature {
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  height: 100%;
+  padding: 15px;
+  line-height: 1.3;
+}
+.game-price {
+  font-size: 25px;
+  color: rgb(242, 70, 70);
+  border-bottom: 1px solid red;
+}
+.panel-games,
+.panel-news {
+  background: #101e33;
+  padding: 10px;
+}
+
+.game-link {
+  color: inherit;
+  text-decoration: none;
+}
+.lst-games {
+  padding: 6px;
+}
+.game-description {
+  height: 100px;
+  overflow: hidden;
+}
+.card-publish {
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.card-publish-content {
+  height: 100%;
+  gap: 15px;
+  padding: 15px;
+}
+.publisher-icon {
+  width: 100%;
+  height: 150px;
+}
+.publisher-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.voucher-card {
+  background: #101e33;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  min-height: 440px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  border: 2px solid #1a67db;
+}
+.publisher-games {
+  background-color: #101e33;
+  padding: 15px;
+}
+.voucher-discount {
+  position: absolute;
+  top: 20px;
+  left: -10px;
+  background: linear-gradient(135deg, #e17055, #fab1a0);
+  color: #fff;
+  padding: 8px 16px;
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: 0 8px 8px 0;
+}
+.voucher-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  z-index: 2;
+}
+.voucher-date {
+  font-size: 1rem;
+  color: #adb5bd;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.voucher-detail-btn {
+  margin-top: auto;
+  padding: 12px;
+  text-align: center;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #0984e3, #74b9ff);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(9, 132, 227, 0.3);
+}
+.btn-detailed {
+  position: absolute;
+  top: 20px;
+  right: -10px;
+  color: #00051c;
+  font-size: 20px;
+}
+@keyframes spin {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
