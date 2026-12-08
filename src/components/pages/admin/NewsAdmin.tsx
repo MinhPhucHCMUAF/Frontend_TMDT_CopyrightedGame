@@ -1,35 +1,180 @@
-import { useEffect } from "react";
-import { useNewsData } from "../../../hooks/useNewsData";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEye, faFire, faNewspaper } from "@fortawesome/free-solid-svg-icons";
+import { useNewsAdmin } from "../../../hooks/useNewsAdmin";
 import { PageHeading } from "./Header";
-import { DataTable } from "datatables.net-dt";
-import "datatables.net-dt/css";
+import "./adminstyle.css";
+
 export function NewsAdmin() {
-  const { news } = useNewsData();
-  useEffect(() => {
-    const dt = new DataTable("#newsSystem", {
-      data: news,
-      columns: [
-        { data: "title", title: "Tên tin tức" },
-        { data: "category", title: "Chuyên mục" },
-        { data: "summary", title: "Tóm tắt" },
-        { data: "content", title: "Nội dung" },
-        { data: "date", title: "Ngày tạo" },
-        { data: "views", title: "Lượt xem" },
-      ],
+  const { news, loading } = useNewsAdmin();
+  const [keyword, setKeyword] = useState("");
+  const [category, setCategory] = useState("Tất cả");
+  const [sort, setSort] = useState("newest");
+
+  const categories = ["Tất cả"];
+  news.forEach((n: any) => {
+    if (!categories.includes(n.category)) {
+      categories.push(n.category);
+    }
+  });
+
+  const totalViews = news.reduce(
+    (total: number, n: any) => total + Number(n.views),
+    0,
+  );
+  let topNews: any = null;
+  news.forEach((n: any) => {
+    if (topNews === null || n.views > topNews.views) {
+      topNews = n;
+    }
+  });
+
+  const result = news
+    .filter((n: any) => n.title.toLowerCase().includes(keyword.toLowerCase()))
+    .filter((n: any) => category === "Tất cả" || n.category === category)
+    .sort((a: any, b: any) => {
+      if (sort === "newest") {
+        return b.date.localeCompare(a.date);
+      }
+      return b.views - a.views;
     });
-    return () => {
-      dt.destroy();
-    };
-  }, [news]);
+
   return (
-    <div className="d-flex flex-column text-white">
+    <div className="d-flex flex-column admin-page">
       <PageHeading page="Quản lý tin tức" />
-      <div className="container p-2 text-white">
-        <div className="text-info">
-          <h5>QUẢN LÝ TIN TỨC</h5>
+      <div className="container p-2">
+        <div className="row g-3 mb-3">
+          <div className="col-12 col-md-4">
+            <div className="admin-stat">
+              <div className="admin-stat-icon">
+                <FontAwesomeIcon icon={faNewspaper} />
+              </div>
+              <div>
+                <div className="admin-stat-label">Tổng bài viết</div>
+                <div className="admin-stat-value">{news.length}</div>
+              </div>
+            </div>
+          </div>
+          <div className="col-12 col-md-4">
+            <div className="admin-stat">
+              <div className="admin-stat-icon">
+                <FontAwesomeIcon icon={faEye} />
+              </div>
+              <div>
+                <div className="admin-stat-label">Tổng lượt xem</div>
+                <div className="admin-stat-value">
+                  {totalViews.toLocaleString("vi-VN")}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="col-12 col-md-4">
+            <div className="admin-stat">
+              <div className="admin-stat-icon">
+                <FontAwesomeIcon icon={faFire} />
+              </div>
+              <div className="overflow-hidden">
+                <div className="admin-stat-label">Xem nhiều nhất</div>
+                <div className="admin-stat-text">
+                  {topNews ? topNews.title : "Chưa có bài viết"}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="table-news">
-          <table id="newsSystem" className="display"></table>
+
+        <div className="admin-box">
+          <div className="admin-toolbar">
+            <div className="admin-search">
+              <input
+                type="search"
+                className="form-control"
+                placeholder="Tìm theo tiêu đề..."
+                value={keyword}
+                onChange={(e) => setKeyword(e.target.value)}
+              />
+            </div>
+            <select
+              className="form-select"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            >
+              {categories.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+            <select
+              className="form-select"
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+            >
+              <option value="newest">Mới nhất</option>
+              <option value="popular">Xem nhiều</option>
+            </select>
+            <span className="admin-count">{result.length} bài viết</span>
+          </div>
+
+          {loading && <div className="admin-empty">Đang tải dữ liệu...</div>}
+          {!loading && result.length === 0 && (
+            <div className="admin-empty">Không có bài viết phù hợp.</div>
+          )}
+          {!loading && result.length > 0 && (
+            <div className="admin-table-wrap">
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th>Ảnh</th>
+                    <th>Bài viết</th>
+                    <th>Chuyên mục</th>
+                    <th>Ngày đăng</th>
+                    <th className="text-end">Lượt xem</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {result.map((n: any) => (
+                    <tr key={n.id}>
+                      <td>
+                        <img
+                          src={n.image}
+                          alt={n.title}
+                          className="admin-thumb"
+                        />
+                      </td>
+                      <td>
+                        <div className="admin-title">{n.title}</div>
+                        <div className="admin-sub">{n.summary}</div>
+                      </td>
+                      <td>
+                        <span className="admin-badge">{n.category}</span>
+                      </td>
+                      <td className="text-nowrap">
+                        {new Date(n.date).toLocaleDateString("vi-VN")}
+                      </td>
+                      <td className="text-end">
+                        {Number(n.views).toLocaleString("vi-VN")}
+                      </td>
+                      <td>
+                        <div className="admin-actions">
+                          <Link
+                            to={"/tin-tuc/" + n.id}
+                            target="_blank"
+                            className="admin-btn-icon"
+                            title="Xem bài viết"
+                          >
+                            <FontAwesomeIcon icon={faEye} />
+                          </Link>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </div>
     </div>
