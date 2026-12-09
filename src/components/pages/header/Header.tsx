@@ -66,18 +66,8 @@ export function Header() {
                       </Link>
                     </li>
                     <li>
-                      <Link className="dropdown-item" to="/account/library">
-                        Thư viện game
-                      </Link>
-                    </li>
-                    <li>
                       <Link className="dropdown-item" to="/account/favorites">
                         Game yêu thích
-                      </Link>
-                    </li>
-                    <li>
-                      <Link className="dropdown-item" to="/account/vouchers">
-                        Mã giảm giá của tôi
                       </Link>
                     </li>
                     <li>

@@ -25,9 +25,7 @@ import AccountLayout from "../components/account/AccountLayout.tsx";
 import Profile from "../components/account/Profile.tsx";
 import OrderHistory from "../components/account/OrderHistory.tsx";
 import OrderDetail from "../components/account/OrderDetail.tsx";
-import Library from "../components/account/Library.tsx";
 import Favorites from "../components/account/Favorites.tsx";
-import MyVouchers from "../components/account/MyVouchers.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -54,9 +52,7 @@ export const router = createBrowserRouter([
               { path: "profile", element: <Profile /> },
               { path: "orders", element: <OrderHistory /> },
               { path: "orders/:id", element: <OrderDetail /> },
-              { path: "library", element: <Library /> },
               { path: "favorites", element: <Favorites /> },
-              { path: "vouchers", element: <MyVouchers /> },
             ],
           },
         ],

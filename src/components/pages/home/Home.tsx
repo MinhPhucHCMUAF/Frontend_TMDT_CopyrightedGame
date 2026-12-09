@@ -20,7 +20,7 @@ import { useVoucher } from "../../../hooks/useVoucher";
 function Home() {
   const { games, categoryGames, setGamesFilter, filter, publisher } =
     useHomeData();
-  const voucher = useVoucher();
+  const { voucher } = useVoucher();
   const { news } = useNewsData();
 
   return (
@@ -151,7 +151,7 @@ function Home() {
               </small>
             </div>
           </div>
-          <Link to={"#"} className="text-warning fw-bold">
+          <Link to={"khuyen-mai"} className="text-warning fw-bold">
             Xem tất cả <FontAwesomeIcon icon={faArrowRight} />
           </Link>
         </div>
