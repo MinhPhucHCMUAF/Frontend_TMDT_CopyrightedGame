@@ -20,7 +20,7 @@ import { useVoucher } from "../../../hooks/useVoucher";
 function Home() {
   const { games, categoryGames, setGamesFilter, filter, publisher } =
     useHomeData();
-  const voucher = useVoucher();
+  const { voucher } = useVoucher();
   const { news } = useNewsData();
 
   return (
