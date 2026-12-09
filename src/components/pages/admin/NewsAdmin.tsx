@@ -7,10 +7,13 @@ import {
   faNewspaper,
   faPen,
   faPlus,
+  faTrash,
 } from "@fortawesome/free-solid-svg-icons";
+import { API_URL } from "../../../api/api";
 import { useNewsAdmin } from "../../../hooks/useNewsAdmin";
 import { PageHeading } from "./Header";
 import { NewsForm } from "./NewsForm";
+import { ConfirmDialog } from "./ConfirmDialog";
 import "./adminstyle.css";
 
 export function NewsAdmin() {
@@ -20,6 +23,8 @@ export function NewsAdmin() {
   const [sort, setSort] = useState("newest");
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<any>(null);
+  const [deleting, setDeleting] = useState<any>(null);
+  const [removing, setRemoving] = useState(false);
 
   const openAdd = () => {
     setEditing(null);
@@ -34,6 +39,18 @@ export function NewsAdmin() {
   const handleSaved = () => {
     setShowForm(false);
     loadNews();
+  };
+
+  const handleDelete = async () => {
+    setRemoving(true);
+    try {
+      await fetch(`${API_URL}/news/${deleting.id}`, { method: "DELETE" });
+      setDeleting(null);
+      loadNews();
+    } catch (err) {
+      console.log(err);
+    }
+    setRemoving(false);
   };
 
   const categories = ["Tất cả"];
@@ -202,6 +219,14 @@ export function NewsAdmin() {
                           >
                             <FontAwesomeIcon icon={faPen} />
                           </button>
+                          <button
+                            type="button"
+                            className="admin-btn-icon admin-btn-danger"
+                            title="Xóa bài viết"
+                            onClick={() => setDeleting(n)}
+                          >
+                            <FontAwesomeIcon icon={faTrash} />
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -219,6 +244,16 @@ export function NewsAdmin() {
           categories={categories.filter((item) => item !== "Tất cả")}
           onClose={() => setShowForm(false)}
           onSaved={handleSaved}
+        />
+      )}
+
+      {deleting && (
+        <ConfirmDialog
+          title="Xóa bài viết"
+          message={`Bạn chắc chắn muốn xóa bài "${deleting.title}"? Bài viết sẽ không còn hiển thị trên trang Tin tức.`}
+          loading={removing}
+          onCancel={() => setDeleting(null)}
+          onConfirm={handleDelete}
         />
       )}
     </div>

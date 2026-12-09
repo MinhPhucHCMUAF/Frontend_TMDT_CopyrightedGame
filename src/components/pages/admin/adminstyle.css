@@ -217,3 +217,11 @@
   border-color: var(--admin-yellow);
   box-shadow: none;
 }
+.admin-modal-sm {
+  max-width: 440px;
+  margin-top: 80px;
+}
+.admin-btn-danger:hover {
+  border-color: var(--admin-red);
+  color: var(--admin-red);
+}
