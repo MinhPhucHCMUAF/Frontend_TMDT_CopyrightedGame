@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate } from "react-router-dom";
-import "../../styles/shop.css";
+import "../auth/shop.css";
 import { PasswordField, TextField } from "../common/FormFields.tsx";
 import { useAppDispatch, useAppSelector } from "../../store/hooks.ts";
 import { setUser } from "../../store/authSlice.ts";
@@ -27,7 +27,9 @@ export default function Register() {
 
   const [form, setForm] = useState(initialForm);
   const [agree, setAgree] = useState(false);
-  const [errors, setErrors] = useState<FormErrors<typeof form & { agree: string }>>({});
+  const [errors, setErrors] = useState<
+    FormErrors<typeof form & { agree: string }>
+  >({});
   const [serverError, setServerError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -40,12 +42,15 @@ export default function Register() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const next: FormErrors<typeof form & { agree: string }> = {};
-    if (form.fullName.trim().length < 2) next.fullName = "Vui lòng nhập họ tên.";
+    if (form.fullName.trim().length < 2)
+      next.fullName = "Vui lòng nhập họ tên.";
     if (!isEmail(form.email)) next.email = "Email không hợp lệ.";
-    if (!isPhone(form.phone)) next.phone = "Số điện thoại không hợp lệ (VD: 0901234567).";
+    if (!isPhone(form.phone))
+      next.phone = "Số điện thoại không hợp lệ (VD: 0901234567).";
     if (form.password.length < MIN_PASSWORD)
       next.password = `Mật khẩu tối thiểu ${MIN_PASSWORD} ký tự.`;
-    if (form.confirm !== form.password) next.confirm = "Mật khẩu nhập lại không khớp.";
+    if (form.confirm !== form.password)
+      next.confirm = "Mật khẩu nhập lại không khớp.";
     if (!agree) next.agree = "Bạn cần đồng ý với điều khoản sử dụng.";
     setErrors(next);
     setServerError("");
@@ -70,7 +75,9 @@ export default function Register() {
               Đăng ký để mua game bản quyền tại KHO GAME
             </p>
 
-            {serverError && <div className="alert alert-danger py-2">{serverError}</div>}
+            {serverError && (
+              <div className="alert alert-danger py-2">{serverError}</div>
+            )}
 
             <form onSubmit={handleSubmit} noValidate>
               <TextField
@@ -129,7 +136,9 @@ export default function Register() {
                   Tôi đồng ý với <Link to="/">Điều khoản sử dụng</Link> và{" "}
                   <Link to="/">Chính sách bảo mật</Link>
                 </label>
-                {errors.agree && <div className="invalid-feedback">{errors.agree}</div>}
+                {errors.agree && (
+                  <div className="invalid-feedback">{errors.agree}</div>
+                )}
               </div>
 
               <button className="btn btn-brand w-100 py-2" disabled={loading}>
