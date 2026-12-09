@@ -161,3 +161,59 @@
   color: var(--admin-muted);
   text-align: center;
 }
+
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+  overflow-y: auto;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+.admin-modal {
+  width: 100%;
+  max-width: 720px;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background-color: var(--admin-surface);
+  color: var(--admin-text);
+}
+.admin-modal-header,
+.admin-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+}
+.admin-modal-header {
+  border-bottom: 1px solid var(--admin-border);
+}
+.admin-modal-footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--admin-border);
+}
+.admin-modal-body {
+  padding: 18px;
+}
+.admin-modal .form-label {
+  color: var(--admin-muted);
+  font-size: 0.875rem;
+}
+.admin-modal .form-control,
+.admin-modal .form-select {
+  border-color: var(--admin-border);
+  background-color: var(--admin-surface-2);
+  color: var(--admin-text);
+}
+.admin-modal .form-control::placeholder {
+  color: var(--admin-muted);
+}
+.admin-modal .form-control:focus,
+.admin-modal .form-select:focus {
+  border-color: var(--admin-yellow);
+  box-shadow: none;
+}

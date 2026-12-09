@@ -1,16 +1,40 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEye, faFire, faNewspaper } from "@fortawesome/free-solid-svg-icons";
+import {
+  faEye,
+  faFire,
+  faNewspaper,
+  faPen,
+  faPlus,
+} from "@fortawesome/free-solid-svg-icons";
 import { useNewsAdmin } from "../../../hooks/useNewsAdmin";
 import { PageHeading } from "./Header";
+import { NewsForm } from "./NewsForm";
 import "./adminstyle.css";
 
 export function NewsAdmin() {
-  const { news, loading } = useNewsAdmin();
+  const { news, loading, loadNews } = useNewsAdmin();
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("Tất cả");
   const [sort, setSort] = useState("newest");
+  const [showForm, setShowForm] = useState(false);
+  const [editing, setEditing] = useState<any>(null);
+
+  const openAdd = () => {
+    setEditing(null);
+    setShowForm(true);
+  };
+
+  const openEdit = (item: any) => {
+    setEditing(item);
+    setShowForm(true);
+  };
+
+  const handleSaved = () => {
+    setShowForm(false);
+    loadNews();
+  };
 
   const categories = ["Tất cả"];
   news.forEach((n: any) => {
@@ -115,6 +139,9 @@ export function NewsAdmin() {
               <option value="popular">Xem nhiều</option>
             </select>
             <span className="admin-count">{result.length} bài viết</span>
+            <button type="button" className="btn btn-danger" onClick={openAdd}>
+              <FontAwesomeIcon icon={faPlus} /> Thêm bài viết
+            </button>
           </div>
 
           {loading && <div className="admin-empty">Đang tải dữ liệu...</div>}
@@ -167,6 +194,14 @@ export function NewsAdmin() {
                           >
                             <FontAwesomeIcon icon={faEye} />
                           </Link>
+                          <button
+                            type="button"
+                            className="admin-btn-icon"
+                            title="Sửa bài viết"
+                            onClick={() => openEdit(n)}
+                          >
+                            <FontAwesomeIcon icon={faPen} />
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -177,6 +212,15 @@ export function NewsAdmin() {
           )}
         </div>
       </div>
+
+      {showForm && (
+        <NewsForm
+          news={editing}
+          categories={categories.filter((item) => item !== "Tất cả")}
+          onClose={() => setShowForm(false)}
+          onSaved={handleSaved}
+        />
+      )}
     </div>
   );
 }
