@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import { Sidebar, type SidebarSection } from "../../sidebar";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -10,6 +11,7 @@ import {
   faTicket,
 } from "@fortawesome/free-solid-svg-icons";
 export function SidebarAdmin() {
+  const location = useLocation();
   const sections: SidebarSection[] = [
     {
       id: "main",
@@ -94,11 +96,19 @@ export function SidebarAdmin() {
       ],
     },
   ];
+
+  let activeId = "home";
+  sections[0].items.forEach((item) => {
+    if (item.url !== "/admin" && location.pathname.startsWith(item.url)) {
+      activeId = item.id;
+    }
+  });
+
   return (
     <Sidebar
       header="Quản trị viên"
       sections={sections}
-      defaultActiveId="home"
+      activeId={activeId}
       user={{ name: "Admin", subtitle: "admin@gmail.com" }}
     />
   );
