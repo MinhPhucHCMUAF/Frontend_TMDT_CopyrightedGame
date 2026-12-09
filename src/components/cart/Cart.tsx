@@ -17,9 +17,9 @@ import {
   selectCartCount,
   updateQuantity,
 } from "../../store/cartSlice.ts";
-import { VoucherBox } from "../voucher/VoucherBox.tsx";
 import { usePricing } from "../../hooks/usePricing.ts";
 import { formatVND } from "../../utils/format.ts";
+import { VoucherBox } from "../voucher/VoucherBox.tsx";
 
 export default function Cart() {
   const dispatch = useAppDispatch();

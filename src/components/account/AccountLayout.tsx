@@ -2,10 +2,8 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faClockRotateLeft,
-  faGamepad,
   faHeart,
   faRightFromBracket,
-  faTicket,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import "../auth/shop.css";
@@ -51,17 +49,9 @@ export default function AccountLayout() {
                     />
                     Lịch sử đơn hàng
                   </NavLink>
-                  <NavLink to="/account/library" className="nav-link">
-                    <FontAwesomeIcon icon={faGamepad} className="me-2" />
-                    Thư viện game
-                  </NavLink>
                   <NavLink to="/account/favorites" className="nav-link">
                     <FontAwesomeIcon icon={faHeart} className="me-2" />
                     Game yêu thích
-                  </NavLink>
-                  <NavLink to="/account/vouchers" className="nav-link">
-                    <FontAwesomeIcon icon={faTicket} className="me-2" />
-                    Mã giảm giá của tôi
                   </NavLink>
                   <button
                     className="nav-link text-start text-danger"
