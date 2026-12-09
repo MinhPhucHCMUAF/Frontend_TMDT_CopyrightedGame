@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
@@ -64,17 +64,20 @@ export default function Library() {
 
       {pendingCount > 0 && (
         <div className="alert alert-warning py-2">
-          Bạn có {pendingCount} đơn hàng đang xử lý, game sẽ xuất hiện trong thư viện khi đơn hoàn tất.
+          Bạn có {pendingCount} đơn hàng đang xử lý, game sẽ xuất hiện trong thư
+          viện khi đơn hoàn tất.
         </div>
       )}
 
       {games.length === 0 ? (
         <div className="card border-0 shadow-sm">
           <div className="card-body text-center py-5">
-            <p className="text-muted mb-3">Thư viện của bạn chưa có game nào.</p>
-            <Link to="/products" className="btn btn-brand px-4">
+            <p className="text-muted mb-3">
+              Thư viện của bạn chưa có game nào.
+            </p>
+            <NavLink to="/game" className="btn btn-brand px-4">
               Khám phá game
-            </Link>
+            </NavLink>
           </div>
         </div>
       ) : (
@@ -108,9 +111,15 @@ export default function Library() {
 
                     <div className="d-flex flex-column gap-2 mt-3">
                       {g.keys.map((k) => (
-                        <div key={k} className="key-box d-flex justify-content-between align-items-center">
+                        <div
+                          key={k}
+                          className="key-box d-flex justify-content-between align-items-center"
+                        >
                           <span>{k}</span>
-                          <button className="btn btn-sm btn-outline-secondary" onClick={() => copyKey(k)}>
+                          <button
+                            className="btn btn-sm btn-outline-secondary"
+                            onClick={() => copyKey(k)}
+                          >
                             {copied === k ? "Đã chép" : "Sao chép"}
                           </button>
                         </div>

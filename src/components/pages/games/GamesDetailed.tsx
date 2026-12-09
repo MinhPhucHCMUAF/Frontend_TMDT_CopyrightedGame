@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { NavLink, useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import "./gameStyles.css";
@@ -86,8 +86,12 @@ function GameDetailed() {
               <p className="text-secondary game-summary">{game.summary}</p>
             </div>
             <div className="d-flex flex-row align-items-center gap-3">
-              <button className="btn btn-cart ">Thêm vào giỏ hàng</button>
-              <button className="btn btn-buy">Mua ngay</button>
+              <NavLink to={"cart"} className="btn btn-cart ">
+                Thêm vào giỏ hàng
+              </NavLink>
+              <NavLink to={"checkout"} className="btn btn-buy">
+                Mua ngay
+              </NavLink>
               <FontAwesomeIcon
                 icon={faBookmark}
                 style={{ fontSize: "30px", cursor: "pointer" }}
