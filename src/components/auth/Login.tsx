@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import "../../styles/shop.css";
+import "../auth/shop.css";
 import { PasswordField, TextField } from "../common/FormFields.tsx";
 import { useAppDispatch, useAppSelector } from "../../store/hooks.ts";
 import { setUser } from "../../store/authSlice.ts";
@@ -47,14 +47,18 @@ export default function Login() {
         <div className="card auth-card">
           <div className="card-body p-4 p-md-5">
             <h1 className="h3 text-center brand mb-1">KHO GAME</h1>
-            <p className="text-center text-muted mb-4">Đăng nhập vào tài khoản của bạn</p>
+            <p className="text-center text-muted mb-4">
+              Đăng nhập vào tài khoản của bạn
+            </p>
 
             {redirectFrom && (
               <div className="alert alert-info py-2">
                 Vui lòng đăng nhập để tiếp tục.
               </div>
             )}
-            {serverError && <div className="alert alert-danger py-2">{serverError}</div>}
+            {serverError && (
+              <div className="alert alert-danger py-2">{serverError}</div>
+            )}
 
             <form onSubmit={handleSubmit} noValidate>
               <TextField

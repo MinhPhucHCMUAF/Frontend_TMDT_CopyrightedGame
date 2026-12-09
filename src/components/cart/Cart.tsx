@@ -6,7 +6,8 @@ import {
   faPlus,
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
-import "../../styles/shop.css";
+import "../auth/shop.css";
+
 import { GameThumb } from "../common/GameThumb.tsx";
 import { useAppDispatch, useAppSelector } from "../../store/hooks.ts";
 import {
@@ -30,7 +31,10 @@ export default function Cart() {
     return (
       <div className="shop-page">
         <div className="container text-center py-5">
-          <FontAwesomeIcon icon={faCartShopping} className="display-3 text-secondary mb-3" />
+          <FontAwesomeIcon
+            icon={faCartShopping}
+            className="display-3 text-secondary mb-3"
+          />
           <h1 className="h4">Giỏ hàng của bạn đang trống</h1>
           <p className="text-muted">Hãy chọn vài tựa game yêu thích nhé!</p>
           <Link to="/products" className="btn btn-brand px-4">
@@ -66,10 +70,15 @@ export default function Cart() {
                     key={product.id}
                     className="list-group-item p-3 d-flex flex-wrap align-items-center gap-3"
                   >
-                    <GameThumb name={product.name} gradient={product.gradient} />
+                    <GameThumb
+                      name={product.name}
+                      gradient={product.gradient}
+                    />
                     <div className="flex-grow-1" style={{ minWidth: 160 }}>
                       <div className="fw-bold">{product.name}</div>
-                      <span className="badge text-bg-dark">{product.platform}</span>
+                      <span className="badge text-bg-dark">
+                        {product.platform}
+                      </span>
                       <div className="text-muted small mt-1">
                         Đơn giá: {formatVND(product.price)}
                       </div>
@@ -79,7 +88,12 @@ export default function Cart() {
                         aria-label="Giảm số lượng"
                         disabled={quantity <= 1}
                         onClick={() =>
-                          dispatch(updateQuantity({ productId: product.id, quantity: quantity - 1 }))
+                          dispatch(
+                            updateQuantity({
+                              productId: product.id,
+                              quantity: quantity - 1,
+                            }),
+                          )
                         }
                       >
                         <FontAwesomeIcon icon={faMinus} size="xs" />
@@ -89,13 +103,21 @@ export default function Cart() {
                         aria-label="Tăng số lượng"
                         disabled={quantity >= MAX_QTY}
                         onClick={() =>
-                          dispatch(updateQuantity({ productId: product.id, quantity: quantity + 1 }))
+                          dispatch(
+                            updateQuantity({
+                              productId: product.id,
+                              quantity: quantity + 1,
+                            }),
+                          )
                         }
                       >
                         <FontAwesomeIcon icon={faPlus} size="xs" />
                       </button>
                     </div>
-                    <div className="price-now text-end" style={{ minWidth: 110 }}>
+                    <div
+                      className="price-now text-end"
+                      style={{ minWidth: 110 }}
+                    >
                       {formatVND(product.price * quantity)}
                     </div>
                     <button
@@ -140,7 +162,10 @@ export default function Cart() {
                   <span>Tổng cộng</span>
                   <span className="price-now">{formatVND(total)}</span>
                 </div>
-                <Link to="/checkout" className="btn btn-warning w-100 fw-bold py-2">
+                <Link
+                  to="/checkout"
+                  className="btn btn-warning w-100 fw-bold py-2"
+                >
                   Tiến hành thanh toán
                 </Link>
                 <p className="text-muted small text-center mt-3 mb-0">

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import "../../styles/shop.css";
+import "../auth/shop.css";
 import { PasswordField, TextField } from "../common/FormFields.tsx";
 import {
   DEMO_RESET_CODE,
@@ -80,7 +80,9 @@ export default function ForgotPassword() {
               </>
             )}
 
-            {serverError && <div className="alert alert-danger py-2">{serverError}</div>}
+            {serverError && (
+              <div className="alert alert-danger py-2">{serverError}</div>
+            )}
 
             {step === 1 && (
               <form onSubmit={handleEmail} noValidate>
@@ -162,7 +164,9 @@ export default function ForgotPassword() {
               <div className="text-center py-3">
                 <div className="display-4 text-success mb-2">✓</div>
                 <h2 className="h5">Đặt lại mật khẩu thành công!</h2>
-                <p className="text-muted">Bạn có thể đăng nhập bằng mật khẩu mới.</p>
+                <p className="text-muted">
+                  Bạn có thể đăng nhập bằng mật khẩu mới.
+                </p>
                 <Link to="/login" className="btn btn-brand px-4">
                   Về trang đăng nhập
                 </Link>
