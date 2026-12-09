@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCartShopping,
@@ -37,9 +37,9 @@ export default function Cart() {
           />
           <h1 className="h4">Giỏ hàng của bạn đang trống</h1>
           <p className="text-muted">Hãy chọn vài tựa game yêu thích nhé!</p>
-          <Link to="/products" className="btn btn-brand px-4">
+          <NavLink to="/game" className="btn btn-brand px-4">
             Tiếp tục mua sắm
-          </Link>
+          </NavLink>
         </div>
       </div>
     );

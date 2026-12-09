@@ -286,13 +286,7 @@
       "image": "https://images.gog-statics.com/1b6963d25e96ca334bd3a2f85cb2899c252403b63d84e65835427d4df4ddb86a_ggvgl_2x.jpg",
       "date": "2026-11-06",
       "price": 1290000,
-      "rating": [
-        5,
-        4,
-        5,
-        4,
-        5
-      ],
+      "rating": [5, 4, 5, 4, 5],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i7-6700 / AMD Ryzen 5 1600",
@@ -310,13 +304,7 @@
       "image": "https://images.gog-statics.com/b6f1a88d2ea8cb900d67390c96023afb6bb8e96d6383dd39c405e6918cd83d9b_ggvgl_2x.jpg",
       "date": "2026-11-04",
       "price": 1500000,
-      "rating": [
-        4,
-        5,
-        4,
-        3,
-        5
-      ],
+      "rating": [4, 5, 4, 3, 5],
       "download": 0,
       "os": "Windows 10/11 64-bit",
       "cpu": "Intel Core i5-10400 / AMD Ryzen 5 3600X",
@@ -334,13 +322,7 @@
       "image": "https://images.gog-statics.com/18c6036abe2e41d0e5042ad3959213ec412d3423b52dc22b21e16aca04394024_ggvgl_2x.jpg",
       "date": "2026-11-02",
       "price": 800000,
-      "rating": [
-        3,
-        3,
-        2,
-        1,
-        4
-      ],
+      "rating": [3, 3, 2, 1, 4],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i5-8400 / AMD Ryzen 5 1600",
@@ -358,13 +340,7 @@
       "image": "https://images.gog-statics.com/48327bab9f9d3b910cb476a59f9123fdb523fafe408cf3f72059073bf3360619_ggvgl_2x.jpg",
       "date": "2026-10-30",
       "price": 900000,
-      "rating": [
-        5,
-        5,
-        5,
-        4,
-        5
-      ],
+      "rating": [5, 5, 5, 4, 5],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel i5-4690 / AMD FX 4350",
@@ -382,13 +358,7 @@
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1155266,
-      "rating": [
-        5,
-        2,
-        1,
-        1,
-        1
-      ],
+      "rating": [5, 2, 1, 1, 1],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i5-8400 / AMD Ryzen 5 2600",
@@ -406,13 +376,7 @@
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1290000,
-      "rating": [
-        3,
-        3,
-        3,
-        3,
-        4
-      ],
+      "rating": [3, 3, 3, 3, 4],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i7-6700K / AMD Ryzen 5 2600X",
@@ -430,13 +394,7 @@
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1290000,
-      "rating": [
-        3,
-        4,
-        3,
-        4,
-        5
-      ],
+      "rating": [3, 4, 3, 4, 5],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i5-8600K / AMD Ryzen 5 2600",
@@ -454,13 +412,7 @@
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1290000,
-      "rating": [
-        5,
-        1,
-        2,
-        3,
-        3
-      ],
+      "rating": [5, 1, 2, 3, 3],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i5-7500 / AMD Ryzen 3 1200",
@@ -511,7 +463,7 @@
       "voucherName": "Miễn phí vận chuyển",
       "voucherCode": "FREESHIP20",
       "discountAmount": 20000,
-      "voucherImage": "/img/voucher5.png",
+      "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1796786586/Gemini_Generated_Image_wfh3jmwfh3jmwfh3.png",
       "createdAt": "2026-11-01",
       "expiredAt": "2026-11-30"
     },
@@ -520,25 +472,16 @@
       "voucherName": "Săn sale Black Friday",
       "voucherCode": "BLACKFRIDAY",
       "discountAmount": 200000,
-      "voucherImage": "/img/voucher6.png",
+      "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1796786700/Gemini_Generated_Image_olw9x0olw9x0olw9.png",
       "createdAt": "2026-11-20",
       "expiredAt": "2026-11-28"
     },
     {
       "id": "7",
-      "voucherName": "Món quà sinh nhật",
-      "voucherCode": "HAPPYBDAY",
-      "discountAmount": 80000,
-      "voucherImage": "/img/voucher7.png",
-      "createdAt": "2026-10-01",
-      "expiredAt": "2026-12-31"
-    },
-    {
-      "id": "8",
       "voucherName": "Chào tháng 12",
       "voucherCode": "DECEMBER30",
       "discountAmount": 30000,
-      "voucherImage": "/img/voucher8.png",
+      "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1796786828/Gemini_Generated_Image_b2zd3kb2zd3kb2zd.png",
       "createdAt": "2026-12-01",
       "expiredAt": "2026-12-31"
     }
