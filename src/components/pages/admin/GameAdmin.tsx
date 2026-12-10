@@ -6,10 +6,13 @@ import {
   faPen,
   faPlus,
   faStar,
+  faTrash,
 } from "@fortawesome/free-solid-svg-icons";
+import { API_URL } from "../../../api/api";
 import { useGameAdmin } from "../../../hooks/useGameAdmin";
 import { PageHeading } from "./Header";
 import { GameForm } from "./GameForm";
+import { ConfirmDialog } from "./ConfirmDialog";
 import "./dashboardstyle.css";
 import "./adminstyle.css";
 
@@ -20,6 +23,8 @@ export function GameAdmin() {
   const [sort, setSort] = useState("newest");
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<any>(null);
+  const [deleting, setDeleting] = useState<any>(null);
+  const [removing, setRemoving] = useState(false);
 
   const openAdd = () => {
     setEditing(null);
@@ -34,6 +39,20 @@ export function GameAdmin() {
   const handleSaved = () => {
     setShowForm(false);
     loadGames();
+  };
+
+  const handleDelete = async () => {
+    setRemoving(true);
+    try {
+      await fetch(`${API_URL}/product-game/${deleting.id}`, {
+        method: "DELETE",
+      });
+      setDeleting(null);
+      loadGames();
+    } catch (err) {
+      console.log(err);
+    }
+    setRemoving(false);
   };
 
   const categoryName = (game: any) => {
@@ -232,6 +251,14 @@ export function GameAdmin() {
                           >
                             <FontAwesomeIcon icon={faPen} />
                           </button>
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-danger"
+                            title="Xóa game"
+                            onClick={() => setDeleting(g)}
+                          >
+                            <FontAwesomeIcon icon={faTrash} />
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -250,6 +277,16 @@ export function GameAdmin() {
           publishers={publishers}
           onClose={() => setShowForm(false)}
           onSaved={handleSaved}
+        />
+      )}
+
+      {deleting && (
+        <ConfirmDialog
+          title="Xóa game"
+          message={`Bạn chắc chắn muốn xóa game "${deleting.title}"? Game sẽ không còn hiển thị trên cửa hàng.`}
+          loading={removing}
+          onCancel={() => setDeleting(null)}
+          onConfirm={handleDelete}
         />
       )}
     </div>
