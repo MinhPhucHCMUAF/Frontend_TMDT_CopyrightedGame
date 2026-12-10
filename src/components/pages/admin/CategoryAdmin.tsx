@@ -5,11 +5,14 @@ import {
   faPen,
   faPlus,
   faTableCellsLarge,
+  faTrash,
   faTrophy,
 } from "@fortawesome/free-solid-svg-icons";
+import { API_URL } from "../../../api/api";
 import { useCategoryAdmin } from "../../../hooks/useCategoryAdmin";
 import { PageHeading } from "./Header";
 import { CategoryForm } from "./CategoryForm";
+import { ConfirmDialog } from "./ConfirmDialog";
 import "./adminstyle.css";
 
 export function CategoryAdmin() {
@@ -17,6 +20,8 @@ export function CategoryAdmin() {
   const [keyword, setKeyword] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<any>(null);
+  const [deleting, setDeleting] = useState<any>(null);
+  const [removing, setRemoving] = useState(false);
 
   const openAdd = () => {
     setEditing(null);
@@ -31,6 +36,20 @@ export function CategoryAdmin() {
   const handleSaved = () => {
     setShowForm(false);
     loadCategories();
+  };
+
+  const handleDelete = async () => {
+    setRemoving(true);
+    try {
+      await fetch(`${API_URL}/category-game/${deleting.id}`, {
+        method: "DELETE",
+      });
+      setDeleting(null);
+      loadCategories();
+    } catch (err) {
+      console.log(err);
+    }
+    setRemoving(false);
   };
 
   const gamesOf = (category: any) =>
@@ -156,6 +175,19 @@ export function CategoryAdmin() {
                           >
                             <FontAwesomeIcon icon={faPen} />
                           </button>
+                          <button
+                            type="button"
+                            className="admin-btn-icon admin-btn-danger"
+                            title={
+                              gamesOf(c).length > 0
+                                ? "Còn game thuộc thể loại này, không thể xóa"
+                                : "Xóa thể loại"
+                            }
+                            disabled={gamesOf(c).length > 0}
+                            onClick={() => setDeleting(c)}
+                          >
+                            <FontAwesomeIcon icon={faTrash} />
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -173,6 +205,16 @@ export function CategoryAdmin() {
           categories={categories}
           onClose={() => setShowForm(false)}
           onSaved={handleSaved}
+        />
+      )}
+
+      {deleting && (
+        <ConfirmDialog
+          title="Xóa thể loại"
+          message={`Bạn chắc chắn muốn xóa thể loại "${deleting.name}"?`}
+          loading={removing}
+          onCancel={() => setDeleting(null)}
+          onConfirm={handleDelete}
         />
       )}
     </div>
