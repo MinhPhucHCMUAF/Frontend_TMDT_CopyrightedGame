@@ -231,3 +231,18 @@
   border-color: var(--admin-border);
   color: var(--admin-muted);
 }
+.admin-logo {
+  width: 96px;
+  height: 48px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.admin-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
