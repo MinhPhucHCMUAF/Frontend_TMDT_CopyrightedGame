@@ -280,7 +280,7 @@ export function GameForm({
             <div className="invalid-feedback">{errors.detail}</div>
           </div>
 
-          <div className="admin-form-section">Cấu hình tối thiểu</div>
+          <div className="admin-form-section">CẤU HÌNH TỐI THIỂU</div>
           <div className="row g-3">
             <div className="col-md-6">
               <label className="form-label">Hệ điều hành</label>

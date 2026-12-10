@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faEye,
-  faGamepad,
-  faMoneyBillWave,
   faPen,
   faPlus,
   faStar,
@@ -12,6 +10,7 @@ import {
 import { useGameAdmin } from "../../../hooks/useGameAdmin";
 import { PageHeading } from "./Header";
 import { GameForm } from "./GameForm";
+import "./dashboardstyle.css";
 import "./adminstyle.css";
 
 export function GameAdmin() {
@@ -63,12 +62,8 @@ export function GameAdmin() {
   };
 
   let totalPrice = 0;
-  let topGame: any = null;
   games.forEach((g: any) => {
     totalPrice += Number(g.price);
-    if (topGame === null || avgRating(g) > avgRating(topGame)) {
-      topGame = g;
-    }
   });
   const avgPrice = games.length > 0 ? Math.round(totalPrice / games.length) : 0;
 
@@ -89,54 +84,53 @@ export function GameAdmin() {
     });
 
   return (
-    <div className="d-flex flex-column admin-page">
+    <div className="d-flex flex-column text-white">
       <PageHeading page="Quản lý sản phẩm game" />
-      <div className="container p-2">
-        <div className="row g-3 mb-3">
-          <div className="col-12 col-md-4">
-            <div className="admin-stat">
-              <div className="admin-stat-icon">
-                <FontAwesomeIcon icon={faGamepad} />
-              </div>
-              <div>
-                <div className="admin-stat-label">Tổng game</div>
-                <div className="admin-stat-value">{games.length}</div>
-              </div>
-            </div>
-          </div>
-          <div className="col-12 col-md-4">
-            <div className="admin-stat">
-              <div className="admin-stat-icon">
-                <FontAwesomeIcon icon={faMoneyBillWave} />
-              </div>
-              <div>
-                <div className="admin-stat-label">Giá trung bình</div>
-                <div className="admin-stat-value">
-                  {avgPrice.toLocaleString("vi-VN")}đ
-                </div>
+      <div className="container p-2 text-white">
+        <div className="text-info">
+          <h5>TỔNG QUAN SẢN PHẨM</h5>
+        </div>
+        <div className="container mt-2">
+          <div className="row g-3">
+            <div className="col-12 col-lg-4">
+              <div className="dashboard-items d-flex flex-column align-items-center rounded-3">
+                <div className="fw-bold">Tổng sản phẩm game</div>
+                <div className="fs-4">{games.length}</div>
               </div>
             </div>
-          </div>
-          <div className="col-12 col-md-4">
-            <div className="admin-stat">
-              <div className="admin-stat-icon">
-                <FontAwesomeIcon icon={faStar} />
+            <div className="col-12 col-lg-4">
+              <div className="dashboard-items d-flex flex-column align-items-center rounded-3">
+                <div className="fw-bold">Số thể loại</div>
+                <div className="fs-4">{categories.length}</div>
               </div>
-              <div className="overflow-hidden">
-                <div className="admin-stat-label">Đánh giá cao nhất</div>
-                <div className="admin-stat-text">
-                  {topGame
-                    ? `${topGame.title} (${avgRating(topGame).toFixed(1)}★)`
-                    : "Chưa có game"}
+            </div>
+            <div className="col-12 col-lg-4">
+              <div className="dashboard-items d-flex flex-column align-items-center rounded-3">
+                <div className="fw-bold">Giá trung bình</div>
+                <div className="fs-4">
+                  {avgPrice.toLocaleString("vi-VN")} VNĐ
                 </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="admin-box">
-          <div className="admin-toolbar">
-            <div className="admin-search">
+      <div className="container p-2 text-white">
+        <div className="d-flex justify-content-between align-items-center">
+          <div className="text-info">
+            <h5>DANH SÁCH SẢN PHẨM GAME</h5>
+            <span className="text-secondary small">
+              Đang hiển thị: <strong>{result.length}</strong> game
+            </span>
+          </div>
+          <button type="button" className="btn btn-danger" onClick={openAdd}>
+            <FontAwesomeIcon icon={faPlus} /> Thêm game
+          </button>
+        </div>
+        <div className="container mt-3">
+          <div className="row g-2 mb-3">
+            <div className="col-12 col-md-6">
               <input
                 type="search"
                 className="form-control"
@@ -145,41 +139,41 @@ export function GameAdmin() {
                 onChange={(e) => setKeyword(e.target.value)}
               />
             </div>
-            <select
-              className="form-select"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              <option value="all">Tất cả thể loại</option>
-              {categories.map((c: any) => (
-                <option key={c.id} value={String(c.id)}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-            <select
-              className="form-select"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-            >
-              <option value="newest">Mới nhất</option>
-              <option value="priceAsc">Giá tăng dần</option>
-              <option value="priceDesc">Giá giảm dần</option>
-              <option value="rating">Đánh giá cao</option>
-            </select>
-            <span className="admin-count">{result.length} game</span>
-            <button type="button" className="btn btn-danger" onClick={openAdd}>
-              <FontAwesomeIcon icon={faPlus} /> Thêm game
-            </button>
+            <div className="col-6 col-md-3">
+              <select
+                className="form-select"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                <option value="all">Tất cả thể loại</option>
+                {categories.map((c: any) => (
+                  <option key={c.id} value={String(c.id)}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="col-6 col-md-3">
+              <select
+                className="form-select"
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+              >
+                <option value="newest">Mới nhất</option>
+                <option value="priceAsc">Giá tăng dần</option>
+                <option value="priceDesc">Giá giảm dần</option>
+                <option value="rating">Đánh giá cao</option>
+              </select>
+            </div>
           </div>
 
-          {loading && <div className="admin-empty">Đang tải dữ liệu...</div>}
+          {loading && <p className="text-secondary">Đang tải dữ liệu...</p>}
           {!loading && result.length === 0 && (
-            <div className="admin-empty">Không có game phù hợp.</div>
+            <p className="text-secondary">Không có game phù hợp.</p>
           )}
           {!loading && result.length > 0 && (
-            <div className="admin-table-wrap">
-              <table className="admin-table">
+            <div className="table-responsive">
+              <table className="table table-dark table-hover align-middle">
                 <thead>
                   <tr>
                     <th>Ảnh</th>
@@ -199,40 +193,47 @@ export function GameAdmin() {
                         <img
                           src={g.image}
                           alt={g.title}
-                          className="admin-thumb"
+                          className="admin-thumb rounded"
                         />
                       </td>
                       <td>
-                        <div className="admin-title">{g.title}</div>
-                        <div className="admin-sub">{g.summary}</div>
+                        <div className="fw-bold">{g.title}</div>
+                        <div className="admin-sub text-secondary small">
+                          {g.summary}
+                        </div>
                       </td>
                       <td>
-                        <span className="admin-badge">{categoryName(g)}</span>
+                        <span className="badge text-bg-warning">
+                          {categoryName(g)}
+                        </span>
                       </td>
                       <td className="text-nowrap">{publisherName(g)}</td>
                       <td className="text-end text-nowrap">
-                        {Number(g.price).toLocaleString("vi-VN")}đ
+                        {Number(g.price).toLocaleString("vi-VN")} VNĐ
                       </td>
                       <td className="text-end text-nowrap">
                         {avgRating(g).toFixed(1)}{" "}
-                        <FontAwesomeIcon icon={faStar} className="admin-star" />
+                        <FontAwesomeIcon
+                          icon={faStar}
+                          className="text-warning"
+                        />
                       </td>
                       <td className="text-nowrap">
                         {new Date(g.date).toLocaleDateString("vi-VN")}
                       </td>
                       <td>
-                        <div className="admin-actions">
+                        <div className="d-flex gap-1">
                           <Link
                             to={"/game/" + g.id}
                             target="_blank"
-                            className="admin-btn-icon"
+                            className="btn btn-sm btn-outline-info"
                             title="Xem trang game"
                           >
                             <FontAwesomeIcon icon={faEye} />
                           </Link>
                           <button
                             type="button"
-                            className="admin-btn-icon"
+                            className="btn btn-sm btn-outline-warning"
                             title="Sửa game"
                             onClick={() => openEdit(g)}
                           >

@@ -1,18 +1,12 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faGamepad,
-  faPen,
-  faPlus,
-  faTableCellsLarge,
-  faTrash,
-  faTrophy,
-} from "@fortawesome/free-solid-svg-icons";
+import { faPen, faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { API_URL } from "../../../api/api";
 import { useCategoryAdmin } from "../../../hooks/useCategoryAdmin";
 import { PageHeading } from "./Header";
 import { CategoryForm } from "./CategoryForm";
 import { ConfirmDialog } from "./ConfirmDialog";
+import "./dashboardstyle.css";
 import "./adminstyle.css";
 
 export function CategoryAdmin() {
@@ -55,67 +49,50 @@ export function CategoryAdmin() {
   const gamesOf = (category: any) =>
     games.filter((g: any) => String(g.categoryID) === String(category.id));
 
-  let topCategory: any = null;
-  categories.forEach((c: any) => {
-    if (
-      topCategory === null ||
-      gamesOf(c).length > gamesOf(topCategory).length
-    ) {
-      topCategory = c;
-    }
-  });
-
   const result = categories.filter((c: any) =>
     c.name.toLowerCase().includes(keyword.toLowerCase()),
   );
 
   return (
-    <div className="d-flex flex-column admin-page">
+    <div className="d-flex flex-column text-white">
       <PageHeading page="Thể loại game" />
-      <div className="container p-2">
-        <div className="row g-3 mb-3">
-          <div className="col-12 col-md-4">
-            <div className="admin-stat">
-              <div className="admin-stat-icon">
-                <FontAwesomeIcon icon={faTableCellsLarge} />
-              </div>
-              <div>
-                <div className="admin-stat-label">Tổng thể loại</div>
-                <div className="admin-stat-value">{categories.length}</div>
-              </div>
-            </div>
-          </div>
-          <div className="col-12 col-md-4">
-            <div className="admin-stat">
-              <div className="admin-stat-icon">
-                <FontAwesomeIcon icon={faGamepad} />
-              </div>
-              <div>
-                <div className="admin-stat-label">Tổng game</div>
-                <div className="admin-stat-value">{games.length}</div>
+      <div className="container p-2 text-white">
+        <div className="text-info">
+          <h5>TỔNG QUAN THỂ LOẠI</h5>
+        </div>
+        <div className="container mt-2">
+          <div className="row g-3">
+            <div className="col-12 col-lg-6">
+              <div className="dashboard-items d-flex flex-column align-items-center rounded-3">
+                <div className="fw-bold">Tổng thể loại</div>
+                <div className="fs-4">{categories.length}</div>
               </div>
             </div>
-          </div>
-          <div className="col-12 col-md-4">
-            <div className="admin-stat">
-              <div className="admin-stat-icon">
-                <FontAwesomeIcon icon={faTrophy} />
-              </div>
-              <div className="overflow-hidden">
-                <div className="admin-stat-label">Nhiều game nhất</div>
-                <div className="admin-stat-text">
-                  {topCategory
-                    ? `${topCategory.name} (${gamesOf(topCategory).length} game)`
-                    : "Chưa có thể loại"}
-                </div>
+            <div className="col-12 col-lg-6">
+              <div className="dashboard-items d-flex flex-column align-items-center rounded-3">
+                <div className="fw-bold">Tổng sản phẩm game</div>
+                <div className="fs-4">{games.length}</div>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="admin-box">
-          <div className="admin-toolbar">
-            <div className="admin-search">
+      <div className="container p-2 text-white">
+        <div className="d-flex justify-content-between align-items-center">
+          <div className="text-info">
+            <h5>DANH SÁCH THỂ LOẠI</h5>
+            <span className="text-secondary small">
+              Đang hiển thị: <strong>{result.length}</strong> thể loại
+            </span>
+          </div>
+          <button type="button" className="btn btn-danger" onClick={openAdd}>
+            <FontAwesomeIcon icon={faPlus} /> Thêm thể loại
+          </button>
+        </div>
+        <div className="container mt-3">
+          <div className="row g-2 mb-3">
+            <div className="col-12 col-md-6">
               <input
                 type="search"
                 className="form-control"
@@ -124,19 +101,15 @@ export function CategoryAdmin() {
                 onChange={(e) => setKeyword(e.target.value)}
               />
             </div>
-            <span className="admin-count">{result.length} thể loại</span>
-            <button type="button" className="btn btn-danger" onClick={openAdd}>
-              <FontAwesomeIcon icon={faPlus} /> Thêm thể loại
-            </button>
           </div>
 
-          {loading && <div className="admin-empty">Đang tải dữ liệu...</div>}
+          {loading && <p className="text-secondary">Đang tải dữ liệu...</p>}
           {!loading && result.length === 0 && (
-            <div className="admin-empty">Không có thể loại phù hợp.</div>
+            <p className="text-secondary">Không có thể loại phù hợp.</p>
           )}
           {!loading && result.length > 0 && (
-            <div className="admin-table-wrap">
-              <table className="admin-table">
+            <div className="table-responsive">
+              <table className="table table-dark table-hover align-middle">
                 <thead>
                   <tr>
                     <th>STT</th>
@@ -150,26 +123,24 @@ export function CategoryAdmin() {
                   {result.map((c: any, index: number) => (
                     <tr key={c.id}>
                       <td>{index + 1}</td>
-                      <td>
-                        <div className="admin-title">{c.name}</div>
-                      </td>
-                      <td>
-                        <div className="admin-sub">
-                          {gamesOf(c).length > 0
-                            ? gamesOf(c)
-                                .map((g: any) => g.title)
-                                .join(", ")
-                            : "Chưa có game"}
-                        </div>
+                      <td className="fw-bold">{c.name}</td>
+                      <td className="text-secondary small">
+                        {gamesOf(c).length > 0
+                          ? gamesOf(c)
+                              .map((g: any) => g.title)
+                              .join(", ")
+                          : "Chưa có game"}
                       </td>
                       <td className="text-end">
-                        <span className="admin-badge">{gamesOf(c).length}</span>
+                        <span className="badge text-bg-warning">
+                          {gamesOf(c).length}
+                        </span>
                       </td>
                       <td>
-                        <div className="admin-actions">
+                        <div className="d-flex gap-1">
                           <button
                             type="button"
-                            className="admin-btn-icon"
+                            className="btn btn-sm btn-outline-warning"
                             title="Sửa thể loại"
                             onClick={() => openEdit(c)}
                           >
@@ -177,7 +148,7 @@ export function CategoryAdmin() {
                           </button>
                           <button
                             type="button"
-                            className="admin-btn-icon admin-btn-danger"
+                            className="btn btn-sm btn-outline-danger"
                             title={
                               gamesOf(c).length > 0
                                 ? "Còn game thuộc thể loại này, không thể xóa"

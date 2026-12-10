@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faEye,
-  faFire,
-  faNewspaper,
   faPen,
   faPlus,
   faTrash,
@@ -14,6 +12,7 @@ import { useNewsAdmin } from "../../../hooks/useNewsAdmin";
 import { PageHeading } from "./Header";
 import { NewsForm } from "./NewsForm";
 import { ConfirmDialog } from "./ConfirmDialog";
+import "./dashboardstyle.css";
 import "./adminstyle.css";
 
 export function NewsAdmin() {
@@ -64,12 +63,6 @@ export function NewsAdmin() {
     (total: number, n: any) => total + Number(n.views),
     0,
   );
-  let topNews: any = null;
-  news.forEach((n: any) => {
-    if (topNews === null || n.views > topNews.views) {
-      topNews = n;
-    }
-  });
 
   const result = news
     .filter((n: any) => n.title.toLowerCase().includes(keyword.toLowerCase()))
@@ -82,52 +75,45 @@ export function NewsAdmin() {
     });
 
   return (
-    <div className="d-flex flex-column admin-page">
+    <div className="d-flex flex-column text-white">
       <PageHeading page="Quản lý tin tức" />
-      <div className="container p-2">
-        <div className="row g-3 mb-3">
-          <div className="col-12 col-md-4">
-            <div className="admin-stat">
-              <div className="admin-stat-icon">
-                <FontAwesomeIcon icon={faNewspaper} />
-              </div>
-              <div>
-                <div className="admin-stat-label">Tổng bài viết</div>
-                <div className="admin-stat-value">{news.length}</div>
-              </div>
-            </div>
-          </div>
-          <div className="col-12 col-md-4">
-            <div className="admin-stat">
-              <div className="admin-stat-icon">
-                <FontAwesomeIcon icon={faEye} />
-              </div>
-              <div>
-                <div className="admin-stat-label">Tổng lượt xem</div>
-                <div className="admin-stat-value">
-                  {totalViews.toLocaleString("vi-VN")}
-                </div>
+      <div className="container p-2 text-white">
+        <div className="text-info">
+          <h5>TỔNG QUAN TIN TỨC</h5>
+        </div>
+        <div className="container mt-2">
+          <div className="row g-3">
+            <div className="col-12 col-lg-6">
+              <div className="dashboard-items d-flex flex-column align-items-center rounded-3">
+                <div className="fw-bold">Tổng bài viết</div>
+                <div className="fs-4">{news.length}</div>
               </div>
             </div>
-          </div>
-          <div className="col-12 col-md-4">
-            <div className="admin-stat">
-              <div className="admin-stat-icon">
-                <FontAwesomeIcon icon={faFire} />
-              </div>
-              <div className="overflow-hidden">
-                <div className="admin-stat-label">Xem nhiều nhất</div>
-                <div className="admin-stat-text">
-                  {topNews ? topNews.title : "Chưa có bài viết"}
-                </div>
+            <div className="col-12 col-lg-6">
+              <div className="dashboard-items d-flex flex-column align-items-center rounded-3">
+                <div className="fw-bold">Tổng lượt xem</div>
+                <div className="fs-4">{totalViews.toLocaleString("vi-VN")}</div>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="admin-box">
-          <div className="admin-toolbar">
-            <div className="admin-search">
+      <div className="container p-2 text-white">
+        <div className="d-flex justify-content-between align-items-center">
+          <div className="text-info">
+            <h5>DANH SÁCH BÀI VIẾT</h5>
+            <span className="text-secondary small">
+              Đang hiển thị: <strong>{result.length}</strong> bài viết
+            </span>
+          </div>
+          <button type="button" className="btn btn-danger" onClick={openAdd}>
+            <FontAwesomeIcon icon={faPlus} /> Thêm bài viết
+          </button>
+        </div>
+        <div className="container mt-3">
+          <div className="row g-2 mb-3">
+            <div className="col-12 col-md-6">
               <input
                 type="search"
                 className="form-control"
@@ -136,38 +122,38 @@ export function NewsAdmin() {
                 onChange={(e) => setKeyword(e.target.value)}
               />
             </div>
-            <select
-              className="form-select"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              {categories.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-            <select
-              className="form-select"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-            >
-              <option value="newest">Mới nhất</option>
-              <option value="popular">Xem nhiều</option>
-            </select>
-            <span className="admin-count">{result.length} bài viết</span>
-            <button type="button" className="btn btn-danger" onClick={openAdd}>
-              <FontAwesomeIcon icon={faPlus} /> Thêm bài viết
-            </button>
+            <div className="col-6 col-md-3">
+              <select
+                className="form-select"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                {categories.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="col-6 col-md-3">
+              <select
+                className="form-select"
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+              >
+                <option value="newest">Mới nhất</option>
+                <option value="popular">Xem nhiều</option>
+              </select>
+            </div>
           </div>
 
-          {loading && <div className="admin-empty">Đang tải dữ liệu...</div>}
+          {loading && <p className="text-secondary">Đang tải dữ liệu...</p>}
           {!loading && result.length === 0 && (
-            <div className="admin-empty">Không có bài viết phù hợp.</div>
+            <p className="text-secondary">Không có bài viết phù hợp.</p>
           )}
           {!loading && result.length > 0 && (
-            <div className="admin-table-wrap">
-              <table className="admin-table">
+            <div className="table-responsive">
+              <table className="table table-dark table-hover align-middle">
                 <thead>
                   <tr>
                     <th>Ảnh</th>
@@ -185,15 +171,19 @@ export function NewsAdmin() {
                         <img
                           src={n.image}
                           alt={n.title}
-                          className="admin-thumb"
+                          className="admin-thumb rounded"
                         />
                       </td>
                       <td>
-                        <div className="admin-title">{n.title}</div>
-                        <div className="admin-sub">{n.summary}</div>
+                        <div className="fw-bold">{n.title}</div>
+                        <div className="admin-sub text-secondary small">
+                          {n.summary}
+                        </div>
                       </td>
                       <td>
-                        <span className="admin-badge">{n.category}</span>
+                        <span className="badge text-bg-warning">
+                          {n.category}
+                        </span>
                       </td>
                       <td className="text-nowrap">
                         {new Date(n.date).toLocaleDateString("vi-VN")}
@@ -202,18 +192,18 @@ export function NewsAdmin() {
                         {Number(n.views).toLocaleString("vi-VN")}
                       </td>
                       <td>
-                        <div className="admin-actions">
+                        <div className="d-flex gap-1">
                           <Link
                             to={"/tin-tuc/" + n.id}
                             target="_blank"
-                            className="admin-btn-icon"
+                            className="btn btn-sm btn-outline-info"
                             title="Xem bài viết"
                           >
                             <FontAwesomeIcon icon={faEye} />
                           </Link>
                           <button
                             type="button"
-                            className="admin-btn-icon"
+                            className="btn btn-sm btn-outline-warning"
                             title="Sửa bài viết"
                             onClick={() => openEdit(n)}
                           >
@@ -221,7 +211,7 @@ export function NewsAdmin() {
                           </button>
                           <button
                             type="button"
-                            className="admin-btn-icon admin-btn-danger"
+                            className="btn btn-sm btn-outline-danger"
                             title="Xóa bài viết"
                             onClick={() => setDeleting(n)}
                           >
