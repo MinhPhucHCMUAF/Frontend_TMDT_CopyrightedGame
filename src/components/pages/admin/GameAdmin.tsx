@@ -5,17 +5,37 @@ import {
   faEye,
   faGamepad,
   faMoneyBillWave,
+  faPen,
+  faPlus,
   faStar,
 } from "@fortawesome/free-solid-svg-icons";
 import { useGameAdmin } from "../../../hooks/useGameAdmin";
 import { PageHeading } from "./Header";
+import { GameForm } from "./GameForm";
 import "./adminstyle.css";
 
 export function GameAdmin() {
-  const { games, categories, publishers, loading } = useGameAdmin();
+  const { games, categories, publishers, loading, loadGames } = useGameAdmin();
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState("newest");
+  const [showForm, setShowForm] = useState(false);
+  const [editing, setEditing] = useState<any>(null);
+
+  const openAdd = () => {
+    setEditing(null);
+    setShowForm(true);
+  };
+
+  const openEdit = (item: any) => {
+    setEditing(item);
+    setShowForm(true);
+  };
+
+  const handleSaved = () => {
+    setShowForm(false);
+    loadGames();
+  };
 
   const categoryName = (game: any) => {
     const found = categories.find(
@@ -148,6 +168,9 @@ export function GameAdmin() {
               <option value="rating">Đánh giá cao</option>
             </select>
             <span className="admin-count">{result.length} game</span>
+            <button type="button" className="btn btn-danger" onClick={openAdd}>
+              <FontAwesomeIcon icon={faPlus} /> Thêm game
+            </button>
           </div>
 
           {loading && <div className="admin-empty">Đang tải dữ liệu...</div>}
@@ -207,6 +230,14 @@ export function GameAdmin() {
                           >
                             <FontAwesomeIcon icon={faEye} />
                           </Link>
+                          <button
+                            type="button"
+                            className="admin-btn-icon"
+                            title="Sửa game"
+                            onClick={() => openEdit(g)}
+                          >
+                            <FontAwesomeIcon icon={faPen} />
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -217,6 +248,16 @@ export function GameAdmin() {
           )}
         </div>
       </div>
+
+      {showForm && (
+        <GameForm
+          game={editing}
+          categories={categories}
+          publishers={publishers}
+          onClose={() => setShowForm(false)}
+          onSaved={handleSaved}
+        />
+      )}
     </div>
   );
 }

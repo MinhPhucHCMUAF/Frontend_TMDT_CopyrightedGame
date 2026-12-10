@@ -249,3 +249,12 @@
 .admin-star {
   color: var(--admin-yellow);
 }
+.admin-form-section {
+  margin: 4px 0 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--admin-border);
+  color: var(--admin-yellow);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
