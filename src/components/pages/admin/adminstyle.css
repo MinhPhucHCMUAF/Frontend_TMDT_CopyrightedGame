@@ -246,3 +246,6 @@
   max-height: 100%;
   object-fit: contain;
 }
+.admin-star {
+  color: var(--admin-yellow);
+}
