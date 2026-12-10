@@ -5,7 +5,7 @@
   object-fit: cover;
 }
 .admin-sub {
-  max-width: 360px;
+  max-width: 220px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -77,4 +77,8 @@
   border-top: 1px solid #334155;
   color: #0dcaf0;
   font-weight: bold;
+}
+.admin-col-fit {
+  width: 1%;
+  white-space: nowrap;
 }

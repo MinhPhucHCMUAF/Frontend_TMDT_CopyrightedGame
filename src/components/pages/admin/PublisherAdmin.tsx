@@ -85,38 +85,36 @@ export function PublisherAdmin() {
       </div>
 
       <div className="container p-2 text-white">
-        <div className="d-flex justify-content-between align-items-center">
-          <div className="text-info">
-            <h5>DANH SÁCH NHÀ PHÁT HÀNH</h5>
-            <span className="text-secondary small">
-              Đang hiển thị: <strong>{result.length}</strong> nhà phát hành
-            </span>
-          </div>
-          <button type="button" className="btn btn-danger" onClick={openAdd}>
-            <FontAwesomeIcon icon={faPlus} /> Thêm nhà phát hành
-          </button>
+        <div className="text-info">
+          <h5>DANH SÁCH NHÀ PHÁT HÀNH</h5>
+          <span className="text-secondary small">
+            Đang hiển thị: <strong>{result.length}</strong> nhà phát hành
+          </span>
         </div>
         <div className="container mt-3">
-          <div className="row g-2 mb-3">
-            <div className="col-12 col-md-8">
-              <input
-                type="search"
-                className="form-control"
-                placeholder="Tìm theo tên nhà phát hành..."
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-              />
-            </div>
-            <div className="col-12 col-md-4">
-              <select
-                className="form-select"
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-              >
-                <option value="name">Tên A - Z</option>
-                <option value="games">Nhiều game</option>
-              </select>
-            </div>
+          <div className="d-flex flex-wrap gap-2 mb-3">
+            <input
+              type="search"
+              className="form-control flex-grow-1 w-auto"
+              placeholder="Tìm theo tên nhà phát hành..."
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+            />
+            <select
+              className="form-select w-auto"
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+            >
+              <option value="name">Tên A - Z</option>
+              <option value="games">Nhiều game</option>
+            </select>
+            <button
+              type="button"
+              className="btn btn-danger text-nowrap"
+              onClick={openAdd}
+            >
+              <FontAwesomeIcon icon={faPlus} /> Thêm nhà phát hành
+            </button>
           </div>
 
           {loading && <p className="text-secondary">Đang tải dữ liệu...</p>}
@@ -127,13 +125,13 @@ export function PublisherAdmin() {
             <div className="table-responsive">
               <table className="table table-dark table-hover align-middle">
                 <thead>
-                  <tr>
-                    <th>STT</th>
+                  <tr className="text-nowrap">
+                    <th className="admin-col-fit">STT</th>
                     <th>Logo</th>
                     <th>Nhà phát hành</th>
                     <th>Game đã phát hành</th>
-                    <th className="text-end">Số game</th>
-                    <th>Thao tác</th>
+                    <th className="text-end admin-col-fit">Số game</th>
+                    <th className="admin-col-fit">Thao tác</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -153,11 +151,7 @@ export function PublisherAdmin() {
                               .join(", ")
                           : "Chưa có game"}
                       </td>
-                      <td className="text-end">
-                        <span className="badge text-bg-warning">
-                          {gamesOf(p).length}
-                        </span>
-                      </td>
+                      <td className="text-end fw-bold">{gamesOf(p).length}</td>
                       <td>
                         <div className="d-flex gap-1">
                           <button

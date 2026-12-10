@@ -117,54 +117,50 @@ export function GameAdmin() {
       </div>
 
       <div className="container p-2 text-white">
-        <div className="d-flex justify-content-between align-items-center">
-          <div className="text-info">
-            <h5>DANH SÁCH SẢN PHẨM GAME</h5>
-            <span className="text-secondary small">
-              Đang hiển thị: <strong>{result.length}</strong> game
-            </span>
-          </div>
-          <button type="button" className="btn btn-danger" onClick={openAdd}>
-            <FontAwesomeIcon icon={faPlus} /> Thêm game
-          </button>
+        <div className="text-info">
+          <h5>DANH SÁCH SẢN PHẨM GAME</h5>
+          <span className="text-secondary small">
+            Đang hiển thị: <strong>{result.length}</strong> game
+          </span>
         </div>
         <div className="container mt-3">
-          <div className="row g-2 mb-3">
-            <div className="col-12 col-md-6">
-              <input
-                type="search"
-                className="form-control"
-                placeholder="Tìm theo tên game..."
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-              />
-            </div>
-            <div className="col-6 col-md-3">
-              <select
-                className="form-select"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-              >
-                <option value="all">Tất cả thể loại</option>
-                {categories.map((c: any) => (
-                  <option key={c.id} value={String(c.id)}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="col-6 col-md-3">
-              <select
-                className="form-select"
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-              >
-                <option value="newest">Mới nhất</option>
-                <option value="priceAsc">Giá tăng dần</option>
-                <option value="priceDesc">Giá giảm dần</option>
-                <option value="rating">Đánh giá cao</option>
-              </select>
-            </div>
+          <div className="d-flex flex-wrap gap-2 mb-3">
+            <input
+              type="search"
+              className="form-control flex-grow-1 w-auto"
+              placeholder="Tìm theo tên game..."
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+            />
+            <select
+              className="form-select w-auto"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            >
+              <option value="all">Tất cả thể loại</option>
+              {categories.map((c: any) => (
+                <option key={c.id} value={String(c.id)}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <select
+              className="form-select w-auto"
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+            >
+              <option value="newest">Mới nhất</option>
+              <option value="priceAsc">Giá tăng dần</option>
+              <option value="priceDesc">Giá giảm dần</option>
+              <option value="rating">Đánh giá cao</option>
+            </select>
+            <button
+              type="button"
+              className="btn btn-danger text-nowrap"
+              onClick={openAdd}
+            >
+              <FontAwesomeIcon icon={faPlus} /> Thêm game
+            </button>
           </div>
 
           {loading && <p className="text-secondary">Đang tải dữ liệu...</p>}
@@ -175,15 +171,14 @@ export function GameAdmin() {
             <div className="table-responsive">
               <table className="table table-dark table-hover align-middle">
                 <thead>
-                  <tr>
+                  <tr className="text-nowrap">
                     <th>Ảnh</th>
                     <th>Game</th>
                     <th>Thể loại</th>
                     <th>Nhà phát hành</th>
                     <th className="text-end">Giá</th>
                     <th className="text-end">Đánh giá</th>
-                    <th>Phát hành</th>
-                    <th>Thao tác</th>
+                    <th className="admin-col-fit">Thao tác</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -198,8 +193,9 @@ export function GameAdmin() {
                       </td>
                       <td>
                         <div className="fw-bold">{g.title}</div>
-                        <div className="admin-sub text-secondary small">
-                          {g.summary}
+                        <div className="text-secondary small">
+                          Phát hành:{" "}
+                          {new Date(g.date).toLocaleDateString("vi-VN")}
                         </div>
                       </td>
                       <td>
@@ -217,9 +213,6 @@ export function GameAdmin() {
                           icon={faStar}
                           className="text-warning"
                         />
-                      </td>
-                      <td className="text-nowrap">
-                        {new Date(g.date).toLocaleDateString("vi-VN")}
                       </td>
                       <td>
                         <div className="d-flex gap-1">

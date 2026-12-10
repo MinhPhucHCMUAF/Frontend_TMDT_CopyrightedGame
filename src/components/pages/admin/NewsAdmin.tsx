@@ -100,51 +100,47 @@ export function NewsAdmin() {
       </div>
 
       <div className="container p-2 text-white">
-        <div className="d-flex justify-content-between align-items-center">
-          <div className="text-info">
-            <h5>DANH SÁCH BÀI VIẾT</h5>
-            <span className="text-secondary small">
-              Đang hiển thị: <strong>{result.length}</strong> bài viết
-            </span>
-          </div>
-          <button type="button" className="btn btn-danger" onClick={openAdd}>
-            <FontAwesomeIcon icon={faPlus} /> Thêm bài viết
-          </button>
+        <div className="text-info">
+          <h5>DANH SÁCH BÀI VIẾT</h5>
+          <span className="text-secondary small">
+            Đang hiển thị: <strong>{result.length}</strong> bài viết
+          </span>
         </div>
         <div className="container mt-3">
-          <div className="row g-2 mb-3">
-            <div className="col-12 col-md-6">
-              <input
-                type="search"
-                className="form-control"
-                placeholder="Tìm theo tiêu đề..."
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-              />
-            </div>
-            <div className="col-6 col-md-3">
-              <select
-                className="form-select"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-              >
-                {categories.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="col-6 col-md-3">
-              <select
-                className="form-select"
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-              >
-                <option value="newest">Mới nhất</option>
-                <option value="popular">Xem nhiều</option>
-              </select>
-            </div>
+          <div className="d-flex flex-wrap gap-2 mb-3">
+            <input
+              type="search"
+              className="form-control flex-grow-1 w-auto"
+              placeholder="Tìm theo tiêu đề..."
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+            />
+            <select
+              className="form-select w-auto"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            >
+              {categories.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+            <select
+              className="form-select w-auto"
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+            >
+              <option value="newest">Mới nhất</option>
+              <option value="popular">Xem nhiều</option>
+            </select>
+            <button
+              type="button"
+              className="btn btn-danger text-nowrap"
+              onClick={openAdd}
+            >
+              <FontAwesomeIcon icon={faPlus} /> Thêm bài viết
+            </button>
           </div>
 
           {loading && <p className="text-secondary">Đang tải dữ liệu...</p>}
@@ -155,13 +151,13 @@ export function NewsAdmin() {
             <div className="table-responsive">
               <table className="table table-dark table-hover align-middle">
                 <thead>
-                  <tr>
+                  <tr className="text-nowrap">
                     <th>Ảnh</th>
                     <th>Bài viết</th>
                     <th>Chuyên mục</th>
                     <th>Ngày đăng</th>
                     <th className="text-end">Lượt xem</th>
-                    <th>Thao tác</th>
+                    <th className="admin-col-fit">Thao tác</th>
                   </tr>
                 </thead>
                 <tbody>

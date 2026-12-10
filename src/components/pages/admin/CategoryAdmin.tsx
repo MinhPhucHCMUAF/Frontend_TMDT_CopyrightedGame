@@ -79,28 +79,28 @@ export function CategoryAdmin() {
       </div>
 
       <div className="container p-2 text-white">
-        <div className="d-flex justify-content-between align-items-center">
-          <div className="text-info">
-            <h5>DANH SÁCH THỂ LOẠI</h5>
-            <span className="text-secondary small">
-              Đang hiển thị: <strong>{result.length}</strong> thể loại
-            </span>
-          </div>
-          <button type="button" className="btn btn-danger" onClick={openAdd}>
-            <FontAwesomeIcon icon={faPlus} /> Thêm thể loại
-          </button>
+        <div className="text-info">
+          <h5>DANH SÁCH THỂ LOẠI</h5>
+          <span className="text-secondary small">
+            Đang hiển thị: <strong>{result.length}</strong> thể loại
+          </span>
         </div>
         <div className="container mt-3">
-          <div className="row g-2 mb-3">
-            <div className="col-12 col-md-6">
-              <input
-                type="search"
-                className="form-control"
-                placeholder="Tìm theo tên thể loại..."
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-              />
-            </div>
+          <div className="d-flex flex-wrap gap-2 mb-3">
+            <input
+              type="search"
+              className="form-control flex-grow-1 w-auto"
+              placeholder="Tìm theo tên thể loại..."
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+            />
+            <button
+              type="button"
+              className="btn btn-danger text-nowrap"
+              onClick={openAdd}
+            >
+              <FontAwesomeIcon icon={faPlus} /> Thêm thể loại
+            </button>
           </div>
 
           {loading && <p className="text-secondary">Đang tải dữ liệu...</p>}
@@ -111,12 +111,12 @@ export function CategoryAdmin() {
             <div className="table-responsive">
               <table className="table table-dark table-hover align-middle">
                 <thead>
-                  <tr>
-                    <th>STT</th>
+                  <tr className="text-nowrap">
+                    <th className="admin-col-fit">STT</th>
                     <th>Tên thể loại</th>
                     <th>Game thuộc thể loại</th>
-                    <th className="text-end">Số game</th>
-                    <th>Thao tác</th>
+                    <th className="text-end admin-col-fit">Số game</th>
+                    <th className="admin-col-fit">Thao tác</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -131,11 +131,7 @@ export function CategoryAdmin() {
                               .join(", ")
                           : "Chưa có game"}
                       </td>
-                      <td className="text-end">
-                        <span className="badge text-bg-warning">
-                          {gamesOf(c).length}
-                        </span>
-                      </td>
+                      <td className="text-end fw-bold">{gamesOf(c).length}</td>
                       <td>
                         <div className="d-flex gap-1">
                           <button
