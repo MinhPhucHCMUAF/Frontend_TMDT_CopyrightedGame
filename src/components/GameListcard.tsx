@@ -1,10 +1,6 @@
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faBookmark,
-  faCartShopping,
-  faStar,
-} from "@fortawesome/free-solid-svg-icons";
+import { faCartShopping, faStar } from "@fortawesome/free-solid-svg-icons";
 export function GameListcard({ game }: { game: any }) {
   const avgRating =
     game.rating.length <= 0
@@ -39,12 +35,6 @@ export function GameListcard({ game }: { game: any }) {
           ))}
           <strong> ({avgRating.toFixed(1)})</strong>
         </span>
-        <small>
-          <FontAwesomeIcon
-            icon={faBookmark}
-            style={{ fontSize: "20px", cursor: "pointer" }}
-          />
-        </small>
       </div>
       <div className="text-center">
         <button className="btn btn-danger">

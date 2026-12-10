@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "./gameStyles.css";
 import { useProductData } from "../../../hooks/useProductData";
 import { GameListcard } from "../../GameListcard";
-import { faBookmark, faStar } from "@fortawesome/free-solid-svg-icons";
+import { faStar } from "@fortawesome/free-solid-svg-icons";
 import { CommentCard } from "../../CommentCard";
 import { useRating } from "../../../hooks/useRating";
 import { useState } from "react";
@@ -92,10 +92,6 @@ function GameDetailed() {
               <NavLink to={"checkout"} className="btn btn-buy">
                 Mua ngay
               </NavLink>
-              <FontAwesomeIcon
-                icon={faBookmark}
-                style={{ fontSize: "30px", cursor: "pointer" }}
-              />
             </div>
           </div>
         </div>
