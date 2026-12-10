@@ -15,6 +15,7 @@ import GameDetailed from "../components/pages/games/GamesDetailed.tsx";
 import { AdminLayout } from "./AdminLayout.tsx";
 import { Dashboard } from "../components/pages/admin/Dashboard.tsx";
 import { NewsAdmin } from "../components/pages/admin/NewsAdmin.tsx";
+import { CategoryAdmin } from "../components/pages/admin/CategoryAdmin.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -86,6 +87,10 @@ export const router = createBrowserRouter([
       {
         path: "qltintuc",
         element: <NewsAdmin />,
+      },
+      {
+        path: "categories",
+        element: <CategoryAdmin />,
       },
       {
         path: "*",
