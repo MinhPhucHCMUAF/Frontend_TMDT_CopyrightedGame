@@ -103,3 +103,8 @@
   height: 44px;
   object-fit: cover;
 }
+.admin-quote {
+  padding: 8px 12px;
+  background-color: #1e293b;
+  border-left: 3px solid #0dcaf0;
+}

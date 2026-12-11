@@ -21,9 +21,10 @@ function Stars({ rating }: { rating: number }) {
 }
 
 export function CommentAdmin() {
-  const { comments, loading } = useCommentAdmin();
+  const { comments, reports, loading } = useCommentAdmin();
   const [keyword, setKeyword] = useState("");
   const [star, setStar] = useState("all");
+  const [reportStatus, setReportStatus] = useState("all");
 
   let total = 0;
   let lowCount = 0;
@@ -45,6 +46,20 @@ export function CommentAdmin() {
     .filter((c: any) => star === "all" || String(c.rating) === star)
     .sort((a: any, b: any) => b.date.localeCompare(a.date));
 
+  let pendingCount = 0;
+  reports.forEach((r: any) => {
+    if (r.status === "Chờ xử lý") {
+      pendingCount++;
+    }
+  });
+
+  const reportResult = reports
+    .filter((r: any) => reportStatus === "all" || r.status === reportStatus)
+    .sort((a: any, b: any) => b.createdAt.localeCompare(a.createdAt));
+
+  const findComment = (commentId: any) =>
+    comments.find((c: any) => String(c.id) === String(commentId));
+
   return (
     <div className="d-flex flex-column text-white">
       <PageHeading page="Quản lý bình luận" />
@@ -54,13 +69,13 @@ export function CommentAdmin() {
         </div>
         <div className="container mt-2">
           <div className="row g-3">
-            <div className="col-12 col-lg-4">
+            <div className="col-12 col-md-6 col-lg-3">
               <div className="dashboard-items d-flex flex-column align-items-center rounded-3">
                 <div className="fw-bold">Tổng bình luận</div>
                 <div className="fs-4">{comments.length}</div>
               </div>
             </div>
-            <div className="col-12 col-lg-4">
+            <div className="col-12 col-md-6 col-lg-3">
               <div className="dashboard-items d-flex flex-column align-items-center rounded-3">
                 <div className="fw-bold">Điểm trung bình</div>
                 <div className="fs-4">
@@ -69,10 +84,16 @@ export function CommentAdmin() {
                 </div>
               </div>
             </div>
-            <div className="col-12 col-lg-4">
+            <div className="col-12 col-md-6 col-lg-3">
               <div className="dashboard-items d-flex flex-column align-items-center rounded-3">
                 <div className="fw-bold">Bình luận 1 - 2 sao</div>
                 <div className="fs-4">{lowCount}</div>
+              </div>
+            </div>
+            <div className="col-12 col-md-6 col-lg-3">
+              <div className="dashboard-items d-flex flex-column align-items-center rounded-3">
+                <div className="fw-bold">Báo cáo chờ xử lý</div>
+                <div className="fs-4">{pendingCount}</div>
               </div>
             </div>
           </div>
@@ -137,6 +158,76 @@ export function CommentAdmin() {
                     </div>
                   </div>
                 ))}
+              </div>
+            </div>
+            <div className="col-12 col-xl-6">
+              <div className="admin-panel rounded-3">
+                <div className="text-info">
+                  <h5>DANH SÁCH BÁO CÁO</h5>
+                  <span className="text-secondary small">
+                    Đang hiển thị: <strong>{reportResult.length}</strong> báo
+                    cáo
+                  </span>
+                </div>
+                <div className="d-flex flex-wrap gap-2 my-3">
+                  <select
+                    className="form-select w-auto"
+                    value={reportStatus}
+                    onChange={(e) => setReportStatus(e.target.value)}
+                  >
+                    <option value="all">Tất cả trạng thái</option>
+                    <option value="Chờ xử lý">Chờ xử lý</option>
+                    <option value="Đã xử lý">Đã xử lý</option>
+                  </select>
+                </div>
+
+                {!loading && reportResult.length === 0 && (
+                  <p className="text-secondary">Không có báo cáo phù hợp.</p>
+                )}
+                {reportResult.map((r: any) => {
+                  const comment = findComment(r.commentId);
+                  return (
+                    <div key={r.id} className="admin-list-item">
+                      <div className="d-flex flex-wrap justify-content-between gap-2">
+                        <span>
+                          <span className="fw-bold">{r.reporterName}</span>{" "}
+                          <span className="text-secondary small">
+                            báo cáo ngày{" "}
+                            {new Date(r.createdAt).toLocaleDateString("vi-VN")}
+                          </span>
+                        </span>
+                        <span
+                          className={
+                            "badge " +
+                            (r.status === "Chờ xử lý"
+                              ? "text-bg-warning"
+                              : "text-bg-success")
+                          }
+                        >
+                          {r.status}
+                        </span>
+                      </div>
+                      <div className="mt-1">
+                        <span className="text-secondary">Lý do: </span>
+                        {r.reason}
+                      </div>
+                      <div className="admin-quote rounded-2 mt-2">
+                        {comment ? (
+                          <>
+                            <div className="fw-bold small">
+                              {comment.userName}
+                            </div>
+                            <div className="small">{comment.content}</div>
+                          </>
+                        ) : (
+                          <div className="small text-secondary fst-italic">
+                            Bình luận đã bị xóa
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
