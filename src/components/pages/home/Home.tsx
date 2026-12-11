@@ -183,9 +183,11 @@ function Home() {
             Xem tất cả <FontAwesomeIcon icon={faArrowRight} />
           </Link>
         </div>
-        <div className="row row-cols-2 row-cols-lg-4 g-3">
+        <div className="row row-cols-2 row-cols-lg-4 g-3 ">
           {voucher.slice(0, 4).map((v: any) => (
-            <PromotionCard key={v.id} promotion={v} />
+            <div className="card-inpages">
+              <PromotionCard key={v.id} promotion={v} />
+            </div>
           ))}
         </div>
       </div>
@@ -215,7 +217,7 @@ function Home() {
         </div>
         <div className="row row-cols-2  row-cols-md-2 row-cols-xl-4 g-4 ">
           {filter.slice(0, 4).map((game: any) => (
-            <div className="col" key={game.id}>
+            <div className="col card-inpages" key={game.id}>
               <GameListcard game={game} genre={getGenre(game.categoryID)} />
             </div>
           ))}

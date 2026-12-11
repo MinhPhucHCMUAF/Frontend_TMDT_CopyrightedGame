@@ -33,7 +33,9 @@ function Promotion() {
         {keywordVoucher.length > 0 ? (
           <div className="row row-cols-2 row-cols-lg-4 g-3">
             {keywordVoucher.map((v: any) => (
-              <PromotionCard key={v.id} promotion={v} />
+              <div className="card-inpages">
+                <PromotionCard key={v.id} promotion={v} />
+              </div>
             ))}
           </div>
         ) : (
