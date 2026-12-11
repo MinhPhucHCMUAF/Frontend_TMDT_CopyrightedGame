@@ -18,6 +18,7 @@ import { NewsAdmin } from "../components/pages/admin/NewsAdmin.tsx";
 import { CategoryAdmin } from "../components/pages/admin/CategoryAdmin.tsx";
 import { PublisherAdmin } from "../components/pages/admin/PublisherAdmin.tsx";
 import { GameAdmin } from "../components/pages/admin/GameAdmin.tsx";
+import { VoucherAdmin } from "../components/pages/admin/VoucherAdmin.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -101,6 +102,10 @@ export const router = createBrowserRouter([
       {
         path: "publishers",
         element: <PublisherAdmin />,
+      },
+      {
+        path: "vouchers",
+        element: <VoucherAdmin />,
       },
       {
         path: "*",
