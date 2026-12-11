@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPen, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { faPen, faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { useVoucherAdmin } from "../../../hooks/useVoucherAdmin";
+import { API_URL } from "../../../api/api";
 import { PageHeading } from "./Header";
 import { VoucherForm } from "./VoucherForm";
+import { ConfirmDialog } from "./ConfirmDialog";
 import "./dashboardstyle.css";
 import "./adminstyle.css";
 
@@ -37,6 +39,8 @@ export function VoucherAdmin() {
   const [sort, setSort] = useState("newest");
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<any>(null);
+  const [deleting, setDeleting] = useState<any>(null);
+  const [removing, setRemoving] = useState(false);
 
   const openAdd = () => {
     setEditing(null);
@@ -51,6 +55,18 @@ export function VoucherAdmin() {
   const handleSaved = () => {
     setShowForm(false);
     loadVouchers();
+  };
+
+  const handleDelete = async () => {
+    setRemoving(true);
+    try {
+      await fetch(`${API_URL}/vouchers/${deleting.id}`, { method: "DELETE" });
+      setDeleting(null);
+      loadVouchers();
+    } catch (err) {
+      console.log(err);
+    }
+    setRemoving(false);
   };
 
   let activeCount = 0;
@@ -206,6 +222,14 @@ export function VoucherAdmin() {
                           >
                             <FontAwesomeIcon icon={faPen} />
                           </button>
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-danger"
+                            title="Xóa voucher"
+                            onClick={() => setDeleting(v)}
+                          >
+                            <FontAwesomeIcon icon={faTrash} />
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -223,6 +247,16 @@ export function VoucherAdmin() {
           vouchers={vouchers}
           onClose={() => setShowForm(false)}
           onSaved={handleSaved}
+        />
+      )}
+
+      {deleting && (
+        <ConfirmDialog
+          title="Xóa voucher"
+          message={`Bạn chắc chắn muốn xóa voucher "${deleting.voucherCode}"? Khách hàng sẽ không dùng được mã này nữa.`}
+          loading={removing}
+          onCancel={() => setDeleting(null)}
+          onConfirm={handleDelete}
         />
       )}
     </div>
