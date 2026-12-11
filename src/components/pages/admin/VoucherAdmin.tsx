@@ -1,6 +1,9 @@
 import { useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPen, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { useVoucherAdmin } from "../../../hooks/useVoucherAdmin";
 import { PageHeading } from "./Header";
+import { VoucherForm } from "./VoucherForm";
 import "./dashboardstyle.css";
 import "./adminstyle.css";
 
@@ -28,10 +31,27 @@ function statusOf(voucher: any) {
 }
 
 export function VoucherAdmin() {
-  const { vouchers, loading } = useVoucherAdmin();
+  const { vouchers, loading, loadVouchers } = useVoucherAdmin();
   const [keyword, setKeyword] = useState("");
   const [status, setStatus] = useState("all");
   const [sort, setSort] = useState("newest");
+  const [showForm, setShowForm] = useState(false);
+  const [editing, setEditing] = useState<any>(null);
+
+  const openAdd = () => {
+    setEditing(null);
+    setShowForm(true);
+  };
+
+  const openEdit = (item: any) => {
+    setEditing(item);
+    setShowForm(true);
+  };
+
+  const handleSaved = () => {
+    setShowForm(false);
+    loadVouchers();
+  };
 
   let activeCount = 0;
   let expiredCount = 0;
@@ -127,6 +147,13 @@ export function VoucherAdmin() {
               <option value="discount">Giảm nhiều</option>
               <option value="expired">Sắp hết hạn</option>
             </select>
+            <button
+              type="button"
+              className="btn btn-danger text-nowrap"
+              onClick={openAdd}
+            >
+              <FontAwesomeIcon icon={faPlus} /> Thêm voucher
+            </button>
           </div>
 
           {loading && <p className="text-secondary">Đang tải dữ liệu...</p>}
@@ -144,6 +171,7 @@ export function VoucherAdmin() {
                     <th className="text-end">Mức giảm</th>
                     <th>Thời gian áp dụng</th>
                     <th>Trạng thái</th>
+                    <th className="admin-col-fit">Thao tác</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -168,6 +196,18 @@ export function VoucherAdmin() {
                           {statusText[statusOf(v)]}
                         </span>
                       </td>
+                      <td>
+                        <div className="d-flex gap-1">
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-warning"
+                            title="Sửa voucher"
+                            onClick={() => openEdit(v)}
+                          >
+                            <FontAwesomeIcon icon={faPen} />
+                          </button>
+                        </div>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -176,6 +216,15 @@ export function VoucherAdmin() {
           )}
         </div>
       </div>
+
+      {showForm && (
+        <VoucherForm
+          voucher={editing}
+          vouchers={vouchers}
+          onClose={() => setShowForm(false)}
+          onSaved={handleSaved}
+        />
+      )}
     </div>
   );
 }
