@@ -24,37 +24,23 @@ export function Footer() {
               </p>
               <p>
                 {" "}
-                <Link to={"/huong-dan"}>Hướng dẫn kích hoạt key</Link>
-              </p>
-              <p>
-                {" "}
                 <Link to={"/cau-hoi-thuong-gap"}>Câu hỏi thường gặp</Link>
               </p>
             </div>
             <div className="col-6 col-lg">
               <h6 className="fw-bold fs-5">Về KHOGAME</h6>
               <p>
-                {" "}
                 <Link to={"/"}>Giới thiệu</Link>
               </p>
               <p>
-                {" "}
-                <Link to={"/"}>Tuyển dụng</Link>
-              </p>
-              <p>
-                {" "}
                 <Link to={"/lien-he"}>Liên hệ hợp tác</Link>
               </p>
               <p>
-                {" "}
                 <Link to={"/tin-tuc"}>Tin tức game</Link>
               </p>
             </div>
             <div className="col-6 col-lg">
               <h6 className="fw-bold fs-5">Chính sách</h6>
-              <p>
-                <Link to={"/"}>Điều khoản sử dụng</Link>
-              </p>
               <p>
                 <Link to={"/chinh-sach-bao-mat"}>Chính sách bảo mật</Link>
               </p>

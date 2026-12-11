@@ -2,13 +2,11 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faClockRotateLeft,
-  faGamepad,
   faHeart,
   faRightFromBracket,
-  faTicket,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
-import "../../styles/shop.css";
+import "../auth/shop.css";
 import { useAppDispatch, useAppSelector } from "../../store/hooks.ts";
 import { setUser } from "../../store/authSlice.ts";
 import { logout } from "../../services/authService.ts";
@@ -33,7 +31,9 @@ export default function AccountLayout() {
             <div className="card border-0 shadow-sm">
               <div className="card-body">
                 <div className="text-center mb-3">
-                  <div className="avatar-circle mb-2">{initials(user?.fullName ?? "?")}</div>
+                  <div className="avatar-circle mb-2">
+                    {initials(user?.fullName ?? "?")}
+                  </div>
                   <div className="fw-bold">{user?.fullName}</div>
                   <small className="text-muted">{user?.email}</small>
                 </div>
@@ -43,23 +43,24 @@ export default function AccountLayout() {
                     Hồ sơ cá nhân
                   </NavLink>
                   <NavLink to="/account/orders" className="nav-link">
-                    <FontAwesomeIcon icon={faClockRotateLeft} className="me-2" />
+                    <FontAwesomeIcon
+                      icon={faClockRotateLeft}
+                      className="me-2"
+                    />
                     Lịch sử đơn hàng
-                  </NavLink>
-                  <NavLink to="/account/library" className="nav-link">
-                    <FontAwesomeIcon icon={faGamepad} className="me-2" />
-                    Thư viện game
                   </NavLink>
                   <NavLink to="/account/favorites" className="nav-link">
                     <FontAwesomeIcon icon={faHeart} className="me-2" />
                     Game yêu thích
                   </NavLink>
-                  <NavLink to="/account/vouchers" className="nav-link">
-                    <FontAwesomeIcon icon={faTicket} className="me-2" />
-                    Mã giảm giá của tôi
-                  </NavLink>
-                  <button className="nav-link text-start text-danger" onClick={handleLogout}>
-                    <FontAwesomeIcon icon={faRightFromBracket} className="me-2" />
+                  <button
+                    className="nav-link text-start text-danger"
+                    onClick={handleLogout}
+                  >
+                    <FontAwesomeIcon
+                      icon={faRightFromBracket}
+                      className="me-2"
+                    />
                     Đăng xuất
                   </button>
                 </nav>

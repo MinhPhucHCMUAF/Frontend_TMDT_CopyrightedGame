@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCartPlus, faHeartCrack } from "@fortawesome/free-solid-svg-icons";
 import { GameThumb } from "../common/GameThumb.tsx";
@@ -21,16 +21,19 @@ export default function Favorites() {
         <div className="card border-0 shadow-sm">
           <div className="card-body text-center py-5">
             <p className="text-muted mb-3">Bạn chưa lưu game yêu thích nào.</p>
-            <Link to="/products" className="btn btn-brand px-4">
+            <NavLink to="/game" className="btn btn-brand px-4">
               Khám phá game
-            </Link>
+            </NavLink>
           </div>
         </div>
       ) : (
         <div className="card border-0 shadow-sm">
           <ul className="list-group list-group-flush">
             {favorites.map((p) => (
-              <li key={p.id} className="list-group-item p-3 d-flex flex-wrap align-items-center gap-3">
+              <li
+                key={p.id}
+                className="list-group-item p-3 d-flex flex-wrap align-items-center gap-3"
+              >
                 <GameThumb name={p.name} gradient={p.gradient} />
                 <div className="flex-grow-1" style={{ minWidth: 160 }}>
                   <Link to={`/products/${p.id}`} className="fw-bold text-dark">

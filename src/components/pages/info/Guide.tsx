@@ -27,7 +27,7 @@ function Guide() {
         {loading && <div className="info-empty">Đang tải hướng dẫn...</div>}
         {!loading && guides.length === 0 && (
           <div className="info-empty">
-            Không tải được hướng dẫn. Hãy kiểm tra json-server đã chạy chưa.
+            Không tải được hướng dẫn, vui lòng thử lại sau.
           </div>
         )}
 

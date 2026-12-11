@@ -1,5 +1,9 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { logout } from "../../../services/authService.ts";
+import { selectCartCount } from "../../../store/cartSlice.ts";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks.ts";
+import { setUser } from "../../../store/authSlice.ts";
 import "./headerstyle.css";
 import {
   faMagnifyingGlass,
@@ -8,6 +12,16 @@ import {
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 export function Header() {
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const user = useAppSelector((s: any) => s.auth.user);
+  const cartCount = useAppSelector(selectCartCount);
+  const handleLogout = () => {
+    logout();
+    dispatch(setUser(null));
+    navigate("/");
+  };
+
   return (
     <header className="text-white" id="header-top">
       <nav className="navbar navbar-dark ">
@@ -29,26 +43,74 @@ export function Header() {
               </form>
             </div>
             <ul className="navbar-nav flex-row align-items-center flex-shrink-0 gap-4 m-2">
+              {user ? (
+                <li className="nav-item dropdown position-relative">
+                  <button
+                    type="button"
+                    className="btn-profile bg-transparent text-white fw-semibold d-flex gap-2 align-items-center dropdown-toggle"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <FontAwesomeIcon icon={faUser} />
+                    <strong>{user.fullName.split(" ").slice(-1)[0]}</strong>
+                  </button>
+                  <ul className="dropdown-menu dropdown-menu-dark dropdown-menu-end position-absolute">
+                    <li>
+                      <Link className="dropdown-item" to="/account/profile">
+                        Hồ sơ cá nhân
+                      </Link>
+                    </li>
+                    <li>
+                      <Link className="dropdown-item" to="/account/orders">
+                        Lịch sử đơn hàng
+                      </Link>
+                    </li>
+                    <li>
+                      <Link className="dropdown-item" to="/account/favorites">
+                        Game yêu thích
+                      </Link>
+                    </li>
+                    <li>
+                      <hr className="dropdown-divider" />
+                    </li>
+                    <li>
+                      <button className="dropdown-item" onClick={handleLogout}>
+                        Đăng xuất
+                      </button>
+                    </li>
+                  </ul>
+                </li>
+              ) : (
+                <li className="nav-item ">
+                  <Link
+                    to="/login"
+                    className="nav-link fw-semibold btn-profile d-flex gap-2 align-items-center"
+                  >
+                    <FontAwesomeIcon
+                      icon={faUser}
+                      style={{ color: "rgb(242, 243, 246)" }}
+                    />
+                    <strong>Đăng nhập</strong>
+                  </Link>
+                </li>
+              )}
               <li className="nav-item ">
                 <Link
-                  to="#"
-                  className="nav-link fw-semibold btn-profile d-flex gap-2 align-items-center"
+                  to="/cart"
+                  className="nav-link fw-semibold btn-cart position-relative"
+                  aria-label="Giỏ hàng"
                 >
-                  <FontAwesomeIcon
-                    icon={faUser}
-                    style={{ color: "rgb(242, 243, 246)" }}
-                  />
-                  <strong>Đăng nhập</strong>
-                </Link>
-              </li>
-              <li className="nav-item ">
-                <Link to="#" className="nav-link fw-semibold btn-cart">
                   <strong>
                     <FontAwesomeIcon
                       icon={faCartShopping}
                       style={{ color: "black" }}
                     />
                   </strong>
+                  {cartCount > 0 && (
+                    <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                      {cartCount}
+                    </span>
+                  )}
                 </Link>
               </li>
             </ul>

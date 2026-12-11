@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import { Layout } from "./Layout.tsx";
 import Home from "../components/pages/home/Home.tsx";
 import News from "../components/pages/news/News.tsx";
@@ -15,6 +15,17 @@ import GameDetailed from "../components/pages/games/GamesDetailed.tsx";
 import { AdminLayout } from "./AdminLayout.tsx";
 import { Dashboard } from "../components/pages/admin/Dashboard.tsx";
 import { NewsAdmin } from "../components/pages/admin/NewsAdmin.tsx";
+import Login from "../components/auth/Login.tsx";
+import Register from "../components/auth/Register.tsx";
+import ForgotPassword from "../components/auth/FotgotPassword.tsx";
+import Cart from "../components/cart/Cart.tsx";
+import { ProtectedRoute } from "./ProtectedRoute.tsx";
+import Checkout from "../components/checkout/checkout.tsx";
+import AccountLayout from "../components/account/AccountLayout.tsx";
+import Profile from "../components/account/Profile.tsx";
+import OrderHistory from "../components/account/OrderHistory.tsx";
+import OrderDetail from "../components/account/OrderDetail.tsx";
+import Favorites from "../components/account/Favorites.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -24,6 +35,27 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <Home />,
+      },
+      { path: "login", element: <Login /> },
+      { path: "register", element: <Register /> },
+      { path: "forgot-password", element: <ForgotPassword /> },
+      { path: "cart", element: <Cart /> },
+      {
+        element: <ProtectedRoute />,
+        children: [
+          { path: "checkout", element: <Checkout /> },
+          {
+            path: "account",
+            element: <AccountLayout />,
+            children: [
+              { index: true, element: <Navigate to="profile" replace /> },
+              { path: "profile", element: <Profile /> },
+              { path: "orders", element: <OrderHistory /> },
+              { path: "orders/:id", element: <OrderDetail /> },
+              { path: "favorites", element: <Favorites /> },
+            ],
+          },
+        ],
       },
       {
         path: "tin-tuc",

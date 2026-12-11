@@ -100,9 +100,7 @@ function Contact() {
       }
     } catch (err) {
       console.log(err);
-      setServerError(
-        "Gửi không thành công. Hãy kiểm tra json-server đã chạy chưa rồi thử lại.",
-      );
+      setServerError("Không kết nối được máy chủ, vui lòng thử lại sau.");
     }
     setSending(false);
   };
@@ -125,7 +123,7 @@ function Contact() {
               />
               <h3>Hotline</h3>
               <p className="contact-channel-main">1900 6868</p>
-              <p>8:00 – 22:00 mỗi ngày</p>
+              <p>8:00 - 22:00, Thứ 2 đến Thứ 6</p>
             </div>
           </div>
           <div className="col">
@@ -327,8 +325,8 @@ function Contact() {
               <h2 className="contact-box-title">
                 <FontAwesomeIcon icon={faClock} /> Giờ làm việc
               </h2>
-              <p className="mb-1">Thứ 2 – Thứ 6: 8:00 – 22:00</p>
-              <p className="mb-0">Thứ 7, Chủ nhật: 9:00 – 21:00</p>
+              <p className="mb-1">Thứ 2 - Thứ 6: 8:00 - 22:00</p>
+              <p className="mb-0">Thứ 7, Chủ nhật: 9:00 - 21:00</p>
             </div>
             <iframe
               title="Bản đồ KHO GAME"
