@@ -25,10 +25,14 @@ const cartSlice = createSlice({
       state,
       action: PayloadAction<{ product: Product; quantity?: number }>,
     ) {
-      const { product, quantity = 1 } = action.payload;
+      const { product, quantity } = action.payload;
       const existing = state.items.find((i) => i.product.id === product.id);
-      if (existing) existing.quantity = clamp(existing.quantity + quantity);
-      else state.items.push({ product, quantity: clamp(quantity) });
+      if (existing) {
+        if (quantity !== undefined)
+          existing.quantity = clamp(existing.quantity + quantity);
+      } else {
+        state.items.push({ product, quantity: clamp(quantity ?? 1) });
+      }
     },
     updateQuantity(
       state,
