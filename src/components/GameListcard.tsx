@@ -1,12 +1,37 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCartShopping, faStar } from "@fortawesome/free-solid-svg-icons";
-export function GameListcard({ game }: { game: any }) {
+import {
+  faCartShopping,
+  faCheck,
+  faStar,
+} from "@fortawesome/free-solid-svg-icons";
+import { useAddGameToCart } from "../hooks/useAddGameToCart";
+
+export function GameListcard({
+  game,
+  genre = "",
+}: {
+  game: any;
+  genre?: string;
+}) {
+  const navigate = useNavigate();
+  const { addGame, isInCart } = useAddGameToCart();
+  const inCart = isInCart(game);
+
   const avgRating =
     game.rating.length <= 0
       ? 0
       : game.rating.reduce((sum: number, num: number) => sum + num, 0) /
         game.rating.length;
+
+  const handleCartClick = () => {
+    if (inCart) {
+      navigate("/cart");
+      return;
+    }
+    addGame(game, genre);
+  };
+
   return (
     <div className="card lst-games d-flex flex-column bg-dark text-white h-100">
       <Link
@@ -18,7 +43,7 @@ export function GameListcard({ game }: { game: any }) {
           <h5 className="card-title">{game.title}</h5>
 
           <p className="game-price fw-bold mb-2">
-            {game.price.toLocaleString("vi-VN")} VNĐ
+            {Number(game.price).toLocaleString("vi-VN")} VNĐ
           </p>
 
           <p className="card-text game-description">{game.summary}</p>
@@ -36,10 +61,16 @@ export function GameListcard({ game }: { game: any }) {
           <strong> ({avgRating.toFixed(1)})</strong>
         </span>
       </div>
-      <div className="text-center">
-        <button className="btn btn-danger">
-          <FontAwesomeIcon icon={faCartShopping} />
-          <span className="ms-2">THÊM GIỎ HÀNG</span>
+      <div className="text-center pb-3">
+        <button
+          type="button"
+          className={`btn ${inCart ? "btn-success" : "btn-danger"}`}
+          onClick={handleCartClick}
+        >
+          <FontAwesomeIcon icon={inCart ? faCheck : faCartShopping} />
+          <span className="ms-2">
+            {inCart ? "ĐÃ THÊM GIỎ HÀNG" : "THÊM GIỎ HÀNG"}
+          </span>
         </button>
       </div>
     </div>

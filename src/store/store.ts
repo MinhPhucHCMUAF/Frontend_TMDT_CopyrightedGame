@@ -4,6 +4,7 @@ import cartReducer from "./cartSlice.ts";
 import orderReducer from "./orderSlice.ts";
 import favoritesReducer from "./favoritesSlice.ts";
 import reviewsReducer from "./reviewsSlice.ts";
+import voucherReducer from "./voucherSlice.ts";
 import { KEYS, saveJSON } from "../utils/storage.ts";
 
 export const store = configureStore({
@@ -13,6 +14,7 @@ export const store = configureStore({
     orders: orderReducer,
     favorites: favoritesReducer,
     reviews: reviewsReducer,
+    vouchers: voucherReducer,
   },
 });
 

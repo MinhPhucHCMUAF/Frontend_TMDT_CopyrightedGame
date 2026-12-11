@@ -17,6 +17,7 @@ function GameProducts() {
     removeData,
     keyword,
     setKeyWord,
+    getCategoryGames,
   } = useProductData();
   return (
     <div className="container py-2">
@@ -110,7 +111,11 @@ function GameProducts() {
         <div className="col-12 col-lg-9">
           <div className=" row row-cols-1 row-cols-xl-3 g-4 ">
             {filter.map((game: any) => (
-              <GameListcard key={game.id} game={game} />
+              <GameListcard
+                key={game.id}
+                game={game}
+                genre={getCategoryGames(game.categoryID) ?? ""}
+              />
             ))}
           </div>
         </div>

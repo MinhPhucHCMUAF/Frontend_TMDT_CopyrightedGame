@@ -40,7 +40,6 @@ export default function Checkout() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [processing, setProcessing] = useState(false);
 
-  // Giỏ trống (kể cả ngay sau khi đặt hàng xong) thì quay lại giỏ hàng
   if (items.length === 0 && !processing) return <Navigate to="/cart" replace />;
 
   const set = (key: keyof typeof buyer) => (value: string) =>
@@ -57,9 +56,7 @@ export default function Checkout() {
     if (!agree) next.agree = "Bạn cần đồng ý với điều khoản mua hàng.";
     setErrors(next);
     if (Object.keys(next).length) return;
-
     setProcessing(true);
-    // Giả lập cổng thanh toán xử lý ~1.5 giây
     setTimeout(() => {
       const order: Order = {
         id: generateOrderId(),
@@ -154,10 +151,6 @@ export default function Checkout() {
                       </label>
                     ))}
                   </div>
-                  <div className="alert alert-secondary py-2 small mt-3 mb-0">
-                    Đây là trang thanh toán mô phỏng - không có giao dịch hay
-                    khoản tiền thật nào được thực hiện.
-                  </div>
                 </div>
               </div>
             </div>
@@ -179,7 +172,7 @@ export default function Checkout() {
                         <div className="flex-grow-1">
                           <div className="fw-semibold">{product.name}</div>
                           <small className="text-muted">
-                            {product.platform} · SL: {quantity}
+                            Số lượng: {quantity}
                           </small>
                         </div>
                         <div className="fw-semibold">
@@ -199,7 +192,7 @@ export default function Checkout() {
                   {discount > 0 && (
                     <div className="d-flex justify-content-between mb-1 text-success">
                       <span>Giảm giá {voucher && `(${voucher.code})`}</span>
-                      <span>-{formatVND(discount)}</span>
+                      <span>{formatVND(discount)}</span>
                     </div>
                   )}
                   <hr />
@@ -248,7 +241,7 @@ export default function Checkout() {
                     )}
                   </button>
                   <Link to="/cart" className="d-block text-center mt-3 small">
-                    ← Quay lại giỏ hàng
+                    Quay lại giỏ hàng
                   </Link>
                 </div>
               </div>

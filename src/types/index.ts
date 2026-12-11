@@ -81,3 +81,13 @@ export interface Voucher {
   minOrder: number;
   expiresAt: string;
 }
+
+export interface ApiVoucher {
+  id: string;
+  voucherName: string;
+  voucherCode: string;
+  discountAmount: number;
+  voucherImage?: string;
+  createdAt: string;
+  expiredAt: string;
+}

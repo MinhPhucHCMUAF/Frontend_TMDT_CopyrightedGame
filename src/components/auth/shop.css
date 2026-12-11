@@ -146,13 +146,13 @@
   padding: 0 2px;
   font-size: inherit;
 }
-.voucher-card {
+.my-voucher-card {
   border: 0;
   border-left: 6px solid #ffb703;
   border-radius: 12px;
   box-shadow: 0 4px 14px rgba(0, 0, 51, 0.08);
 }
-.voucher-card.disabled {
+.my-voucher-card.disabled {
   opacity: 0.6;
   border-left-color: #adb5bd;
 }

@@ -64,5 +64,4 @@ export const vouchers: Voucher[] = [
   },
 ];
 
-export const findVoucher = (code: string) =>
-  vouchers.find((v) => v.code === code.trim().toUpperCase());
+
