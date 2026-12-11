@@ -157,7 +157,6 @@ export function PublisherAdmin() {
                           <button
                             type="button"
                             className="btn btn-sm btn-outline-warning"
-                            title="Sửa nhà phát hành"
                             onClick={() => openEdit(p)}
                           >
                             <FontAwesomeIcon icon={faPen} />

@@ -35,12 +35,11 @@ export function VoucherForm({
   );
   const [errors, setErrors] = useState<any>({});
   const [saving, setSaving] = useState(false);
-  const [serverError, setServerError] = useState("");
 
   const handleChange = (e: any) => {
     let value = e.target.value;
     if (e.target.name === "voucherCode") {
-      value = value.toUpperCase().split(" ").join("");
+      value = value.toUpperCase();
     }
     setForm({ ...form, [e.target.name]: value });
     setErrors({ ...errors, [e.target.name]: "" });
@@ -81,7 +80,6 @@ export function VoucherForm({
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
-    setServerError("");
     const newErrors = validate();
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) {
@@ -99,28 +97,23 @@ export function VoucherForm({
 
     setSaving(true);
     try {
-      let res;
       if (voucher === null) {
-        res = await fetch(`${API_URL}/vouchers`, {
+        await fetch(`${API_URL}/vouchers`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data),
         });
       } else {
-        res = await fetch(`${API_URL}/vouchers/${voucher.id}`, {
+        await fetch(`${API_URL}/vouchers/${voucher.id}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data),
         });
       }
-      if (res.ok) {
-        onSaved();
-      } else {
-        setServerError("Lưu không thành công, vui lòng thử lại.");
-      }
+      onSaved();
     } catch (err) {
       console.log(err);
-      setServerError("Không kết nối được máy chủ, vui lòng thử lại sau.");
+      alert("Lưu thất bại, vui lòng thử lại!");
     }
     setSaving(false);
   };
@@ -143,9 +136,6 @@ export function VoucherForm({
         </div>
 
         <div className="admin-modal-body">
-          {serverError && (
-            <div className="alert alert-danger py-2">{serverError}</div>
-          )}
           <div className="row g-3">
             <div className="col-md-7">
               <label className="form-label">Tên voucher</label>

@@ -9,27 +9,25 @@ import { ConfirmDialog } from "./ConfirmDialog";
 import "./dashboardstyle.css";
 import "./adminstyle.css";
 
-const statusText: any = {
-  active: "Còn hiệu lực",
-  upcoming: "Sắp diễn ra",
-  expired: "Hết hạn",
-};
-
-const statusColor: any = {
-  active: "text-bg-success",
-  upcoming: "text-bg-info",
-  expired: "text-bg-secondary",
-};
-
 function statusOf(voucher: any) {
   const now = new Date();
   if (now < new Date(voucher.createdAt)) {
-    return "upcoming";
+    return "Sắp diễn ra";
   }
   if (now > new Date(voucher.expiredAt + "T23:59:59")) {
-    return "expired";
+    return "Hết hạn";
   }
-  return "active";
+  return "Còn hiệu lực";
+}
+
+function badgeColor(status: string) {
+  if (status === "Còn hiệu lực") {
+    return "badge text-bg-success";
+  }
+  if (status === "Hết hạn") {
+    return "badge text-bg-secondary";
+  }
+  return "badge text-bg-info";
 }
 
 export function VoucherAdmin() {
@@ -72,10 +70,10 @@ export function VoucherAdmin() {
   let activeCount = 0;
   let expiredCount = 0;
   vouchers.forEach((v: any) => {
-    if (statusOf(v) === "active") {
+    if (statusOf(v) === "Còn hiệu lực") {
       activeCount++;
     }
-    if (statusOf(v) === "expired") {
+    if (statusOf(v) === "Hết hạn") {
       expiredCount++;
     }
   });
@@ -150,9 +148,9 @@ export function VoucherAdmin() {
               onChange={(e) => setStatus(e.target.value)}
             >
               <option value="all">Tất cả trạng thái</option>
-              <option value="active">Còn hiệu lực</option>
-              <option value="upcoming">Sắp diễn ra</option>
-              <option value="expired">Hết hạn</option>
+              <option value="Còn hiệu lực">Còn hiệu lực</option>
+              <option value="Sắp diễn ra">Sắp diễn ra</option>
+              <option value="Hết hạn">Hết hạn</option>
             </select>
             <select
               className="form-select w-auto"
@@ -208,8 +206,8 @@ export function VoucherAdmin() {
                         {new Date(v.expiredAt).toLocaleDateString("vi-VN")}
                       </td>
                       <td>
-                        <span className={"badge " + statusColor[statusOf(v)]}>
-                          {statusText[statusOf(v)]}
+                        <span className={badgeColor(statusOf(v))}>
+                          {statusOf(v)}
                         </span>
                       </td>
                       <td>
@@ -217,7 +215,6 @@ export function VoucherAdmin() {
                           <button
                             type="button"
                             className="btn btn-sm btn-outline-warning"
-                            title="Sửa voucher"
                             onClick={() => openEdit(v)}
                           >
                             <FontAwesomeIcon icon={faPen} />
@@ -225,7 +222,6 @@ export function VoucherAdmin() {
                           <button
                             type="button"
                             className="btn btn-sm btn-outline-danger"
-                            title="Xóa voucher"
                             onClick={() => setDeleting(v)}
                           >
                             <FontAwesomeIcon icon={faTrash} />

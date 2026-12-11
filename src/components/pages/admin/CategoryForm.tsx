@@ -35,28 +35,23 @@ export function CategoryForm({
 
     setSaving(true);
     try {
-      let res;
       if (category === null) {
-        res = await fetch(`${API_URL}/category-game`, {
+        await fetch(`${API_URL}/category-game`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name: value }),
         });
       } else {
-        res = await fetch(`${API_URL}/category-game/${category.id}`, {
+        await fetch(`${API_URL}/category-game/${category.id}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name: value }),
         });
       }
-      if (res.ok) {
-        onSaved();
-      } else {
-        setError("Lưu không thành công, vui lòng thử lại.");
-      }
+      onSaved();
     } catch (err) {
       console.log(err);
-      setError("Không kết nối được máy chủ, vui lòng thử lại sau.");
+      alert("Lưu thất bại, vui lòng thử lại!");
     }
     setSaving(false);
   };

@@ -193,14 +193,12 @@ export function NewsAdmin() {
                             to={"/tin-tuc/" + n.id}
                             target="_blank"
                             className="btn btn-sm btn-outline-info"
-                            title="Xem bài viết"
                           >
                             <FontAwesomeIcon icon={faEye} />
                           </Link>
                           <button
                             type="button"
                             className="btn btn-sm btn-outline-warning"
-                            title="Sửa bài viết"
                             onClick={() => openEdit(n)}
                           >
                             <FontAwesomeIcon icon={faPen} />
@@ -208,7 +206,6 @@ export function NewsAdmin() {
                           <button
                             type="button"
                             className="btn btn-sm btn-outline-danger"
-                            title="Xóa bài viết"
                             onClick={() => setDeleting(n)}
                           >
                             <FontAwesomeIcon icon={faTrash} />
