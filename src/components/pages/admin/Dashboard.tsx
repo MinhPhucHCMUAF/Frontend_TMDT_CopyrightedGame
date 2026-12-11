@@ -9,7 +9,7 @@ import { PageHeading } from "./Header";
 export function Dashboard() {
   const { games, categoryGames } = useHomeData();
   const { news } = useNewsData();
-  const v = useVoucher();
+  const { voucher: v } = useVoucher();
   return (
     <div className="d-flex flex-column text-white">
       <PageHeading page="Thống kê" />
