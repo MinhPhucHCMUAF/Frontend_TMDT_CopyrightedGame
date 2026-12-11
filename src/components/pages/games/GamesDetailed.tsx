@@ -1,4 +1,4 @@
-import { NavLink, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import "./gameStyles.css";
@@ -8,6 +8,9 @@ import { faBookmark, faStar } from "@fortawesome/free-solid-svg-icons";
 import { CommentCard } from "../../CommentCard";
 import { useRating } from "../../../hooks/useRating";
 import { useState } from "react";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import { addToCart } from "../../../store/cartSlice";
+import { gameToProduct } from "../../../hooks/useAddGameToCart";
 function GameDetailed() {
   const { id } = useParams();
   const { getGamebyID, getPublisherName, getCategoryGames, games } =
@@ -16,7 +19,25 @@ function GameDetailed() {
   const [selectedRating, setSelectedRating] =
     useState<string>("Chưa chọn đánh giá");
   const game = getGamebyID(Number(id));
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const cartItems = useAppSelector((s) => s.cart.items);
 
+  const toProduct = () =>
+    gameToProduct(game, getCategoryGames(game!.categoryID) ?? "");
+
+  const handleAddToCart = () => {
+    dispatch(addToCart({ product: toProduct() }));
+    navigate("/cart");
+  };
+
+  const handleBuyNow = () => {
+    const product = toProduct();
+    if (!cartItems.some((i) => i.product.id === product.id)) {
+      dispatch(addToCart({ product }));
+    }
+    navigate("/checkout");
+  };
   if (!game) {
     return (
       <div className="container text-white py-5">
@@ -86,12 +107,20 @@ function GameDetailed() {
               <p className="text-secondary game-summary">{game.summary}</p>
             </div>
             <div className="d-flex flex-row align-items-center gap-3">
-              <NavLink to={"cart"} className="btn btn-cart ">
+              <button
+                type="button"
+                className="btn btn-cart"
+                onClick={handleAddToCart}
+              >
                 Thêm vào giỏ hàng
-              </NavLink>
-              <NavLink to={"checkout"} className="btn btn-buy">
+              </button>
+              <button
+                type="button"
+                className="btn btn-buy"
+                onClick={handleBuyNow}
+              >
                 Mua ngay
-              </NavLink>
+              </button>
               <FontAwesomeIcon
                 icon={faBookmark}
                 style={{ fontSize: "30px", cursor: "pointer" }}
@@ -248,8 +277,11 @@ function GameDetailed() {
             .filter((g: any) => Number(g.id) !== Number(id))
             .slice(0, 3)
             .map((g: any) => (
-              <div className="col-12 col-sm-6 col-lg-4">
-                <GameListcard key={g.id} game={g} />
+              <div className="col-12 col-sm-6 col-lg-4" key={g.id}>
+                <GameListcard
+                  game={g}
+                  genre={getCategoryGames(g.categoryID) ?? ""}
+                />
               </div>
             ))}
         </div>
