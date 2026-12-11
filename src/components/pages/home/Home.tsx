@@ -4,6 +4,8 @@ import {
   faArrowRight,
   faArrowsRotate,
   faBolt,
+  faCartShopping,
+  faCheck,
   faCreditCard,
   faRibbon,
   faTicket,
@@ -17,9 +19,15 @@ import { useHomeData } from "../../../hooks/useHomeData";
 import { useNewsData } from "../../../hooks/useNewsData";
 import { PublisherCard } from "../../PublisherCard";
 import { useVoucher } from "../../../hooks/useVoucher";
+import { useAddGameToCart } from "../../../hooks/useAddGameToCart";
 function Home() {
   const { games, categoryGames, setGamesFilter, filter, publisher } =
     useHomeData();
+  const { addGame, isInCart } = useAddGameToCart();
+  const getGenre = (categoryID: any) =>
+    (categoryGames as any[]).find(
+      (c: any) => Number(c.id) === Number(categoryID),
+    )?.name ?? "";
   const { voucher } = useVoucher();
   const { news } = useNewsData();
 
@@ -67,12 +75,27 @@ function Home() {
                           {game.price.toLocaleString("vi-VN")} VNĐ
                         </span>
                       </div>
-                      <Link
-                        to={`/game/${game.id}`}
-                        className="btn btn-danger p-3 btn-buy"
-                      >
-                        Mua ngay
-                      </Link>
+                      <div className="d-flex flex-wrap gap-3">
+                        <Link
+                          to={`/game/${game.id}`}
+                          className="btn btn-danger p-3 btn-buy"
+                        >
+                          Mua ngay
+                        </Link>
+                        <button
+                          type="button"
+                          className={`btn p-3 ${isInCart(game) ? "btn-success" : "btn-outline-light"}`}
+                          onClick={() => addGame(game, getGenre(game.categoryID))}
+                          disabled={isInCart(game)}
+                        >
+                          <FontAwesomeIcon
+                            icon={isInCart(game) ? faCheck : faCartShopping}
+                          />
+                          <span className="ms-2">
+                            {isInCart(game) ? "Đã thêm vào giỏ" : "Thêm giỏ hàng"}
+                          </span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -187,8 +210,8 @@ function Home() {
         </div>
         <div className="row row-cols-2  row-cols-md-2 row-cols-xl-4 g-4 ">
           {filter.slice(0, 4).map((game: any) => (
-            <div className="col">
-              <GameListcard key={game.id} game={game} />
+            <div className="col" key={game.id}>
+              <GameListcard game={game} genre={getGenre(game.categoryID)} />
             </div>
           ))}
         </div>
