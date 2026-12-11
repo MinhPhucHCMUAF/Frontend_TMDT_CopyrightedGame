@@ -15,6 +15,10 @@ import GameDetailed from "../components/pages/games/GamesDetailed.tsx";
 import { AdminLayout } from "./AdminLayout.tsx";
 import { Dashboard } from "../components/pages/admin/Dashboard.tsx";
 import { NewsAdmin } from "../components/pages/admin/NewsAdmin.tsx";
+import { CategoryAdmin } from "../components/pages/admin/CategoryAdmin.tsx";
+import { PublisherAdmin } from "../components/pages/admin/PublisherAdmin.tsx";
+import { GameAdmin } from "../components/pages/admin/GameAdmin.tsx";
+import { VoucherAdmin } from "../components/pages/admin/VoucherAdmin.tsx";
 import Login from "../components/auth/Login.tsx";
 import Register from "../components/auth/Register.tsx";
 import ForgotPassword from "../components/auth/FotgotPassword.tsx";
@@ -114,8 +118,24 @@ export const router = createBrowserRouter([
         element: <Dashboard />,
       },
       {
+        path: "games",
+        element: <GameAdmin />,
+      },
+      {
         path: "qltintuc",
         element: <NewsAdmin />,
+      },
+      {
+        path: "categories",
+        element: <CategoryAdmin />,
+      },
+      {
+        path: "publishers",
+        element: <PublisherAdmin />,
+      },
+      {
+        path: "vouchers",
+        element: <VoucherAdmin />,
       },
       {
         path: "*",

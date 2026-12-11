@@ -30,7 +30,7 @@ export function useNewsDetailData(id: any) {
           setNews(dataNews);
           setRelated(
             dataRelated
-              .filter((n: any) => Number(n.id) !== Number(id))
+              .filter((n: any) => String(n.id) !== String(id))
               .slice(0, 3),
           );
           window.scrollTo(0, 0);
