@@ -37,20 +37,6 @@ body {
   object-fit: cover;
   object-position: center;
 }
-.hero .carousel-caption {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  max-width: 100%;
-  padding: 40px;
-  text-align: left;
-  pointer-events: none;
-  background: rgba(39, 37, 37, 0.5);
-  backdrop-filter: none;
-}
-
 .btn-buy {
   padding: 13px 25px;
   border-radius: 8px;
@@ -99,6 +85,7 @@ body {
 }
 .lst-games {
   padding: 6px;
+  border: 1px red solid;
 }
 .game-description {
   height: 100px;

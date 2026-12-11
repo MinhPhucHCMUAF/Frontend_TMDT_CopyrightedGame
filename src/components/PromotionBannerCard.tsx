@@ -4,6 +4,10 @@ import {
   faEllipsisVertical,
 } from "@fortawesome/free-solid-svg-icons";
 export function PromotionCard({ promotion }: { promotion: any }) {
+  const copiedText = promotion.voucherCode;
+  const hadleCopied = () => {
+    navigator.clipboard.writeText(copiedText);
+  };
   return (
     <div className="col">
       <div className="card voucher-card h-100 text-white d-flex flex-column">
@@ -43,7 +47,7 @@ export function PromotionCard({ promotion }: { promotion: any }) {
               </p>
             </div>
           </div>
-          <button className="btn  voucher-detail-btn">
+          <button className="btn  voucher-detail-btn" onClick={hadleCopied}>
             <FontAwesomeIcon icon={faTicket} className="me-2" />
             Copy mã
           </button>

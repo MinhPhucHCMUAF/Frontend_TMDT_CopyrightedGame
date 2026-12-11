@@ -18,9 +18,12 @@ import { useNewsData } from "../../../hooks/useNewsData";
 import { PublisherCard } from "../../PublisherCard";
 import { useVoucher } from "../../../hooks/useVoucher";
 function Home() {
-  const { games, categoryGames, setGamesFilter, filter, publisher } =
-    useHomeData();
-  const voucher = useVoucher();
+  const { categoryGames, setGamesFilter, filter, publisher } = useHomeData();
+  const getGenre = (categoryID: any) =>
+    (categoryGames as any[]).find(
+      (c: any) => Number(c.id) === Number(categoryID),
+    )?.name ?? "";
+  const { voucher } = useVoucher();
   const { news } = useNewsData();
 
   return (
@@ -28,56 +31,81 @@ function Home() {
       <div className="row g-3 mb-3 mt-3">
         <div className="col-12">
           <div
-            id="demo"
-            className="carousel slide hero  "
+            id="carouselExampleControls"
+            className="carousel slide"
             data-bs-ride="carousel"
-            data-bs-interval="3000"
+            data-bs-interval="2000"
             data-bs-wrap="true"
           >
             <div className="carousel-indicators">
-              {games.slice(0, 3).map((_, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  data-bs-target="#demo"
-                  data-bs-slide-to={index}
-                  className={index === 0 ? "active" : undefined}
-                  aria-current={index === 0 ? "true" : undefined}
-                  aria-label={`Slide ${index + 1}`}
-                />
-              ))}
+              <button
+                type="button"
+                data-bs-target="#carouselExampleControls"
+                data-bs-slide-to="0"
+                className="active"
+                aria-current="true"
+                aria-label="Slide 1"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#carouselExampleControls"
+                data-bs-slide-to="1"
+                aria-label="Slide 2"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#carouselExampleControls"
+                data-bs-slide-to="2"
+                aria-label="Slide 3"
+              ></button>
             </div>
             <div className="carousel-inner">
-              {games.slice(0, 3).map((game, index) => (
-                <div
-                  key={game.id}
-                  className={`carousel-item ${index === 0 ? "active" : undefined}`}
-                >
-                  <img
-                    src={game.image}
-                    alt={game.name}
-                    className="w-100 h-100 object-fit-cover"
-                  />
-                  <div className="carousel-caption text-white d-flex flex-column justify-content-center align-items-start">
-                    <h2 className="fs-1">{game.title}</h2>
-                    <small>{game.summary}</small>
-                    <div>
-                      <div className="d-flex align-items-center gap-3 mb-3 mt-3">
-                        <span className="fs-1 fw-bold text-info text-decoration-underline">
-                          {game.price.toLocaleString("vi-VN")} VNĐ
-                        </span>
-                      </div>
-                      <Link
-                        to={`/game/${game.id}`}
-                        className="btn btn-danger p-3 btn-buy"
-                      >
-                        Mua ngay
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              ))}
+              <div className="carousel-item active">
+                <img
+                  src="https://images.gog-statics.com/1b6963d25e96ca334bd3a2f85cb2899c252403b63d84e65835427d4df4ddb86a_ggvgl_2x.jpg"
+                  className="d-block w-100"
+                  alt="game"
+                />
+              </div>
+              <div className="carousel-item">
+                <img
+                  src="https://images.gog-statics.com/b6f1a88d2ea8cb900d67390c96023afb6bb8e96d6383dd39c405e6918cd83d9b_ggvgl_2x.jpg"
+                  className="d-block w-100"
+                  alt="game"
+                />
+              </div>
+              <div className="carousel-item">
+                <img
+                  src="https://images.gog-statics.com/18c6036abe2e41d0e5042ad3959213ec412d3423b52dc22b21e16aca04394024_ggvgl_2x.jpg"
+                  className="d-block w-100"
+                  alt="game"
+                />
+              </div>
             </div>
+            <button
+              className="carousel-control-prev"
+              type="button"
+              data-bs-target="#carouselExampleControls"
+              data-bs-slide="prev"
+            >
+              <span
+                className="carousel-control-prev-icon"
+                aria-hidden="true"
+              ></span>
+              <span className="visually-hidden">Previous</span>
+            </button>
+            <button
+              className="carousel-control-next"
+              type="button"
+              data-bs-target="#carouselExampleControls"
+              data-bs-slide="next"
+            >
+              <span
+                className="carousel-control-next-icon"
+                aria-hidden="true"
+              ></span>
+              <span className="visually-hidden">Next</span>
+            </button>
           </div>
         </div>
       </div>
@@ -151,13 +179,15 @@ function Home() {
               </small>
             </div>
           </div>
-          <Link to={"#"} className="text-warning fw-bold">
+          <Link to={"khuyen-mai"} className="text-warning fw-bold">
             Xem tất cả <FontAwesomeIcon icon={faArrowRight} />
           </Link>
         </div>
-        <div className="row row-cols-2 row-cols-lg-4 g-3">
+        <div className="row row-cols-2 row-cols-lg-4 g-3 ">
           {voucher.slice(0, 4).map((v: any) => (
-            <PromotionCard key={v.id} promotion={v} />
+            <div className="card-inpages">
+              <PromotionCard key={v.id} promotion={v} />
+            </div>
           ))}
         </div>
       </div>
@@ -187,8 +217,8 @@ function Home() {
         </div>
         <div className="row row-cols-2  row-cols-md-2 row-cols-xl-4 g-4 ">
           {filter.slice(0, 4).map((game: any) => (
-            <div className="col">
-              <GameListcard key={game.id} game={game} />
+            <div className="col card-inpages" key={game.id}>
+              <GameListcard game={game} genre={getGenre(game.categoryID)} />
             </div>
           ))}
         </div>

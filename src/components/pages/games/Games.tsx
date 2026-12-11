@@ -17,6 +17,7 @@ function GameProducts() {
     removeData,
     keyword,
     setKeyWord,
+    getCategoryGames,
   } = useProductData();
   return (
     <div className="container py-2">
@@ -108,11 +109,25 @@ function GameProducts() {
           </aside>
         </div>
         <div className="col-12 col-lg-9">
-          <div className=" row row-cols-1 row-cols-xl-3 g-4 ">
-            {filter.map((game: any) => (
-              <GameListcard key={game.id} game={game} />
-            ))}
-          </div>
+          {filter.length > 0 ? (
+            <div className=" row row-cols-1 row-cols-xl-3 g-4">
+              {filter.map((game: any) => (
+                <div className="card-inpages">
+                  <GameListcard
+                    key={game.id}
+                    game={game}
+                    genre={getCategoryGames(game.categoryID) ?? undefined}
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="d-flex justify-content-center align-items-center p-5">
+              <h4 className="fw-bold text-secondary text-center">
+                KHÔNG TÌM THẤY TRÒ CHƠI NÀO
+              </h4>
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -1,17 +1,18 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
-import { useAppDispatch, useAppSelector } from "../../store/hooks.ts";
+import { useAppDispatch } from "../../store/hooks.ts";
 import { applyVoucher, removeVoucher } from "../../store/cartSlice.ts";
-import { usePricing, useUsedVoucherCodes } from "../../hooks/usePricing.ts";
-import { findVoucher } from "../../data/vouchers.ts";
-import { checkVoucher } from "../../utils/voucher.ts";
+import {
+  usePricing,
+  useUsedVoucherCodes,
+  useVoucherCatalog,
+} from "../../hooks/usePricing.ts";
+import { checkVoucher, findInCatalog } from "../../utils/voucher.ts";
 import { formatVND } from "../../utils/format.ts";
 
-// Ô nhập mã giảm giá, dùng ở giỏ hàng và trang thanh toán
 export function VoucherBox() {
   const dispatch = useAppDispatch();
-  const user = useAppSelector((s) => s.auth.user);
   const used = useUsedVoucherCodes();
+  const catalog = useVoucherCatalog();
   const { subtotal, code, voucher, discount, error } = usePricing();
   const [input, setInput] = useState("");
   const [message, setMessage] = useState("");
@@ -20,9 +21,10 @@ export function VoucherBox() {
     e.preventDefault();
     const text = input.trim();
     if (!text) return setMessage("Vui lòng nhập mã giảm giá.");
-    const found = findVoucher(text);
-    const check = checkVoucher(text, subtotal, used);
-    if (!found || check.error) return setMessage(check.error ?? "Mã giảm giá không tồn tại.");
+    const found = findInCatalog(catalog, text);
+    const check = checkVoucher(text, subtotal, used, catalog);
+    if (!found || check.error)
+      return setMessage(check.error ?? "Mã giảm giá không tồn tại.");
     dispatch(applyVoucher(found.code));
     setInput("");
     setMessage("");
@@ -38,7 +40,7 @@ export function VoucherBox() {
         >
           <div className="small">
             <strong>{code}</strong>
-            {voucher && <> - giảm {formatVND(discount)}</>}
+            {voucher && <> giảm {formatVND(discount)}</>}
             {error && <div>{error}</div>}
           </div>
           <button
@@ -66,12 +68,6 @@ export function VoucherBox() {
         </form>
       )}
       {message && <div className="text-danger small mt-1">{message}</div>}
-
-      <div className="small mt-1">
-        <Link to={user ? "/account/vouchers" : "/login"} state={user ? undefined : { from: "/cart" }}>
-          {user ? "Xem mã giảm giá của tôi" : "Đăng nhập để xem mã giảm giá của bạn"}
-        </Link>
-      </div>
     </div>
   );
 }

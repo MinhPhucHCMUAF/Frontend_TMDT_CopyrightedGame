@@ -1,7 +1,7 @@
 {
   "news": [
     {
-      "id": 1,
+      "id": "1",
       "title": "Cyberpunk 2077 giảm 50% trong đợt siêu sale tháng 11",
       "summary": "Bản Ultimate kèm Phantom Liberty có giá tốt nhất năm, áp dụng đến hết 30/11.",
       "content": [
@@ -12,10 +12,10 @@
       "category": "Khuyến mãi",
       "image": "https://res.cloudinary.com/dbpl94opl/image/upload/v1796667068/tin-1.jpg",
       "date": "2026-11-06",
-      "views": 5320
+      "views": 5321
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "Đánh giá Clair Obscur: Expedition 33 – nhập vai theo lượt đáng chơi nhất",
       "summary": "Hệ thống chiến đấu kết hợp phản xạ, cốt truyện cảm xúc và âm nhạc ấn tượng.",
       "content": [
@@ -26,10 +26,10 @@
       "category": "Đánh giá",
       "image": "https://res.cloudinary.com/dbpl94opl/image/upload/v1796667077/tin-2.jpg",
       "date": "2026-11-04",
-      "views": 8740
+      "views": 8741
     },
     {
-      "id": 3,
+      "id": "3",
       "title": "Hướng dẫn kích hoạt key GOG trong 3 bước",
       "summary": "Đăng nhập GOG Galaxy, nhập mã và tải game về máy chỉ trong vài phút.",
       "content": [
@@ -43,7 +43,7 @@
       "views": 12450
     },
     {
-      "id": 4,
+      "id": "4",
       "title": "Baldur's Gate 3 cập nhật bản vá mới, sửa lỗi lưu game",
       "summary": "Bản vá cải thiện hiệu năng ở màn 3 và bổ sung nhiều tùy chọn giao diện.",
       "content": [
@@ -57,7 +57,7 @@
       "views": 3980
     },
     {
-      "id": 5,
+      "id": "5",
       "title": "Kingdom Come: Deliverance II – thế giới mở trung cổ chân thực",
       "summary": "Bohemia thế kỷ 15 hiện lên sống động với hệ thống nhập vai sâu.",
       "content": [
@@ -71,7 +71,7 @@
       "views": 6210
     },
     {
-      "id": 6,
+      "id": "6",
       "title": "Tuần lễ CD PROJEKT RED: The Witcher 3 chỉ còn 180.000đ",
       "summary": "Bộ sưu tập The Witcher giảm đến 80%, số lượng key có hạn.",
       "content": [
@@ -85,7 +85,7 @@
       "views": 4570
     },
     {
-      "id": 7,
+      "id": "7",
       "title": "Hollow Knight: Silksong vượt mốc triệu người chơi",
       "summary": "Phần tiếp theo được chờ đợi nhất của dòng game metroidvania tiếp tục gây sốt.",
       "content": [
@@ -99,7 +99,7 @@
       "views": 9930
     },
     {
-      "id": 8,
+      "id": "8",
       "title": "Cách nhận hoàn tiền khi key game bị lỗi",
       "summary": "Gửi yêu cầu hỗ trợ trong 7 ngày kèm ảnh chụp lỗi để được đổi key hoặc hoàn tiền.",
       "content": [
@@ -113,7 +113,7 @@
       "views": 2840
     },
     {
-      "id": 9,
+      "id": "9",
       "title": "Frostpunk 2 và mùa game chiến lược giảm đến 60%",
       "summary": "Hơn 300 tựa game chiến lược đang giảm giá sâu trong tháng này.",
       "content": [
@@ -127,7 +127,7 @@
       "views": 3150
     },
     {
-      "id": 10,
+      "id": "10",
       "title": "Đánh giá Indiana Jones and the Great Circle – phiêu lưu khảo cổ đậm chất điện ảnh",
       "summary": "Giải đố, khám phá và hành động hòa quyện như một bộ phim Indiana Jones thực thụ.",
       "content": [
@@ -141,7 +141,7 @@
       "views": 2210
     },
     {
-      "id": 11,
+      "id": "11",
       "title": "5 mẹo cho người mới chơi Divinity: Original Sin 2",
       "summary": "Những lưu ý giúp bạn vượt qua giai đoạn đầu khó khăn của game nhập vai này.",
       "content": [
@@ -152,10 +152,10 @@
       "category": "Hướng dẫn",
       "image": "https://res.cloudinary.com/dbpl94opl/image/upload/v1796667098/tin-11.jpg",
       "date": "2026-11-01",
-      "views": 4120
+      "views": 4121
     },
     {
-      "id": 12,
+      "id": "12",
       "title": "Fallout 4 bản Game of the Year giảm 75% cuối tuần này",
       "summary": "Trọn bộ game gốc và toàn bộ bản mở rộng với giá chưa đến 200.000đ.",
       "content": [
@@ -169,7 +169,7 @@
       "views": 3670
     },
     {
-      "id": 13,
+      "id": "13",
       "title": "Hollow Knight vẫn nằm trong top game indie được yêu thích nhất",
       "summary": "Gần một thập kỷ sau khi ra mắt, Hollow Knight vẫn thu hút người chơi mới mỗi tháng.",
       "content": [
@@ -183,7 +183,7 @@
       "views": 5480
     },
     {
-      "id": 14,
+      "id": "14",
       "title": "Hướng dẫn chơi co-op Cuphead cùng bạn bè trên PC",
       "summary": "Cách kết nối tay cầm thứ hai và bật chế độ hai người chơi trong Cuphead.",
       "content": [
@@ -197,7 +197,7 @@
       "views": 1960
     },
     {
-      "id": 15,
+      "id": "15",
       "title": "Mafia: Definitive Edition – bản làm lại đúng chất phim gangster",
       "summary": "Câu chuyện về Tommy Angelo được kể lại với đồ họa và lối chơi hiện đại.",
       "content": [
@@ -213,71 +213,71 @@
   ],
   "category-game": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Hành động"
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Thế giới mở"
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Mô phỏng"
     },
     {
-      "id": 4,
+      "id": "4",
       "name": "Nhập vai"
     },
     {
-      "id": 5,
+      "id": "5",
       "name": "Kinh dị"
     }
   ],
   "publisher-game": [
     {
-      "id": 1,
+      "id": "1",
       "name": "CD PROJEKT RED",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CD_Projekt_RED_logo.png"
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Larian Studios",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/LarianStudiosLogo.png"
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Capcom",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Capcom_logo.svg"
     },
     {
-      "id": 4,
+      "id": "4",
       "name": "Ubisoft",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Ubisoft_logo.svg/500px-Ubisoft_logo.svg.png"
     },
     {
-      "id": 5,
+      "id": "5",
       "name": "Bandai Namco",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandai_Namco_Holdings_logo_%282022%2C_with_tagline%29.svg"
     },
     {
-      "id": 6,
+      "id": "6",
       "name": "Electronic Arts",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Electronic_Arts_Logo_2020.png"
     },
     {
-      "id": 7,
+      "id": "7",
       "name": "Game Science",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Game_Science_text_logo.png"
     },
     {
-      "id": 8,
+      "id": "8",
       "name": "Paradox Interactive",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Stellaris_logo.svg"
     }
   ],
   "product-game": [
     {
-      "id": 1,
+      "id": "1",
       "title": "Cyberpunk 2077",
       "summary": "Game nhập vai hành động thế giới mở trong tương lai, nơi người chơi khám phá Night City.",
       "detail": "Cyberpunk 2077 đưa người chơi đến Night City, một thành phố tương lai rộng lớn nơi công nghệ phát triển vượt bậc nhưng xã hội bị chi phối bởi các tập đoàn quyền lực. Người chơi vào vai V, một lính đánh thuê đang tìm cách sinh tồn và trở nên nổi tiếng trong thế giới ngầm. Trong quá trình khám phá, người chơi sẽ thực hiện các nhiệm vụ, chiến đấu với kẻ thù, nâng cấp cơ thể bằng công nghệ cyberware và đưa ra những lựa chọn ảnh hưởng trực tiếp đến diễn biến câu chuyện. Game kết hợp giữa hành động góc nhìn thứ nhất, nhập vai, khám phá thế giới mở và hệ thống phát triển nhân vật đa dạng.",
@@ -286,7 +286,13 @@
       "image": "https://images.gog-statics.com/1b6963d25e96ca334bd3a2f85cb2899c252403b63d84e65835427d4df4ddb86a_ggvgl_2x.jpg",
       "date": "2026-11-06",
       "price": 1290000,
-      "rating": [5, 4, 5, 4, 5],
+      "rating": [
+        5,
+        4,
+        5,
+        4,
+        5
+      ],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i7-6700 / AMD Ryzen 5 1600",
@@ -295,7 +301,7 @@
       "storage": "70 GB SSD"
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "Monster Hunter Wilds",
       "summary": "Game hành động nhập vai săn quái vật với hệ thống chiến đấu đa dạng và thế giới sinh thái sống động.",
       "detail": "Monster Hunter Wilds đưa người chơi đến Forbidden Lands, một vùng đất hoang dã với hệ sinh thái phong phú và những loài quái vật khổng lồ. Người chơi vào vai một thợ săn thuộc đội nghiên cứu, thực hiện nhiệm vụ khám phá các khu vực chưa được biết đến và tìm hiểu những bí ẩn của vùng đất này. Gameplay tập trung vào việc săn quái vật, thu thập nguyên liệu và chế tạo trang bị. Mỗi loại vũ khí có phong cách chiến đấu riêng, đòi hỏi người chơi phải nghiên cứu điểm yếu và hành vi của từng quái vật. Môi trường thay đổi theo thời tiết và thời gian, tạo nên những thử thách khác nhau trong mỗi chuyến đi săn.",
@@ -304,7 +310,13 @@
       "image": "https://images.gog-statics.com/b6f1a88d2ea8cb900d67390c96023afb6bb8e96d6383dd39c405e6918cd83d9b_ggvgl_2x.jpg",
       "date": "2026-11-04",
       "price": 1500000,
-      "rating": [4, 5, 4, 3, 5],
+      "rating": [
+        4,
+        5,
+        4,
+        3,
+        5
+      ],
       "download": 0,
       "os": "Windows 10/11 64-bit",
       "cpu": "Intel Core i5-10400 / AMD Ryzen 5 3600X",
@@ -313,7 +325,7 @@
       "storage": "75 GB SSD"
     },
     {
-      "id": 3,
+      "id": "3",
       "title": "Black Myth: Wukong",
       "summary": "Game hành động nhập vai lấy cảm hứng từ Tây Du Ký, nổi bật với những trận chiến boss đầy thử thách.",
       "detail": "Black Myth: Wukong là game hành động nhập vai lấy cảm hứng từ tác phẩm Tây Du Ký nổi tiếng của Trung Quốc. Người chơi hóa thân thành Thiên Mệnh Nhân, bước vào hành trình khám phá những vùng đất huyền bí và đối đầu với các thế lực thần thoại. Game nổi bật với hệ thống chiến đấu sử dụng gậy Như Ý, khả năng biến hình, phép thuật và nhiều kỹ năng đặc biệt. Người chơi sẽ phải đối mặt với những con boss có sức mạnh và phong cách chiến đấu khác nhau, đòi hỏi khả năng né tránh, phản công và sử dụng kỹ năng hợp lý. Đồ họa Unreal Engine 5 tái hiện thế giới thần thoại với môi trường chi tiết, hiệu ứng chiến đấu đẹp mắt và những khung cảnh đậm chất phương Đông.",
@@ -322,7 +334,13 @@
       "image": "https://images.gog-statics.com/18c6036abe2e41d0e5042ad3959213ec412d3423b52dc22b21e16aca04394024_ggvgl_2x.jpg",
       "date": "2026-11-02",
       "price": 800000,
-      "rating": [3, 3, 2, 1, 4],
+      "rating": [
+        3,
+        3,
+        2,
+        1,
+        4
+      ],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i5-8400 / AMD Ryzen 5 1600",
@@ -331,7 +349,7 @@
       "storage": "130 GB SSD"
     },
     {
-      "id": 4,
+      "id": "4",
       "title": "Baldur's Gate 3",
       "summary": "Game nhập vai theo lượt với cốt truyện phân nhánh, hệ thống chiến đấu chiến thuật và thế giới giả tưởng rộng lớn.",
       "detail": "Baldur's Gate 3 là game nhập vai chiến thuật lấy bối cảnh thế giới giả tưởng Forgotten Realms trong vũ trụ Dungeons & Dragons. Người chơi tạo nhân vật của riêng mình hoặc lựa chọn các nhân vật có sẵn để bắt đầu hành trình chống lại mối đe dọa từ những sinh vật ký sinh bí ẩn. Game sở hữu hệ thống cốt truyện phân nhánh, trong đó các quyết định và cách tương tác của người chơi có thể thay đổi đáng kể diễn biến câu chuyện. Hệ thống chiến đấu theo lượt yêu cầu người chơi tận dụng địa hình, kỹ năng, phép thuật và khả năng phối hợp giữa các thành viên trong nhóm. Ngoài chiến đấu, người chơi còn có thể khám phá thế giới, giải câu đố, đối thoại và xây dựng mối quan hệ với các nhân vật đồng hành.",
@@ -340,7 +358,13 @@
       "image": "https://images.gog-statics.com/48327bab9f9d3b910cb476a59f9123fdb523fafe408cf3f72059073bf3360619_ggvgl_2x.jpg",
       "date": "2026-10-30",
       "price": 900000,
-      "rating": [5, 5, 5, 4, 5],
+      "rating": [
+        5,
+        5,
+        5,
+        4,
+        5
+      ],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel i5-4690 / AMD FX 4350",
@@ -349,7 +373,7 @@
       "storage": "150 GB SSD"
     },
     {
-      "id": 5,
+      "id": "5",
       "title": "Kingdom Come: Deliverance II",
       "summary": "Game nhập vai thế giới mở lấy bối cảnh Bohemia thế kỷ 15 với lối chơi chân thực.",
       "detail": "Kingdom Come: Deliverance II đưa người chơi trở lại vùng đất Bohemia vào thế kỷ 15, trong thời kỳ đầy biến động của lịch sử châu Âu. Người chơi tiếp tục theo chân Henry, một chàng trai bình thường bị cuốn vào những cuộc xung đột chính trị và chiến tranh giữa các thế lực. Game xây dựng thế giới mở mang phong cách trung cổ chân thực với các thành phố, làng mạc, lâu đài và vùng nông thôn rộng lớn. Người chơi có thể tham gia chiến đấu bằng kiếm, cung tên, thương và nhiều loại vũ khí khác. Bên cạnh chiến đấu, game còn có các hoạt động như giao tiếp, chế tạo, rèn vũ khí, cưỡi ngựa và hoàn thành nhiệm vụ theo nhiều cách khác nhau. Hệ thống lựa chọn và hành động của người chơi ảnh hưởng đến cách các nhân vật trong thế giới phản ứng.",
@@ -358,7 +382,13 @@
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1155266,
-      "rating": [5, 2, 1, 1, 1],
+      "rating": [
+        5,
+        2,
+        1,
+        1,
+        1
+      ],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i5-8400 / AMD Ryzen 5 2600",
@@ -367,7 +397,7 @@
       "storage": "100 GB SSD"
     },
     {
-      "id": 6,
+      "id": "6",
       "title": "Cities: Skylines II",
       "summary": "Game mô phỏng xây dựng và quản lý thành phố với hệ thống giao thông, kinh tế và quy hoạch chi tiết.",
       "detail": "Cities: Skylines II là game mô phỏng xây dựng và quản lý thành phố, cho phép người chơi tạo nên một đô thị từ những khu dân cư nhỏ đến một thành phố hiện đại quy mô lớn. Người chơi chịu trách nhiệm quy hoạch đường sá, phân chia khu vực dân cư, thương mại và công nghiệp, đồng thời quản lý ngân sách, thuế, điện, nước và các dịch vụ công cộng. Hệ thống giao thông được mô phỏng chi tiết với nhiều phương tiện và tình huống lưu thông khác nhau. Mỗi quyết định quy hoạch đều có thể ảnh hưởng đến sự phát triển kinh tế, môi trường và chất lượng cuộc sống của cư dân. Game mang đến trải nghiệm xây dựng thành phố tự do, đòi hỏi khả năng tư duy chiến lược và quản lý tài nguyên lâu dài.",
@@ -376,7 +406,13 @@
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1290000,
-      "rating": [3, 3, 3, 3, 4],
+      "rating": [
+        3,
+        3,
+        3,
+        3,
+        4
+      ],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i7-6700K / AMD Ryzen 5 2600X",
@@ -385,7 +421,7 @@
       "storage": "60 GB"
     },
     {
-      "id": 7,
+      "id": "7",
       "title": "Dead Space",
       "summary": "Game kinh dị sinh tồn trong không gian, nơi người chơi phải đối mặt với những sinh vật ngoài hành tinh đáng sợ.",
       "categoryID": 5,
@@ -394,7 +430,13 @@
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1290000,
-      "rating": [3, 4, 3, 4, 5],
+      "rating": [
+        3,
+        4,
+        3,
+        4,
+        5
+      ],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i5-8600K / AMD Ryzen 5 2600",
@@ -403,7 +445,7 @@
       "storage": "50 GB SSD"
     },
     {
-      "id": 8,
+      "id": "8",
       "title": "Resident Evil 4",
       "summary": "Game hành động kinh dị sinh tồn với nhiệm vụ giải cứu con gái tổng thống và đối đầu với những sinh vật nguy hiểm.",
       "detail": "Resident Evil 4 đưa người chơi vào vai Leon S. Kennedy, một đặc vụ được giao nhiệm vụ giải cứu con gái của Tổng thống Mỹ tại một ngôi làng hẻo lánh ở châu Âu. Tại đây, Leon phải đối mặt với một giáo phái bí ẩn cùng những sinh vật bị kiểm soát bởi ký sinh trùng Las Plagas. Game kết hợp giữa hành động góc nhìn thứ ba và yếu tố kinh dị sinh tồn, yêu cầu người chơi quản lý đạn dược, vật phẩm hồi phục và tài nguyên một cách hợp lý. Người chơi có thể sử dụng nhiều loại vũ khí, nâng cấp trang bị, giải câu đố và chiến đấu với những kẻ thù có khả năng biến đổi đáng sợ. Hành trình giải cứu còn đưa người chơi qua nhiều môi trường khác nhau như ngôi làng, lâu đài và khu nghiên cứu bí mật.",
@@ -412,7 +454,13 @@
       "image": "https://images.gog-statics.com/17d4b63ea7e56638f6f642e1c6ee5fd9d16baab402fab30fab7e0269890cfd78_ggvgl_2x.jpg",
       "date": "2026-10-27",
       "price": 1290000,
-      "rating": [5, 1, 2, 3, 3],
+      "rating": [
+        5,
+        1,
+        2,
+        3,
+        3
+      ],
       "download": 0,
       "os": "Windows 10 64-bit",
       "cpu": "Intel Core i5-7500 / AMD Ryzen 3 1200",
@@ -423,7 +471,7 @@
   ],
   "vouchers": [
     {
-      "id": 1,
+      "id": "1",
       "voucherName": "Giảm giá mùa hè",
       "voucherCode": "SUMMER50",
       "discountAmount": 50000,
@@ -432,65 +480,56 @@
       "expiredAt": "2026-12-31"
     },
     {
-      "id": 2,
+      "id": "2",
       "voucherName": "Ưu đãi khách hàng mới",
       "voucherCode": "WELCOME100",
       "discountAmount": 100000,
       "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1794405673/voucher2.png",
       "createdAt": "2026-10-15",
-      "expiredAt": "2026-11-30"
+      "expiredAt": "2026-12-31"
     },
     {
-      "id": 3,
+      "id": "3",
       "voucherName": "Tri ân thành viên Gold",
       "voucherCode": "GOLDVIP",
       "discountAmount": 150000,
       "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1794405815/voucher3.png",
       "createdAt": "2026-11-01",
-      "expiredAt": "2026-12-15"
+      "expiredAt": "2026-12-31"
     },
     {
-      "id": 4,
+      "id": "4",
       "voucherName": "Giảm giá giữa tháng",
       "voucherCode": "MIDMONTH",
       "discountAmount": 30000,
       "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1794406110/voucher4.png",
       "createdAt": "2026-11-10",
-      "expiredAt": "2026-11-20"
-    },
-    {
-      "id": 5,
-      "voucherName": "Miễn phí vận chuyển",
-      "voucherCode": "FREESHIP20",
-      "discountAmount": 20000,
-      "voucherImage": "/img/voucher5.png",
-      "createdAt": "2026-11-01",
-      "expiredAt": "2026-11-30"
-    },
-    {
-      "id": 6,
-      "voucherName": "Săn sale Black Friday",
-      "voucherCode": "BLACKFRIDAY",
-      "discountAmount": 200000,
-      "voucherImage": "/img/voucher6.png",
-      "createdAt": "2026-11-20",
-      "expiredAt": "2026-11-28"
-    },
-    {
-      "id": 7,
-      "voucherName": "Món quà sinh nhật",
-      "voucherCode": "HAPPYBDAY",
-      "discountAmount": 80000,
-      "voucherImage": "/img/voucher7.png",
-      "createdAt": "2026-10-01",
       "expiredAt": "2026-12-31"
     },
     {
-      "id": 8,
+      "id": "5",
+      "voucherName": "Miễn phí vận chuyển",
+      "voucherCode": "FREESHIP20",
+      "discountAmount": 20000,
+      "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1796786586/Gemini_Generated_Image_wfh3jmwfh3jmwfh3.png",
+      "createdAt": "2026-11-01",
+      "expiredAt": "2026-12-31"
+    },
+    {
+      "id": "6",
+      "voucherName": "Săn sale Black Friday",
+      "voucherCode": "BLACKFRIDAY",
+      "discountAmount": 200000,
+      "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1796786700/Gemini_Generated_Image_olw9x0olw9x0olw9.png",
+      "createdAt": "2026-11-20",
+      "expiredAt": "2026-12-31"
+    },
+    {
+      "id": "7",
       "voucherName": "Chào tháng 12",
       "voucherCode": "DECEMBER30",
       "discountAmount": 30000,
-      "voucherImage": "/img/voucher8.png",
+      "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1796786828/Gemini_Generated_Image_b2zd3kb2zd3kb2zd.png",
       "createdAt": "2026-12-01",
       "expiredAt": "2026-12-31"
     }
@@ -615,73 +654,73 @@
   ],
   "faqs": [
     {
-      "id": 1,
+      "id": "1",
       "category": "Mua hàng",
       "question": "Mua game trên KHO GAME có phải game bản quyền không?",
       "answer": "Tất cả key bán trên KHO GAME đều là key bản quyền lấy từ nhà phát hành hoặc đại lý chính thức, kích hoạt trên Steam, GOG, Epic Games, Xbox..."
     },
     {
-      "id": 2,
+      "id": "2",
       "category": "Mua hàng",
       "question": "Bao lâu thì tôi nhận được key sau khi mua?",
       "answer": "Key được gửi tự động qua email và hiển thị trong mục Đơn hàng của tôi trong vòng 1–5 phút sau khi thanh toán thành công."
     },
     {
-      "id": 3,
+      "id": "3",
       "category": "Mua hàng",
       "question": "Tôi có cần tạo tài khoản để mua game không?",
       "answer": "Bạn nên tạo tài khoản để lưu lịch sử đơn hàng, tích điểm và xem lại key đã mua bất cứ lúc nào."
     },
     {
-      "id": 4,
+      "id": "4",
       "category": "Thanh toán",
       "question": "KHO GAME hỗ trợ những hình thức thanh toán nào?",
       "answer": "Bạn có thể thanh toán bằng MoMo, ZaloPay, VNPay, thẻ Visa/Mastercard hoặc chuyển khoản ngân hàng."
     },
     {
-      "id": 5,
+      "id": "5",
       "category": "Thanh toán",
       "question": "Tôi đã thanh toán nhưng đơn hàng chưa được xác nhận?",
       "answer": "Với chuyển khoản ngân hàng, hệ thống cần 5–15 phút để đối soát. Nếu quá 30 phút, hãy gửi Yêu cầu hỗ trợ kèm ảnh chụp giao dịch."
     },
     {
-      "id": 6,
+      "id": "6",
       "category": "Thanh toán",
       "question": "Có xuất hóa đơn VAT không?",
       "answer": "Có. Bạn ghi thông tin công ty khi thanh toán hoặc liên hệ hỗ trợ trong vòng 7 ngày kể từ ngày mua."
     },
     {
-      "id": 7,
+      "id": "7",
       "category": "Kích hoạt key",
       "question": "Kích hoạt key ở đâu?",
       "answer": "Mỗi game ghi rõ nền tảng kích hoạt trên trang sản phẩm. Xem trang Hướng dẫn để biết các bước kích hoạt trên Steam, GOG, Epic Games và Xbox."
     },
     {
-      "id": 8,
+      "id": "8",
       "category": "Kích hoạt key",
       "question": "Key báo lỗi đã được sử dụng thì làm sao?",
       "answer": "Hãy chụp màn hình thông báo lỗi và gửi Yêu cầu hỗ trợ trong vòng 7 ngày. Chúng tôi sẽ kiểm tra và đổi key mới hoặc hoàn tiền."
     },
     {
-      "id": 9,
+      "id": "9",
       "category": "Kích hoạt key",
       "question": "Key có bị giới hạn khu vực không?",
       "answer": "Một số game chỉ kích hoạt được tại khu vực nhất định. Thông tin khu vực được ghi trên trang sản phẩm, hãy kiểm tra trước khi mua."
     },
     {
-      "id": 10,
+      "id": "10",
       "category": "Đổi trả",
       "question": "Tôi có được hoàn tiền nếu mua nhầm game không?",
       "answer": "Key chưa được xem và chưa kích hoạt có thể hoàn tiền trong vòng 24 giờ. Key đã hiển thị hoặc đã kích hoạt sẽ không được hoàn."
     },
     {
-      "id": 11,
+      "id": "11",
       "category": "Đổi trả",
       "question": "Tiền hoàn về đâu và mất bao lâu?",
       "answer": "Tiền được hoàn về ví KHO GAME ngay lập tức, hoặc về tài khoản ngân hàng trong 3–7 ngày làm việc."
     },
     {
-      "id": 12,
+      "id": "12",
       "category": "Đổi trả",
       "question": "Bảo hành key kéo dài bao lâu?",
       "answer": "Mỗi key được bảo hành 7 ngày kể từ ngày mua đối với lỗi không kích hoạt được do nhà cung cấp."
@@ -782,7 +821,7 @@
   "tickets": [],
   "comments": [
     {
-      "id": 1,
+      "id": "1",
       "userName": "DanTDM",
       "userAvatar": "https://i.pravatar.cc/150?img=12",
       "rating": 5,
@@ -790,7 +829,7 @@
       "content": "Game cực kỳ hấp dẫn, đồ họa đẹp, cốt truyện lôi cuốn. Rất đáng để trải nghiệm!"
     },
     {
-      "id": 2,
+      "id": "2",
       "userName": "Jaki Natsumi",
       "userAvatar": "https://i.pravatar.cc/150?img=11",
       "rating": 3,
@@ -798,7 +837,7 @@
       "content": "Gameplay tốt, thế giới mở rộng lớn. Tuy nhiên đôi lúc vẫn có một số lỗi nhỏ."
     },
     {
-      "id": 3,
+      "id": "3",
       "userName": "Cris Devil Gamer",
       "userAvatar": "https://i.pravatar.cc/150?img=13",
       "rating": 2,
@@ -807,10 +846,31 @@
     }
   ],
   "ratingOptions": [
-    { "value": 1, "label": "Rất tệ" },
-    { "value": 2, "label": "Tệ" },
-    { "value": 3, "label": "Trung bình" },
-    { "value": 4, "label": "Tốt" },
-    { "value": 5, "label": "Rất tốt" }
-  ]
+    {
+      "value": 1,
+      "label": "Rất tệ",
+      "id": "4Wq1Ff-j4xw"
+    },
+    {
+      "value": 2,
+      "label": "Tệ",
+      "id": "KXtsbP-dBzQ"
+    },
+    {
+      "value": 3,
+      "label": "Trung bình",
+      "id": "m9JVlRkKmbI"
+    },
+    {
+      "value": 4,
+      "label": "Tốt",
+      "id": "saNGtd4Pptc"
+    },
+    {
+      "value": 5,
+      "label": "Rất tốt",
+      "id": "RQeTwux-QCY"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

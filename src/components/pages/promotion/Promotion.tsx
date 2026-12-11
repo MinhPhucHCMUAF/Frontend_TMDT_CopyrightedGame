@@ -4,7 +4,7 @@ import { PromotionCard } from "../../PromotionBannerCard";
 import "./promotionStyles.css";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 function Promotion() {
-  const voucher = useVoucher();
+  const { setSearchPro, searchPro, keywordVoucher } = useVoucher();
 
   return (
     <div className="container py-2">
@@ -23,16 +23,26 @@ function Promotion() {
             />
             <input
               type="search"
+              value={searchPro}
+              onChange={(e) => setSearchPro(e.target.value)}
               className="form-control"
               placeholder="Tìm tên khuyến mãi..."
             />
           </div>
         </div>
-        <div className="row row-cols-2 row-cols-lg-4 g-3">
-          {voucher.map((v: any) => (
-            <PromotionCard key={v.id} promotion={v} />
-          ))}
-        </div>
+        {keywordVoucher.length > 0 ? (
+          <div className="row row-cols-2 row-cols-lg-4 g-3">
+            {keywordVoucher.map((v: any) => (
+              <div className="card-inpages">
+                <PromotionCard key={v.id} promotion={v} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="d-flex justify-content-center align-items-center p-5">
+            <p className="text-secondary fw-bold">Hiện chưa có khuyến mãi</p>
+          </div>
+        )}
       </div>
     </div>
   );
