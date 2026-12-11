@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faStar, faTrash } from "@fortawesome/free-solid-svg-icons";
+import { faCheck, faStar, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { useCommentAdmin } from "../../../hooks/useCommentAdmin";
 import { API_URL } from "../../../api/api";
 import { PageHeading } from "./Header";
@@ -30,9 +30,36 @@ export function CommentAdmin() {
   const [deleting, setDeleting] = useState<any>(null);
   const [removing, setRemoving] = useState(false);
 
+  const markResolved = async (reportId: any) => {
+    await fetch(`${API_URL}/reports/${reportId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "Đã xử lý" }),
+    });
+  };
+
+  const handleResolve = async (report: any) => {
+    try {
+      await markResolved(report.id);
+      loadComments();
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  const pendingOf = (comment: any) =>
+    reports.filter(
+      (r: any) =>
+        String(r.commentId) === String(comment.id) && r.status === "Chờ xử lý",
+    );
+
   const handleDelete = async () => {
     setRemoving(true);
     try {
+      const pending = pendingOf(deleting);
+      for (const r of pending) {
+        await markResolved(r.id);
+      }
       await fetch(`${API_URL}/comments/${deleting.id}`, { method: "DELETE" });
       setDeleting(null);
       loadComments();
@@ -251,6 +278,27 @@ export function CommentAdmin() {
                           </div>
                         )}
                       </div>
+                      {r.status === "Chờ xử lý" && (
+                        <div className="d-flex flex-wrap gap-2 mt-2">
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-success"
+                            onClick={() => handleResolve(r)}
+                          >
+                            <FontAwesomeIcon icon={faCheck} /> Đánh dấu đã xử lý
+                          </button>
+                          {comment && (
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-danger"
+                              onClick={() => setDeleting(comment)}
+                            >
+                              <FontAwesomeIcon icon={faTrash} /> Xóa bình luận
+                              vi phạm
+                            </button>
+                          )}
+                        </div>
+                      )}
                     </div>
                   );
                 })}
@@ -263,7 +311,12 @@ export function CommentAdmin() {
       {deleting && (
         <ConfirmDialog
           title="Xóa bình luận"
-          message={`Bạn chắc chắn muốn xóa bình luận của "${deleting.userName}"? Bình luận sẽ không còn hiển thị với khách hàng.`}
+          message={
+            `Bạn chắc chắn muốn xóa bình luận của "${deleting.userName}"? Bình luận sẽ không còn hiển thị với khách hàng.` +
+            (pendingOf(deleting).length > 0
+              ? ` ${pendingOf(deleting).length} báo cáo về bình luận này sẽ chuyển sang Đã xử lý.`
+              : "")
+          }
           loading={removing}
           onCancel={() => setDeleting(null)}
           onConfirm={handleDelete}
