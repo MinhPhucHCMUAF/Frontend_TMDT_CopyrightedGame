@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faStar } from "@fortawesome/free-solid-svg-icons";
+import { faStar, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { useCommentAdmin } from "../../../hooks/useCommentAdmin";
+import { API_URL } from "../../../api/api";
 import { PageHeading } from "./Header";
+import { ConfirmDialog } from "./ConfirmDialog";
 import "./dashboardstyle.css";
 import "./adminstyle.css";
 
@@ -21,10 +23,24 @@ function Stars({ rating }: { rating: number }) {
 }
 
 export function CommentAdmin() {
-  const { comments, reports, loading } = useCommentAdmin();
+  const { comments, reports, loading, loadComments } = useCommentAdmin();
   const [keyword, setKeyword] = useState("");
   const [star, setStar] = useState("all");
   const [reportStatus, setReportStatus] = useState("all");
+  const [deleting, setDeleting] = useState<any>(null);
+  const [removing, setRemoving] = useState(false);
+
+  const handleDelete = async () => {
+    setRemoving(true);
+    try {
+      await fetch(`${API_URL}/comments/${deleting.id}`, { method: "DELETE" });
+      setDeleting(null);
+      loadComments();
+    } catch (err) {
+      console.log(err);
+    }
+    setRemoving(false);
+  };
 
   let total = 0;
   let lowCount = 0;
@@ -156,6 +172,16 @@ export function CommentAdmin() {
                       <Stars rating={Number(c.rating)} />
                       <p className="mb-0 mt-1">{c.content}</p>
                     </div>
+                    <div>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-outline-danger"
+                        title="Xóa bình luận"
+                        onClick={() => setDeleting(c)}
+                      >
+                        <FontAwesomeIcon icon={faTrash} />
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -233,6 +259,16 @@ export function CommentAdmin() {
           </div>
         </div>
       </div>
+
+      {deleting && (
+        <ConfirmDialog
+          title="Xóa bình luận"
+          message={`Bạn chắc chắn muốn xóa bình luận của "${deleting.userName}"? Bình luận sẽ không còn hiển thị với khách hàng.`}
+          loading={removing}
+          onCancel={() => setDeleting(null)}
+          onConfirm={handleDelete}
+        />
+      )}
     </div>
   );
 }
