@@ -87,3 +87,19 @@
   max-height: 180px;
   object-fit: cover;
 }
+.admin-panel {
+  height: 100%;
+  padding: 20px;
+  background-color: rgba(15, 23, 42, 1);
+  border-right: 5px solid yellow;
+  box-shadow: 5px 2px 25px rgb(63, 62, 62);
+}
+.admin-list-item {
+  padding: 14px 0;
+  border-top: 1px solid #334155;
+}
+.admin-avatar {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+}

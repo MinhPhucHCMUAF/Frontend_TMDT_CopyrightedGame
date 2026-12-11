@@ -19,6 +19,7 @@ import { CategoryAdmin } from "../components/pages/admin/CategoryAdmin.tsx";
 import { PublisherAdmin } from "../components/pages/admin/PublisherAdmin.tsx";
 import { GameAdmin } from "../components/pages/admin/GameAdmin.tsx";
 import { VoucherAdmin } from "../components/pages/admin/VoucherAdmin.tsx";
+import { CommentAdmin } from "../components/pages/admin/CommentAdmin.tsx";
 import Login from "../components/auth/Login.tsx";
 import Register from "../components/auth/Register.tsx";
 import ForgotPassword from "../components/auth/FotgotPassword.tsx";
@@ -136,6 +137,10 @@ export const router = createBrowserRouter([
       {
         path: "vouchers",
         element: <VoucherAdmin />,
+      },
+      {
+        path: "comments",
+        element: <CommentAdmin />,
       },
       {
         path: "*",
