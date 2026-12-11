@@ -23,7 +23,8 @@ export default function OrderDetail() {
   const [reason, setReason] = useState(cancelReasons[0]);
   const [copied, setCopied] = useState<string | null>(null);
 
-  const justOrdered = (location.state as { justOrdered?: boolean } | null)?.justOrdered;
+  const justOrdered = (location.state as { justOrdered?: boolean } | null)
+    ?.justOrdered;
 
   if (!order) {
     return (
@@ -43,7 +44,10 @@ export default function OrderDetail() {
   const discount = order.discount ?? 0;
   const secondsLeft = Math.max(
     0,
-    Math.ceil((new Date(order.createdAt).getTime() + ORDER_AUTO_COMPLETE_MS - now) / 1000),
+    Math.ceil(
+      (new Date(order.createdAt).getTime() + ORDER_AUTO_COMPLETE_MS - now) /
+        1000,
+    ),
   );
 
   const copyKey = async (key: string) => {
@@ -51,8 +55,8 @@ export default function OrderDetail() {
       await navigator.clipboard.writeText(key);
       setCopied(key);
       setTimeout(() => setCopied((cur) => (cur === key ? null : cur)), 1200);
-    } catch {
-      // clipboard bị chặn: bỏ qua
+    } catch (err: any) {
+      console.log(err);
     }
   };
 
@@ -68,18 +72,20 @@ export default function OrderDetail() {
 
       {justOrdered && (
         <div className="alert alert-success">
-          🎉 Đặt hàng thành công! Cảm ơn bạn đã mua sắm tại KHO GAME.
+          Đặt hàng thành công! Cảm ơn bạn đã mua sắm tại KHO GAME.
         </div>
       )}
       {processing && (
         <div className="alert alert-warning">
-          Đơn hàng đang được xử lý, dự kiến hoàn tất sau <strong>{secondsLeft} giây</strong> (mô phỏng).
-          Bạn vẫn có thể hủy đơn trong thời gian này.
+          Đơn hàng đang được xử lý, dự kiến hoàn tất sau{" "}
+          <strong>{secondsLeft} giây</strong>. Bạn vẫn có thể hủy đơn trong thời
+          gian này.
         </div>
       )}
       {order.status === "cancelled" && (
         <div className="alert alert-secondary">
-          Đơn hàng đã bị hủy lúc {order.cancelledAt && formatDateTime(order.cancelledAt)}.
+          Đơn hàng đã bị hủy lúc{" "}
+          {order.cancelledAt && formatDateTime(order.cancelledAt)}.
           <br />
           Lý do: {order.cancelReason}
           {order.voucherCode && (
@@ -99,7 +105,10 @@ export default function OrderDetail() {
               <div className="d-flex gap-3 align-items-center">
                 <GameThumb name={i.name} gradient={i.gradient} />
                 <div className="flex-grow-1">
-                  <Link to={`/products/${i.productId}`} className="fw-semibold text-dark">
+                  <Link
+                    to={`/products/${i.productId}`}
+                    className="fw-semibold text-dark"
+                  >
                     {i.name}
                   </Link>
                   <div>
@@ -109,15 +118,23 @@ export default function OrderDetail() {
                     {i.quantity} × {formatVND(i.price)}
                   </small>
                 </div>
-                <div className="fw-semibold">{formatVND(i.price * i.quantity)}</div>
+                <div className="fw-semibold">
+                  {formatVND(i.price * i.quantity)}
+                </div>
               </div>
 
               {order.status === "completed" ? (
                 <div className="d-flex flex-column gap-2 mt-3">
                   {i.keys.map((k) => (
-                    <div key={k} className="key-box d-flex justify-content-between align-items-center">
+                    <div
+                      key={k}
+                      className="key-box d-flex justify-content-between align-items-center"
+                    >
                       <span>{k}</span>
-                      <button className="btn btn-sm btn-outline-secondary" onClick={() => copyKey(k)}>
+                      <button
+                        className="btn btn-sm btn-outline-secondary"
+                        onClick={() => copyKey(k)}
+                      >
                         {copied === k ? "Đã chép" : "Sao chép"}
                       </button>
                     </div>
@@ -140,7 +157,9 @@ export default function OrderDetail() {
             </div>
             {discount > 0 && (
               <div className="d-flex justify-content-between mb-1 text-success">
-                <span>Mã giảm giá {order.voucherCode && `(${order.voucherCode})`}</span>
+                <span>
+                  Mã giảm giá {order.voucherCode && `(${order.voucherCode})`}
+                </span>
                 <span>-{formatVND(discount)}</span>
               </div>
             )}
@@ -157,7 +176,9 @@ export default function OrderDetail() {
           <div className="row g-3 small">
             <div className="col-md-4">
               <div className="text-muted">Phương thức thanh toán</div>
-              <div className="fw-semibold">{paymentLabel(order.paymentMethod)}</div>
+              <div className="fw-semibold">
+                {paymentLabel(order.paymentMethod)}
+              </div>
             </div>
             <div className="col-md-4">
               <div className="text-muted">Thông tin nhận key</div>
@@ -168,7 +189,9 @@ export default function OrderDetail() {
             <div className="col-md-4">
               <div className="text-muted">Thời gian</div>
               <div>Đặt lúc: {formatDateTime(order.createdAt)}</div>
-              {order.completedAt && <div>Hoàn tất: {formatDateTime(order.completedAt)}</div>}
+              {order.completedAt && (
+                <div>Hoàn tất: {formatDateTime(order.completedAt)}</div>
+              )}
             </div>
           </div>
         </div>
@@ -178,7 +201,10 @@ export default function OrderDetail() {
         <div className="card border-0 shadow-sm">
           <div className="card-body">
             {!showCancel ? (
-              <button className="btn btn-outline-danger" onClick={() => setShowCancel(true)}>
+              <button
+                className="btn btn-outline-danger"
+                onClick={() => setShowCancel(true)}
+              >
                 Hủy đơn hàng
               </button>
             ) : (
@@ -200,11 +226,16 @@ export default function OrderDetail() {
                 <div className="d-flex gap-2">
                   <button
                     className="btn btn-danger"
-                    onClick={() => dispatch(cancelOrder({ id: order.id, reason }))}
+                    onClick={() =>
+                      dispatch(cancelOrder({ id: order.id, reason }))
+                    }
                   >
                     Xác nhận hủy
                   </button>
-                  <button className="btn btn-outline-secondary" onClick={() => setShowCancel(false)}>
+                  <button
+                    className="btn btn-outline-secondary"
+                    onClick={() => setShowCancel(false)}
+                  >
                     Giữ đơn hàng
                   </button>
                 </div>

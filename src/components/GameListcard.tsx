@@ -1,7 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faBookmark,
   faCartShopping,
   faCheck,
   faStar,
@@ -25,7 +24,6 @@ export function GameListcard({
       : game.rating.reduce((sum: number, num: number) => sum + num, 0) /
         game.rating.length;
 
-  // Chưa có trong giỏ -> thêm vào giỏ; đã có -> chuyển sang trang giỏ hàng
   const handleCartClick = () => {
     if (inCart) {
       navigate("/cart");
@@ -62,23 +60,16 @@ export function GameListcard({
           ))}
           <strong> ({avgRating.toFixed(1)})</strong>
         </span>
-        <small>
-          <FontAwesomeIcon
-            icon={faBookmark}
-            style={{ fontSize: "20px", cursor: "pointer" }}
-          />
-        </small>
       </div>
       <div className="text-center pb-3">
         <button
           type="button"
           className={`btn ${inCart ? "btn-success" : "btn-danger"}`}
           onClick={handleCartClick}
-          title={inCart ? "Game đã có trong giỏ – bấm để xem giỏ hàng" : undefined}
         >
           <FontAwesomeIcon icon={inCart ? faCheck : faCartShopping} />
           <span className="ms-2">
-            {inCart ? "ĐÃ THÊM · XEM GIỎ" : "THÊM GIỎ HÀNG"}
+            {inCart ? "ĐÃ THÊM GIỎ HÀNG" : "THÊM GIỎ HÀNG"}
           </span>
         </button>
       </div>

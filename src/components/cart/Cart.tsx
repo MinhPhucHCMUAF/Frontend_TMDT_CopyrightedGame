@@ -132,7 +132,7 @@ export default function Cart() {
               </ul>
             </div>
             <Link to="/game" className="d-inline-block mt-3">
-              ← Tiếp tục mua sắm
+              Tiếp tục mua sắm
             </Link>
           </div>
 
@@ -144,13 +144,10 @@ export default function Cart() {
                   <VoucherBox />
                 </div>
                 <div className="d-flex justify-content-between mb-2">
-                  <span>Tạm tính ({count} sản phẩm)</span>
+                  <strong>Tiền tạm tính:</strong>
                   <span>{formatVND(subtotal)}</span>
                 </div>
-                <div className="d-flex justify-content-between mb-2">
-                  <span>Phí giao key</span>
-                  <span className="text-success">Miễn phí</span>
-                </div>
+
                 {discount > 0 && (
                   <div className="d-flex justify-content-between mb-2 text-success">
                     <span>Giảm giá {voucher && `(${voucher.code})`}</span>
@@ -168,9 +165,6 @@ export default function Cart() {
                 >
                   Tiến hành thanh toán
                 </Link>
-                <p className="text-muted small text-center mt-3 mb-0">
-                  Mỗi sản phẩm tối đa {MAX_QTY} key / đơn.
-                </p>
               </div>
             </div>
           </div>

@@ -21,7 +21,6 @@ export function fromApiVoucher(a: ApiVoucher): Voucher {
   };
 }
 
-// Mã từ API đứng trước, mã mô phỏng làm dự phòng (trùng mã thì ưu tiên API)
 export function buildCatalog(api: ApiVoucher[]): Voucher[] {
   const list = api.map(fromApiVoucher);
   const codes = new Set(list.map((v) => v.code));
@@ -47,7 +46,7 @@ export function voucherStatus(
   if (usedCodes.includes(v.code)) return "used";
   return "available";
 }
-g
+
 export function checkVoucher(
   code: string | null,
   subtotal: number,
@@ -57,13 +56,19 @@ export function checkVoucher(
 ): VoucherCheck {
   if (!code) return { voucher: null, discount: 0, error: null };
   const voucher = findInCatalog(catalog, code);
-  const fail = (error: string): VoucherCheck => ({ voucher: null, discount: 0, error });
+  const fail = (error: string): VoucherCheck => ({
+    voucher: null,
+    discount: 0,
+    error,
+  });
 
   if (!voucher) return fail("Mã giảm giá không tồn tại.");
   const status = voucherStatus(voucher, usedCodes, now);
   if (status === "expired") return fail("Mã giảm giá đã hết hạn.");
   if (status === "used") return fail("Bạn đã sử dụng mã giảm giá này rồi.");
   if (subtotal < voucher.minOrder)
-    return fail(`Đơn hàng cần tối thiểu ${formatVND(voucher.minOrder)} để dùng mã này.`);
+    return fail(
+      `Đơn hàng cần tối thiểu ${formatVND(voucher.minOrder)} để dùng mã này.`,
+    );
   return { voucher, discount: calcDiscount(voucher, subtotal), error: null };
 }

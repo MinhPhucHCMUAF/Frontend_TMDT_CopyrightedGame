@@ -18,8 +18,7 @@ function GameProducts() {
     keyword,
     setKeyWord,
     getCategoryGames,
-  } = useProduct
-    Data();
+  } = useProductData();
   return (
     <div className="container py-2">
       <div className="row g-3 mb-3 mt-3">
