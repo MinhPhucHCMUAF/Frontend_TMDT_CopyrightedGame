@@ -131,7 +131,7 @@ export default function Cart() {
                 ))}
               </ul>
             </div>
-            <Link to="/products" className="d-inline-block mt-3">
+            <Link to="/game" className="d-inline-block mt-3">
               ← Tiếp tục mua sắm
             </Link>
           </div>
