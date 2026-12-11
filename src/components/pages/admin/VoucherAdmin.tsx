@@ -1,45 +1,79 @@
 import { useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPen, faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { useVoucherAdmin } from "../../../hooks/useVoucherAdmin";
+import { API_URL } from "../../../api/api";
 import { PageHeading } from "./Header";
+import { VoucherForm } from "./VoucherForm";
+import { ConfirmDialog } from "./ConfirmDialog";
 import "./dashboardstyle.css";
 import "./adminstyle.css";
-
-const statusText: any = {
-  active: "Còn hiệu lực",
-  upcoming: "Sắp diễn ra",
-  expired: "Hết hạn",
-};
-
-const statusColor: any = {
-  active: "text-bg-success",
-  upcoming: "text-bg-info",
-  expired: "text-bg-secondary",
-};
 
 function statusOf(voucher: any) {
   const now = new Date();
   if (now < new Date(voucher.createdAt)) {
-    return "upcoming";
+    return "Sắp diễn ra";
   }
   if (now > new Date(voucher.expiredAt + "T23:59:59")) {
-    return "expired";
+    return "Hết hạn";
   }
-  return "active";
+  return "Còn hiệu lực";
+}
+
+function badgeColor(status: string) {
+  if (status === "Còn hiệu lực") {
+    return "badge text-bg-success";
+  }
+  if (status === "Hết hạn") {
+    return "badge text-bg-secondary";
+  }
+  return "badge text-bg-info";
 }
 
 export function VoucherAdmin() {
-  const { vouchers, loading } = useVoucherAdmin();
+  const { vouchers, loading, loadVouchers } = useVoucherAdmin();
   const [keyword, setKeyword] = useState("");
   const [status, setStatus] = useState("all");
   const [sort, setSort] = useState("newest");
+  const [showForm, setShowForm] = useState(false);
+  const [editing, setEditing] = useState<any>(null);
+  const [deleting, setDeleting] = useState<any>(null);
+  const [removing, setRemoving] = useState(false);
+
+  const openAdd = () => {
+    setEditing(null);
+    setShowForm(true);
+  };
+
+  const openEdit = (item: any) => {
+    setEditing(item);
+    setShowForm(true);
+  };
+
+  const handleSaved = () => {
+    setShowForm(false);
+    loadVouchers();
+  };
+
+  const handleDelete = async () => {
+    setRemoving(true);
+    try {
+      await fetch(`${API_URL}/vouchers/${deleting.id}`, { method: "DELETE" });
+      setDeleting(null);
+      loadVouchers();
+    } catch (err) {
+      console.log(err);
+    }
+    setRemoving(false);
+  };
 
   let activeCount = 0;
   let expiredCount = 0;
   vouchers.forEach((v: any) => {
-    if (statusOf(v) === "active") {
+    if (statusOf(v) === "Còn hiệu lực") {
       activeCount++;
     }
-    if (statusOf(v) === "expired") {
+    if (statusOf(v) === "Hết hạn") {
       expiredCount++;
     }
   });
@@ -114,9 +148,9 @@ export function VoucherAdmin() {
               onChange={(e) => setStatus(e.target.value)}
             >
               <option value="all">Tất cả trạng thái</option>
-              <option value="active">Còn hiệu lực</option>
-              <option value="upcoming">Sắp diễn ra</option>
-              <option value="expired">Hết hạn</option>
+              <option value="Còn hiệu lực">Còn hiệu lực</option>
+              <option value="Sắp diễn ra">Sắp diễn ra</option>
+              <option value="Hết hạn">Hết hạn</option>
             </select>
             <select
               className="form-select w-auto"
@@ -127,6 +161,13 @@ export function VoucherAdmin() {
               <option value="discount">Giảm nhiều</option>
               <option value="expired">Sắp hết hạn</option>
             </select>
+            <button
+              type="button"
+              className="btn btn-danger text-nowrap"
+              onClick={openAdd}
+            >
+              <FontAwesomeIcon icon={faPlus} /> Thêm voucher
+            </button>
           </div>
 
           {loading && <p className="text-secondary">Đang tải dữ liệu...</p>}
@@ -144,6 +185,7 @@ export function VoucherAdmin() {
                     <th className="text-end">Mức giảm</th>
                     <th>Thời gian áp dụng</th>
                     <th>Trạng thái</th>
+                    <th className="admin-col-fit">Thao tác</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -164,9 +206,27 @@ export function VoucherAdmin() {
                         {new Date(v.expiredAt).toLocaleDateString("vi-VN")}
                       </td>
                       <td>
-                        <span className={"badge " + statusColor[statusOf(v)]}>
-                          {statusText[statusOf(v)]}
+                        <span className={badgeColor(statusOf(v))}>
+                          {statusOf(v)}
                         </span>
+                      </td>
+                      <td>
+                        <div className="d-flex gap-1">
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-warning"
+                            onClick={() => openEdit(v)}
+                          >
+                            <FontAwesomeIcon icon={faPen} />
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-danger"
+                            onClick={() => setDeleting(v)}
+                          >
+                            <FontAwesomeIcon icon={faTrash} />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -176,6 +236,25 @@ export function VoucherAdmin() {
           )}
         </div>
       </div>
+
+      {showForm && (
+        <VoucherForm
+          voucher={editing}
+          vouchers={vouchers}
+          onClose={() => setShowForm(false)}
+          onSaved={handleSaved}
+        />
+      )}
+
+      {deleting && (
+        <ConfirmDialog
+          title="Xóa voucher"
+          message={`Bạn chắc chắn muốn xóa voucher "${deleting.voucherCode}"? Khách hàng sẽ không dùng được mã này nữa.`}
+          loading={removing}
+          onCancel={() => setDeleting(null)}
+          onConfirm={handleDelete}
+        />
+      )}
     </div>
   );
 }

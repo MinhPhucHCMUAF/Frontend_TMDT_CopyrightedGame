@@ -845,6 +845,40 @@
       "content": "Âm thanh và hình ảnh rất tuyệt vời. Đây là một trong những game mình yêu thích nhất."
     }
   ],
+  "reports": [
+    {
+      "id": "1",
+      "commentId": "3",
+      "reporterName": "Minh Khang",
+      "reason": "Nội dung khen nhưng chỉ chấm 2 sao, nghi đánh giá ảo",
+      "createdAt": "2026-11-26",
+      "status": "Chờ xử lý"
+    },
+    {
+      "id": "2",
+      "commentId": "2",
+      "reporterName": "Thu Hà",
+      "reason": "Bình luận lặp lại nhiều lần",
+      "createdAt": "2026-11-24",
+      "status": "Đã xử lý"
+    },
+    {
+      "id": "3",
+      "commentId": "3",
+      "reporterName": "Quốc Bảo",
+      "reason": "Ngôn từ gây khó chịu",
+      "createdAt": "2026-11-27",
+      "status": "Chờ xử lý"
+    },
+    {
+      "id": "4",
+      "commentId": "1",
+      "reporterName": "Lan Anh",
+      "reason": "Có dấu hiệu quảng cáo",
+      "createdAt": "2026-11-21",
+      "status": "Đã xử lý"
+    }
+  ],
   "ratingOptions": [
     {
       "value": 1,

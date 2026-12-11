@@ -137,7 +137,6 @@ export function CategoryAdmin() {
                           <button
                             type="button"
                             className="btn btn-sm btn-outline-warning"
-                            title="Sửa thể loại"
                             onClick={() => openEdit(c)}
                           >
                             <FontAwesomeIcon icon={faPen} />

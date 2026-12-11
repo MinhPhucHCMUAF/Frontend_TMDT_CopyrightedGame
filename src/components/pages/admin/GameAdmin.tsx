@@ -239,14 +239,12 @@ export function GameAdmin() {
                             to={"/game/" + g.id}
                             target="_blank"
                             className="btn btn-sm btn-outline-info"
-                            title="Xem trang game"
                           >
                             <FontAwesomeIcon icon={faEye} />
                           </Link>
                           <button
                             type="button"
                             className="btn btn-sm btn-outline-warning"
-                            title="Sửa game"
                             onClick={() => openEdit(g)}
                           >
                             <FontAwesomeIcon icon={faPen} />
@@ -254,7 +252,6 @@ export function GameAdmin() {
                           <button
                             type="button"
                             className="btn btn-sm btn-outline-danger"
-                            title="Xóa game"
                             onClick={() => setDeleting(g)}
                           >
                             <FontAwesomeIcon icon={faTrash} />

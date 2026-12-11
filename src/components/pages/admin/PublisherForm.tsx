@@ -19,7 +19,6 @@ export function PublisherForm({
   );
   const [errors, setErrors] = useState<any>({});
   const [saving, setSaving] = useState(false);
-  const [serverError, setServerError] = useState("");
 
   const handleChange = (e: any) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -28,7 +27,6 @@ export function PublisherForm({
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
-    setServerError("");
     const name = form.name.trim();
     const image = form.image.trim();
     const newErrors: any = {};
@@ -53,28 +51,23 @@ export function PublisherForm({
 
     setSaving(true);
     try {
-      let res;
       if (publisher === null) {
-        res = await fetch(`${API_URL}/publisher-game`, {
+        await fetch(`${API_URL}/publisher-game`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name, image }),
         });
       } else {
-        res = await fetch(`${API_URL}/publisher-game/${publisher.id}`, {
+        await fetch(`${API_URL}/publisher-game/${publisher.id}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name, image }),
         });
       }
-      if (res.ok) {
-        onSaved();
-      } else {
-        setServerError("Lưu không thành công, vui lòng thử lại.");
-      }
+      onSaved();
     } catch (err) {
       console.log(err);
-      setServerError("Không kết nối được máy chủ, vui lòng thử lại sau.");
+      alert("Lưu thất bại, vui lòng thử lại!");
     }
     setSaving(false);
   };
@@ -98,9 +91,6 @@ export function PublisherForm({
         </div>
 
         <div className="admin-modal-body">
-          {serverError && (
-            <div className="alert alert-danger py-2">{serverError}</div>
-          )}
           <div className="mb-3">
             <label className="form-label">Tên nhà phát hành</label>
             <input
