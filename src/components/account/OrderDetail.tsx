@@ -105,15 +105,7 @@ export default function OrderDetail() {
               <div className="d-flex gap-3 align-items-center">
                 <GameThumb name={i.name} gradient={i.gradient} />
                 <div className="flex-grow-1">
-                  <Link
-                    to={`/products/${i.productId}`}
-                    className="fw-semibold text-dark"
-                  >
-                    {i.name}
-                  </Link>
-                  <div>
-                    <span className="badge text-bg-dark">{i.platform}</span>
-                  </div>
+                  <h4 className="fw-semibold text-dark">{i.name}</h4>
                   <small className="text-muted">
                     {i.quantity} × {formatVND(i.price)}
                   </small>
