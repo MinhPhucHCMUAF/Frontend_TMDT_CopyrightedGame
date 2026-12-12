@@ -532,6 +532,15 @@
       "voucherImage": "https://res.cloudinary.com/pvkz2sam/image/upload/v1796786828/Gemini_Generated_Image_b2zd3kb2zd3kb2zd.png",
       "createdAt": "2026-12-01",
       "expiredAt": "2026-12-31"
+    },
+    {
+      "voucherName": "CHÚC MỪNG NĂM MỚI",
+      "voucherCode": "NEWYEAR2026",
+      "discountAmount": 400000,
+      "voucherImage": "https://www.magnific.com/vectors/new-year-voucher",
+      "createdAt": "2026-12-12",
+      "expiredAt": "2026-12-16",
+      "id": "8to6LzIwt_U"
     }
   ],
   "contacts": [],
